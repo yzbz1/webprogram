@@ -849,11 +849,11 @@ void app.whenReady().then(() => {
   })
   syncWidgetsRuntime()
 
-  if (!isSmokeTest) {
+  if (!isHeadlessRun) {
     const iconPath = join(appRoot, 'assets', 'tray-icon.png')
     const icon = nativeImage.createFromPath(iconPath)
     tray = new Tray(icon)
-    tray.setToolTip('事件单前台调度台（与 DSH / Chrome 共享 Excel）')
+    tray.setToolTip('Aurora Stage · 事件单前台调度台（与 DSH / Chrome 共享 Excel）')
     tray.on('click', () => toggleHidden())
     rebuildTrayMenu()
 

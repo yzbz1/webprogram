@@ -247,3 +247,116 @@ export function TrafficLightGlyph({ actionType }: { actionType: ShortcutActionTy
       )
   }
 }
+
+/* ---------- Aurora additions ---------- */
+
+export function GripIcon() {
+  return (
+    <svg width="6" height="22" viewBox="0 0 6 22" fill="currentColor" aria-hidden="true">
+      <circle cx="1.5" cy="5" r="1.1" />
+      <circle cx="4.5" cy="5" r="1.1" />
+      <circle cx="1.5" cy="11" r="1.1" />
+      <circle cx="4.5" cy="11" r="1.1" />
+      <circle cx="1.5" cy="17" r="1.1" />
+      <circle cx="4.5" cy="17" r="1.1" />
+    </svg>
+  )
+}
+
+export function SheetIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2.4" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M2.4 6.2h11.2M2.4 10h11.2M6.4 6.2v7.4" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  )
+}
+
+export function CatGlyphIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M3 13.2V5.4L2.4 2.2l3 2a7 7 0 0 1 5.2 0l3-2-.6 3.2v7.8z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <circle cx="6" cy="8.3" r=".9" fill="currentColor" />
+      <circle cx="10" cy="8.3" r=".9" fill="currentColor" />
+      <path d="M7 10.4q1 .9 2 0" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function OrbGlyphIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="5.8" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M2.6 9.2c1.8-1.4 3.6-1.4 5.4 0s3.6 1.4 5.4 0" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function EqualizerIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M3 10v3M6 6v7M9 3v10M12 7.5V13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function FolderIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="M2 4.6c0-.7.5-1.2 1.2-1.2h3l1.4 1.6h5.2c.7 0 1.2.5 1.2 1.2v5.9c0 .7-.5 1.2-1.2 1.2H3.2c-.7 0-1.2-.5-1.2-1.2z"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+export function GlobeIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="5.9" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M2.3 8h11.4M8 2.1c1.7 1.7 2.4 3.7 2.4 5.9S9.7 12.2 8 13.9C6.3 12.2 5.6 10.2 5.6 8S6.3 3.8 8 2.1z" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  )
+}
+
+export function KeyboardIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="1.6" y="3.6" width="12.8" height="8.8" rx="2" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M4.2 6.4h.01M6.7 6.4h.01M9.3 6.4h.01M11.8 6.4h.01M5 9.6h6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export function SparkIcon() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M8 1.5l1.5 4.2 4.2 1.5-4.2 1.5L8 12.9 6.5 8.7 2.3 7.2l4.2-1.5z" />
+      <circle cx="13" cy="12.6" r="1.2" />
+    </svg>
+  )
+}
+
+export function SaveCheckIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        className="st-draw-check"
+        d="M3.4 8.4l3 3 6.2-6.4"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray="18"
+      />
+    </svg>
+  )
+}
