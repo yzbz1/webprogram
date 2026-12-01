@@ -39,7 +39,8 @@ async function runTests() {
     }
 
     const indexHtml = readFileSync(resolve(root, 'dist-app/index.html'), 'utf8')
-    assert.ok(indexHtml.includes("img-src 'self' data:"), 'index.html CSP must allow base64 data: album art')
+    assert.ok(indexHtml.includes("connect-src 'self' stage-asset:"), 'index.html CSP must allow stage-asset: handover fetch')
+    assert.ok(indexHtml.includes("img-src 'self' stage-asset: blob: data:"), 'index.html CSP must allow stage-asset/blob/data images')
     assert.ok(indexHtml.includes("media-src 'self' stage-audio:"), 'index.html CSP must allow stage-audio: local music playback')
 
     const psHelper = readFileSync(resolve(root, 'dist-app/media-helper.ps1'), 'utf8')
@@ -179,6 +180,33 @@ async function runTests() {
     const customSnap = await stageExcel.loadWorkbookData(customExcel, undefined, now)
     assert.deepEqual(Array.from(customSnap.headers), ['单号', '系统', '影响', '责任人', '结论'])
     assert.equal(customSnap.rows[0].cells.length, 4)
+
+    // Verify preferToday switches to newly created today's sheet on refresh even when previously on yesterday's sheet
+    const rolloverExcel = join(tempDir, 'rollover.xlsx')
+    const wbRoll = new ExcelJS.Workbook()
+    const yesterdaySheet = stageExcel.getTodaySheetName(new Date(now.getTime() - 86_400_000))
+    const wsYest = wbRoll.addWorksheet(yesterdaySheet)
+    wsYest.addRow(['事件单号', '标题'])
+    wsYest.addRow(['INC-YEST-01', '昨日遗留单'])
+    await wbRoll.xlsx.writeFile(rolloverExcel)
+
+    const beforeTodaySnap = await stageExcel.loadWorkbookData(rolloverExcel, yesterdaySheet, now, true)
+    assert.equal(beforeTodaySnap.activeSheet, yesterdaySheet)
+    assert.equal(beforeTodaySnap.matchedToday, false)
+
+    // User creates today's sheet in Excel without restarting app, then clicks Refresh (preferToday=true)
+    const wsTodayNew = wbRoll.addWorksheet(todaySheet)
+    wsTodayNew.addRow(['事件单号', '标题'])
+    wsTodayNew.addRow(['INC-TODAY-01', '今日新建工单'])
+    await wbRoll.xlsx.writeFile(rolloverExcel)
+
+    const stayOldSnap = await stageExcel.loadWorkbookData(rolloverExcel, yesterdaySheet, now, false)
+    assert.equal(stayOldSnap.activeSheet, yesterdaySheet)
+
+    const refreshTodaySnap = await stageExcel.loadWorkbookData(rolloverExcel, yesterdaySheet, now, true)
+    assert.equal(refreshTodaySnap.activeSheet, todaySheet)
+    assert.equal(refreshTodaySnap.matchedToday, true)
+    assert.equal(refreshTodaySnap.rows[0].idText, 'INC-TODAY-01')
 
     console.log('ALL WIN-INCIDENT-STAGE TESTS PASSED!')
   } finally {

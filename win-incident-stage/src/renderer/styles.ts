@@ -654,8 +654,8 @@ html, body, #root {
   top: 76px;
   right: 0;
   bottom: var(--stg-rail-bottom, 180px);
-  width: 256px;
-  padding: 8px 12px 18px 34px;
+  width: 304px;
+  padding: 8px 12px 18px 16px;
   overflow-y: auto;
   overflow-x: visible;
   display: flex;
@@ -1061,6 +1061,8 @@ html, body, #root {
 .stg-empty-card {
   pointer-events: auto;
   width: 268px;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 12px 14px;
   border-radius: 14px;
   border: 1px solid var(--stg-border);
@@ -1259,7 +1261,7 @@ html, body, #root {
   -webkit-box-orient: vertical;
 }
 
-/* Stationary Bongo Cat: never rotates or shifts on hover/click */
+/* KuroCat Canvas 2D Pet */
 .stg-cat-trigger {
   pointer-events: auto;
   position: relative;
@@ -1267,15 +1269,26 @@ html, body, #root {
   border: none;
   background: transparent;
   cursor: pointer;
+  margin-top: -6px;
   filter: drop-shadow(-3px 6px 10px rgba(0, 0, 0, 0.24));
 }
 
-.stg-cat-svg {
+.stg-kurocat-canvas {
   display: block;
+  width: 152px;
+  height: 158px;
+  background: transparent;
 }
 
-.stg-cat-paw {
-  transition: transform 70ms ease-out;
+.stg-kurocat-handover {
+  display: none;
+  position: absolute;
+  right: -12px;
+  bottom: 22px;
+  width: 392px;
+  height: 151px;
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* Foreground Holographic Todo Stage Card (same position as .stg-stage-card) */

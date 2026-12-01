@@ -71933,9 +71933,21 @@ function extractCategoryOptions(workbook) {
   }
   return DEFAULT_SERVICE_CATEGORIES;
 }
-function resolveTargetSheet(workbook, requestedSheetName, now = /* @__PURE__ */ new Date()) {
+function resolveTargetSheet(workbook, requestedSheetName, now = /* @__PURE__ */ new Date(), preferToday = false) {
   const sheetNames = workbook.worksheets.map((ws) => ws.name).filter((name) => !CATEGORY_DICT_SHEET_NAMES.has(name.trim()));
   const candidates = getTodayDateCandidates(now).map((c) => c.toLowerCase());
+  if (preferToday) {
+    for (const candidate of candidates) {
+      const found = sheetNames.find((name) => name.trim().toLowerCase() === candidate);
+      if (found) {
+        return {
+          sheetNames,
+          activeSheetName: found,
+          matchedToday: true
+        };
+      }
+    }
+  }
   if (requestedSheetName && requestedSheetName.trim() !== "") {
     const target = requestedSheetName.trim();
     const exact = sheetNames.find((name) => name === target) ?? sheetNames.find((name) => name.trim().toLowerCase() === target.toLowerCase());
@@ -71963,7 +71975,7 @@ function resolveTargetSheet(workbook, requestedSheetName, now = /* @__PURE__ */ 
     matchedToday: false
   };
 }
-async function loadWorkbookData(excelPath, requestedSheetName, now = /* @__PURE__ */ new Date()) {
+async function loadWorkbookData(excelPath, requestedSheetName, now = /* @__PURE__ */ new Date(), preferToday = false) {
   const resolvedPath = (0, import_node_path.resolve)(excelPath);
   const todaySheetName = getTodaySheetName(now);
   if (!(0, import_node_fs.existsSync)(resolvedPath)) {
@@ -71988,7 +72000,8 @@ async function loadWorkbookData(excelPath, requestedSheetName, now = /* @__PURE_
     const { sheetNames, activeSheetName, matchedToday } = resolveTargetSheet(
       workbook,
       requestedSheetName,
-      now
+      now,
+      preferToday
     );
     if (!activeSheetName) {
       return {

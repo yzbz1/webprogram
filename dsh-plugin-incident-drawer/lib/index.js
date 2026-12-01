@@ -140,8 +140,17 @@ function apply(ctx, pluginConfig) {
           switch (endpoint) {
             case "load": {
               const req = payload && typeof payload === "object" ? payload : {};
+              const preferToday = Boolean(req.preferToday);
               const sheetName = typeof req.sheetName === "string" && req.sheetName.trim() !== "" ? req.sheetName.trim() : cfg.preferredSheet;
-              const snapshot = await excelStore.loadWorkbookData(cfg.excelPath, sheetName);
+              const snapshot = await excelStore.loadWorkbookData(
+                cfg.excelPath,
+                sheetName,
+                /* @__PURE__ */ new Date(),
+                preferToday
+              );
+              if (preferToday && snapshot.matchedToday && cfg.preferredSheet && cfg.preferredSheet !== snapshot.activeSheet) {
+                configStore.write({ excelPath: cfg.excelPath });
+              }
               currentVersion = snapshot.version;
               return jsonOk(snapshot);
             }

@@ -11,7 +11,16 @@ if exist "%ROOT_DIR%\node_modules\.bin\electron.cmd" (
   call "%ROOT_DIR%\node_modules\.bin\electron.cmd" "%ROOT_DIR%"
   exit /b %errorlevel%
 )
+if not "%~1"=="" if exist "%~1" (
+  start "" "%~1" "%ROOT_DIR%"
+  exit /b 0
+)
+if not "%DSH_ELECTRON_EXE%"=="" if exist "%DSH_ELECTRON_EXE%" (
+  start "" "%DSH_ELECTRON_EXE%" "%ROOT_DIR%"
+  exit /b 0
+)
 echo [ERROR] Neither IncidentStage.exe nor node_modules\electron was found.
-echo Run "npm install && npm run build && npm run pack:portable" first.
+echo Usage: start-desktop.bat [path\to\electron.exe]
+echo Or run "npm install && npm run build && npm run pack:portable" first.
 pause
 exit /b 1

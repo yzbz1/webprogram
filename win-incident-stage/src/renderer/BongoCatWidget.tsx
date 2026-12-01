@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { InputActivityEvent, TodoItem } from '../shared/types.ts'
 import { CheckIcon, CloseIcon, PlusIcon, TrashIcon } from './icons.tsx'
+import { SELECTABLE_KURO_CATS } from './kurocat/builtinCats.ts'
+import { KuroCatEngine } from './kurocat/catEngine.ts'
+import { castDuration, isCastSkin } from './kurocat/handoverLite/cast.ts'
+import { prepareActorScene, type ActorScene } from './kurocat/handoverLite/scene.ts'
 
 interface BongoCatWidgetProps {
   readonly todos: readonly TodoItem[]
@@ -9,6 +13,9 @@ interface BongoCatWidgetProps {
   readonly stageOpen: boolean
   readonly selectedTodoIndex: number
   readonly previewSignal: number
+  readonly catSkin: string
+  readonly resolvedTheme: 'light' | 'dark'
+  readonly onChangeCatSkin: (skinId: string) => void
   readonly onSelectTodoIndex: (idx: number) => void
   readonly onToggleStage: () => void
 }
@@ -23,6 +30,13 @@ interface HoloTodoStageCardProps {
 }
 
 const ROTATE_MS = 6000
+const HANDOVER_STAGE_W = 1536
+const HANDOVER_STAGE_H = 592
+const HANDOVER_SCALE = 0.5
+
+function resolveKuroCatSkin(skinId: string) {
+  return SELECTABLE_KURO_CATS.find(s => s.id === skinId) ?? SELECTABLE_KURO_CATS[0]
+}
 
 export function BongoCatWidget({
   todos,
@@ -31,69 +45,188 @@ export function BongoCatWidget({
   stageOpen,
   selectedTodoIndex,
   previewSignal,
+  catSkin,
+  resolvedTheme,
+  onChangeCatSkin,
   onSelectTodoIndex,
   onToggleStage,
 }: BongoCatWidgetProps) {
   const [cardHovered, setCardHovered] = useState(false)
   const [holoPulse, setHoloPulse] = useState(false)
 
-  const [leftPawDown, setLeftPawDown] = useState(false)
-  const [rightPawDown, setRightPawDown] = useState(false)
-  const [mousePos, setMousePos] = useState<{ nx: number; ny: number }>({ nx: 0.5, ny: 0.5 })
-  const [keyPulseIdx, setKeyPulseIdx] = useState(0)
-
-  const leftTimerRef = useRef<number | null>(null)
-  const rightTimerRef = useRef<number | null>(null)
+  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const handoverCanvasRef = useRef<HTMLCanvasElement | null>(null)
+  const engineRef = useRef<KuroCatEngine | null>(null)
+  const prevSkinIdRef = useRef<string>(resolveKuroCatSkin(catSkin).id)
+  const handoverSeqRef = useRef(0)
   const pulseTimerRef = useRef<number | null>(null)
 
   const pendingTodos = useMemo(() => todos.filter(t => !t.done), [todos])
   const pendingCount = pendingTodos.length
 
-  // Keyboard + Mouse live tracking from Main process (cat itself never shifts on hover/click)
+  // Mount KuroCat Canvas 2D engine & bind global Win32 key/mouse tracking
   useEffect(() => {
-    const triggerHand = (hand: 'left' | 'right' | 'both') => {
-      if (hand === 'left' || hand === 'both') {
-        setLeftPawDown(true)
-        if (leftTimerRef.current !== null) window.clearTimeout(leftTimerRef.current)
-        leftTimerRef.current = window.setTimeout(() => {
-          setLeftPawDown(false)
-          leftTimerRef.current = null
-        }, 115)
-      }
-      if (hand === 'right' || hand === 'both') {
-        setRightPawDown(true)
-        if (rightTimerRef.current !== null) window.clearTimeout(rightTimerRef.current)
-        rightTimerRef.current = window.setTimeout(() => {
-          setRightPawDown(false)
-          rightTimerRef.current = null
-        }, 115)
-      }
-      setKeyPulseIdx(n => (n + 1) % 7)
-    }
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const engine = new KuroCatEngine(canvas, { embedded: true })
+    engineRef.current = engine
+    engine.setFpsCap(60)
+    engine.setEyeGazeMode('screen')
+    engine.setMouseVisible(true)
+    engine.setKeyboardConfig('65', 'viewer', resolvedTheme === 'light')
+    const initialSkin = resolveKuroCatSkin(catSkin)
+    prevSkinIdRef.current = initialSkin.id
+    engine.setCatAppearance(initialSkin.id, initialSkin)
+    engine.resize()
+    engine.start()
 
     const offInput = window.stageApi.onInputActivity((evt: InputActivityEvent) => {
-      if (evt.type === 'key') {
-        triggerHand(evt.hand)
-      } else {
-        setMousePos({ nx: evt.nx, ny: evt.ny })
+      switch (evt.type) {
+        case 'keyDown':
+          engine.onKeyDown(evt.vk, evt.repeat)
+          break
+        case 'keyUp':
+          engine.onKeyUp(evt.vk)
+          break
+        case 'mouseDown':
+          engine.onMouseDown(evt.button)
+          break
+        case 'mouseUp':
+          engine.onMouseUp(evt.button)
+          break
+        case 'mouse':
+          engine.onGlobalMouseMove(evt.nx, evt.ny)
+          break
       }
     })
 
-    const onLocalKeyDown = (e: KeyboardEvent) => {
-      if (e.repeat) return
-      const rightKeys = new Set(['y', 'u', 'i', 'o', 'p', 'h', 'j', 'k', 'l', 'n', 'm', 'Enter', 'Backspace', 'Shift', 'Control'])
-      triggerHand(rightKeys.has(e.key) ? 'right' : 'left')
-    }
-    window.addEventListener('keydown', onLocalKeyDown)
-
     return () => {
       offInput()
-      window.removeEventListener('keydown', onLocalKeyDown)
-      if (leftTimerRef.current !== null) window.clearTimeout(leftTimerRef.current)
-      if (rightTimerRef.current !== null) window.clearTimeout(rightTimerRef.current)
-      if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current)
+      handoverSeqRef.current += 1
+      engine.setHideCatForHandover(false)
+      engine.stop()
+      engine.releaseCachedResources()
+      if (engineRef.current === engine) {
+        engineRef.current = null
+      }
+      if (pulseTimerRef.current !== null) {
+        window.clearTimeout(pulseTimerRef.current)
+        pulseTimerRef.current = null
+      }
     }
   }, [])
+
+  // Play KuroCat's two-cat shift-change handover animation when switching skins
+  useEffect(() => {
+    const engine = engineRef.current
+    if (!engine) return
+    const nextSkin = resolveKuroCatSkin(catSkin)
+    const fromId = prevSkinIdRef.current
+    const toId = nextSkin.id
+    if (fromId === toId) return
+    prevSkinIdRef.current = toId
+
+    const prevSkin = resolveKuroCatSkin(fromId)
+    if (!isCastSkin(prevSkin) || !isCastSkin(nextSkin)) {
+      engine.setHideCatForHandover(false)
+      engine.setCatAppearance(nextSkin.id, nextSkin)
+      return
+    }
+
+    const seq = ++handoverSeqRef.current
+    let cancelled = false
+    let rafId = 0
+    let scene: ActorScene | null = null
+
+    const cleanupOverlay = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+        rafId = 0
+      }
+      const hc = handoverCanvasRef.current
+      if (hc) {
+        const ctx = hc.getContext('2d')
+        if (ctx) {
+          ctx.setTransform(1, 0, 0, 1, 0, 0)
+          ctx.clearRect(0, 0, hc.width, hc.height)
+        }
+        hc.style.display = 'none'
+      }
+      if (scene) {
+        scene.dispose()
+        scene = null
+      }
+    }
+
+    void prepareActorScene(prevSkin.id, nextSkin.id, undefined, () => cancelled || handoverSeqRef.current !== seq)
+      .then((prepared) => {
+        if (cancelled || handoverSeqRef.current !== seq) {
+          prepared.dispose()
+          return
+        }
+        scene = prepared
+        const hc = handoverCanvasRef.current
+        if (!hc) {
+          engine.setHideCatForHandover(false)
+          engine.setCatAppearance(nextSkin.id, nextSkin)
+          cleanupOverlay()
+          return
+        }
+        hc.width = Math.ceil(HANDOVER_STAGE_W * HANDOVER_SCALE)
+        hc.height = Math.ceil(HANDOVER_STAGE_H * HANDOVER_SCALE)
+        hc.style.display = 'block'
+        const ctx = hc.getContext('2d')
+        if (!ctx) {
+          engine.setHideCatForHandover(false)
+          engine.setCatAppearance(nextSkin.id, nextSkin)
+          cleanupOverlay()
+          return
+        }
+
+        engine.setHideCatForHandover(true)
+        const startAt = performance.now()
+        const tick = (now: number) => {
+          if (cancelled || handoverSeqRef.current !== seq || !scene) {
+            cleanupOverlay()
+            return
+          }
+          const elapsed = (now - startAt) / 1000
+          if (elapsed >= castDuration) {
+            cleanupOverlay()
+            engine.setCatAppearance(nextSkin.id, nextSkin)
+            engine.setHideCatForHandover(false)
+            return
+          }
+          ctx.setTransform(HANDOVER_SCALE, 0, 0, HANDOVER_SCALE, 0, 0)
+          ctx.clearRect(0, 0, HANDOVER_STAGE_W, HANDOVER_STAGE_H)
+          scene.pumpWarmup?.(2)
+          scene.paintCats(ctx, elapsed)
+          rafId = window.requestAnimationFrame(tick)
+        }
+        rafId = window.requestAnimationFrame(tick)
+      })
+      .catch((err) => {
+        console.warn('[KuroCat] Handover failed:', err)
+        if (!cancelled && handoverSeqRef.current === seq) {
+          cleanupOverlay()
+          engine.setCatAppearance(nextSkin.id, nextSkin)
+          engine.setHideCatForHandover(false)
+        }
+      })
+
+    return () => {
+      cancelled = true
+      cleanupOverlay()
+    }
+  }, [catSkin])
+
+  // Sync keyboard theme finish (white vs dark) with app theme
+  useEffect(() => {
+    const engine = engineRef.current
+    if (!engine) return
+    engine.setKeyboardConfig('65', 'viewer', resolvedTheme === 'light')
+  }, [resolvedTheme])
 
   const triggerHoloFlash = () => {
     setHoloPulse(true)
@@ -133,13 +266,11 @@ export function BongoCatWidget({
 
   const safeIdx = pendingCount > 0 ? selectedTodoIndex % pendingCount : 0
   const currentTodo = pendingTodos[safeIdx] ?? null
-  const isTyping = leftPawDown || rightPawDown
-  const eyeDx = (mousePos.nx - 0.5) * 2.2
-  const eyeDy = (mousePos.ny - 0.5) * 1.6
+  const activeSkin = resolveKuroCatSkin(catSkin)
 
   return (
     <div className="stg-cat-dock" data-player={playerVisible ? 'true' : 'false'}>
-      {/* Stage-Manager Holographic Mini Todo Card right in front of the Bongo Cat */}
+      {/* Stage-Manager Holographic Mini Todo Card right above KuroCat */}
       <div className="stg-holo-rail">
         <div
           className="stg-holo-mini-card"
@@ -177,197 +308,32 @@ export function BongoCatWidget({
         </div>
       </div>
 
-      {/* Stationary Classic Meme Bongo Cat matching user's reference (never moves/rotates on click/hover) */}
+      {/* KuroCat (qianyiai/KuroCat, MIT) Canvas 2D Companion + Two-Cat Handover Stage */}
       <button
         type="button"
         className="stg-cat-trigger"
         data-interactive="true"
-        title="键盘小猫 · 点击展开或收起面前全息待办卡片"
-        onClick={onToggleStage}
+        title={`KuroCat (${activeSkin.emoji ?? '🐱'} ${activeSkin.name}) · 左键展开待办，右键换猫（含交接动画）`}
+        onPointerMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect()
+          engineRef.current?.onWindowCursor(e.clientX - rect.left, e.clientY - rect.top, true)
+        }}
+        onPointerLeave={() => {
+          engineRef.current?.onWindowCursor(0, 0, false)
+        }}
+        onClick={(e) => {
+          engineRef.current?.onCatTapAtClientPoint(e.clientX, e.clientY)
+          onToggleStage()
+        }}
+        onContextMenu={(e) => {
+          e.preventDefault()
+          const idx = SELECTABLE_KURO_CATS.findIndex(s => s.id === activeSkin.id)
+          const next = SELECTABLE_KURO_CATS[(idx + 1) % SELECTABLE_KURO_CATS.length]
+          onChangeCatSkin(next.id)
+        }}
       >
-        <svg className="stg-cat-svg" viewBox="0 0 92 78" width="84" height="71" aria-hidden="true">
-          <defs>
-            <linearGradient id="stg-cat-desk-grad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#ffffff" />
-              <stop offset="100%" stopColor="#eef2f8" />
-            </linearGradient>
-          </defs>
-
-          {/* Chubby White Cat Body & Pointy Ears (kept full proportion, docked tighter to screen edge) */}
-          <path
-            d="M16 45 C20 30, 29 21, 38 17 L36 6 C36 4, 39 4, 41 7 L47 14 C55 12, 65 13, 73 17 L80 9 C82 7, 85 8, 84 12 L81 24 C87 30, 90 40, 89 54 L14 45 Z"
-            fill="#ffffff"
-            stroke="#16181d"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Solid black dot eyes with subtle mouse glance */}
-          <g transform={`translate(${eyeDx}, ${eyeDy})`}>
-            <circle cx="46" cy="31" r="2.6" fill="#16181d" />
-            <circle cx="66" cy="34.5" r="2.6" fill="#16181d" />
-          </g>
-
-          {/* Classic :3 / w cat mouth */}
-          {isTyping ? (
-            <path
-              d="M50.5 32.8 Q53 36.8 55.8 33.4 Q57.8 37.6 61.2 34.2"
-              fill="none"
-              stroke="#16181d"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          ) : (
-            <path
-              d="M50.5 32.5 Q53.2 35.8 55.8 33.2 Q58 36.4 61.2 33.8"
-              fill="none"
-              stroke="#16181d"
-              strokeWidth="2.0"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          )}
-
-          {/* Compact tilted white desktop plate */}
-          <path
-            d="M3 40 L90 53 L90 77 L3 77 Z"
-            fill="url(#stg-cat-desk-grad)"
-            stroke="#16181d"
-            strokeWidth="2.3"
-            strokeLinejoin="round"
-          />
-
-          {/* Left raised paw with pink toe beans */}
-          <g
-            className="stg-cat-paw"
-            transform={leftPawDown ? 'translate(-3, 10) rotate(-14 27 40)' : 'translate(0, 0)'}
-          >
-            <path
-              d="M17 44 C15 31, 22 24, 29 25 C36 26, 39 34, 36 47 Z"
-              fill="#ffffff"
-              stroke="#16181d"
-              strokeWidth="2.3"
-              strokeLinejoin="round"
-            />
-            <ellipse cx="27" cy="38.2" rx="3.1" ry="2.4" fill="#ff9eb5" />
-            <circle cx="23" cy="32.6" r="1.35" fill="#ff9eb5" />
-            <circle cx="27.2" cy="31" r="1.35" fill="#ff9eb5" />
-            <circle cx="31.2" cy="32.9" r="1.35" fill="#ff9eb5" />
-          </g>
-
-          {/* Right raised paw with pink toe beans */}
-          <g
-            className="stg-cat-paw"
-            transform={rightPawDown ? 'translate(-4, 10) rotate(12 72 47)' : 'translate(0, 0)'}
-          >
-            <path
-              d="M62 50 C61 36, 68 30, 75 32 C82 34, 84 42, 80 53 Z"
-              fill="#ffffff"
-              stroke="#16181d"
-              strokeWidth="2.3"
-              strokeLinejoin="round"
-            />
-            <ellipse cx="72" cy="44.8" rx="3.1" ry="2.4" fill="#ff9eb5" />
-            <circle cx="68" cy="39.2" r="1.35" fill="#ff9eb5" />
-            <circle cx="72.4" cy="37.7" r="1.35" fill="#ff9eb5" />
-            <circle cx="76.5" cy="39.8" r="1.35" fill="#ff9eb5" />
-          </g>
-
-          {/* Compressed Slanted Hand-Drawn Keycaps (Arrows + Circular R + ctrl/shift) */}
-          <g transform="translate(5, 44) rotate(8.5)">
-            <rect
-              x="13"
-              y="2"
-              width="9.5"
-              height="7"
-              rx="1.8"
-              fill={leftPawDown && keyPulseIdx === 0 ? 'rgba(56, 189, 248, 0.38)' : '#ffffff'}
-              stroke="#16181d"
-              strokeWidth="1.3"
-            />
-            <rect
-              x="2"
-              y="10.2"
-              width="9.5"
-              height="7"
-              rx="1.8"
-              fill={leftPawDown && keyPulseIdx === 1 ? 'rgba(56, 189, 248, 0.38)' : '#ffffff'}
-              stroke="#16181d"
-              strokeWidth="1.3"
-            />
-            <rect
-              x="13"
-              y="10.2"
-              width="9.5"
-              height="7"
-              rx="1.8"
-              fill={leftPawDown && keyPulseIdx === 2 ? 'rgba(56, 189, 248, 0.38)' : '#ffffff'}
-              stroke="#16181d"
-              strokeWidth="1.3"
-            />
-            <rect
-              x="24"
-              y="10.2"
-              width="9.5"
-              height="7"
-              rx="1.8"
-              fill={leftPawDown && keyPulseIdx === 3 ? 'rgba(56, 189, 248, 0.38)' : '#ffffff'}
-              stroke="#16181d"
-              strokeWidth="1.3"
-            />
-
-            <ellipse
-              cx="45.5"
-              cy="11.5"
-              rx="7.6"
-              ry="5.8"
-              fill={isTyping && keyPulseIdx === 4 ? 'rgba(56, 189, 248, 0.38)' : '#ffffff'}
-              stroke="#16181d"
-              strokeWidth="1.4"
-            />
-            <text
-              x="45.5"
-              y="14"
-              textAnchor="middle"
-              fontSize="7.4"
-              fontWeight="800"
-              fill="#16181d"
-              fontFamily="Segoe UI, sans-serif"
-            >
-              R
-            </text>
-
-            <rect
-              x="57.5"
-              y="4.2"
-              width="19"
-              height="7.2"
-              rx="1.8"
-              fill={rightPawDown && keyPulseIdx === 5 ? 'rgba(56, 189, 248, 0.38)' : '#ffffff'}
-              stroke="#16181d"
-              strokeWidth="1.3"
-            />
-            <text x="67" y="9.8" textAnchor="middle" fontSize="5.4" fontWeight="700" fill="#16181d" fontFamily="Segoe UI, sans-serif">
-              ctrl
-            </text>
-
-            <rect
-              x="57.5"
-              y="13"
-              width="21.5"
-              height="7.2"
-              rx="1.8"
-              fill={rightPawDown && keyPulseIdx === 6 ? 'rgba(56, 189, 248, 0.38)' : '#ffffff'}
-              stroke="#16181d"
-              strokeWidth="1.3"
-            />
-            <text x="68.2" y="18.5" textAnchor="middle" fontSize="5.2" fontWeight="700" fill="#16181d" fontFamily="Segoe UI, sans-serif">
-              shift
-            </text>
-          </g>
-        </svg>
+        <canvas ref={handoverCanvasRef} className="stg-kurocat-handover" />
+        <canvas ref={canvasRef} className="stg-kurocat-canvas" />
       </button>
     </div>
   )

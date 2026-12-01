@@ -55,6 +55,7 @@ export interface SaveResult {
 
 export interface LoadRequest {
   readonly sheetName?: string
+  readonly preferToday?: boolean
 }
 
 export interface StatusCheckRequest {

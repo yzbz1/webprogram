@@ -347,11 +347,14 @@ export function IncidentDrawer({ theme, apiCall = callExtensionApi }: IncidentDr
     setExpandedRow(prev => (prev !== null && next.rows.some(r => r.rowNumber === prev) ? prev : null))
   }, [])
 
-  const loadData = useCallback(async (sheetName?: string) => {
+  const loadData = useCallback(async (sheetName?: string, preferToday = false) => {
     setLoading(true)
     setBannerError(null)
     try {
-      const next = await apiCall<DrawerSnapshot>('load', sheetName ? { sheetName } : {})
+      const next = await apiCall<DrawerSnapshot>('load', {
+        ...(sheetName ? { sheetName } : {}),
+        ...(preferToday ? { preferToday: true } : {}),
+      })
       applySnapshot(next)
     } catch (err) {
       if (err instanceof BridgeOfflineError) {
@@ -365,7 +368,7 @@ export function IncidentDrawer({ theme, apiCall = callExtensionApi }: IncidentDr
   }, [apiCall, applySnapshot])
 
   useEffect(() => {
-    void loadData()
+    void loadData(undefined, true)
   }, [loadData])
 
   const checkStatus = useCallback(async () => {
@@ -699,7 +702,7 @@ export function IncidentDrawer({ theme, apiCall = callExtensionApi }: IncidentDr
       setConfirmRefresh(true)
       return
     }
-    void loadData(snapshotRef.current?.activeSheet ?? undefined)
+    void loadData(snapshotRef.current?.activeSheet ?? undefined, true)
   }, [hasDirty, loadData, stale])
 
   const handleToggleHidden = useCallback((nextHidden: boolean) => {
@@ -936,7 +939,7 @@ export function IncidentDrawer({ theme, apiCall = callExtensionApi }: IncidentDr
           }
           onClick={() => {
             if (bridgeOffline) {
-              void loadData(snapshotRef.current?.activeSheet ?? undefined)
+              void loadData(snapshotRef.current?.activeSheet ?? undefined, true)
             } else if (hasDirty || hasFieldError) {
               void saveAllDirty(false)
             } else {
@@ -991,7 +994,7 @@ export function IncidentDrawer({ theme, apiCall = callExtensionApi }: IncidentDr
             type="button"
             className="idw-mini-pill"
             data-primary="true"
-            onClick={() => void loadData(snapshot?.activeSheet ?? undefined)}
+            onClick={() => void loadData(snapshot?.activeSheet ?? undefined, true)}
           >
             重连
           </button>
@@ -1010,7 +1013,7 @@ export function IncidentDrawer({ theme, apiCall = callExtensionApi }: IncidentDr
               data-primary="true"
               onClick={() => {
                 setConfirmRefresh(false)
-                void loadData(snapshot?.activeSheet ?? undefined)
+                void loadData(snapshot?.activeSheet ?? undefined, true)
               }}
             >
               刷新
@@ -1040,7 +1043,7 @@ export function IncidentDrawer({ theme, apiCall = callExtensionApi }: IncidentDr
               type="button"
               className="idw-mini-pill"
               data-primary={!conflict}
-              onClick={() => void loadData(snapshot?.activeSheet ?? undefined)}
+              onClick={() => void loadData(snapshot?.activeSheet ?? undefined, true)}
             >
               {conflict ? '放弃并刷新' : '刷新'}
             </button>

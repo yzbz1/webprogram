@@ -178,7 +178,7 @@ const html = `<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' stage-audio: blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' stage-asset:; img-src 'self' stage-asset: blob: data:; media-src 'self' stage-audio: blob: data:; script-src 'self'; style-src 'self' 'unsafe-inline';" />
   <title>事件单前台调度台</title>
 </head>
 <body>
@@ -342,6 +342,12 @@ if (!existsSync(localSample)) {
     const { createSampleWorkbook } = require(resolve(distAppDir, 'excel-store.cjs'))
     await createSampleWorkbook(localSample)
   }
+}
+
+// 6.5 Copy KuroCat handover art assets into dist-app/handover-art
+const handoverArtSrc = resolve(root, 'src/renderer/kurocat/handoverLite/art')
+if (existsSync(handoverArtSrc)) {
+  cpSync(handoverArtSrc, resolve(distAppDir, 'handover-art'), { recursive: true, force: true })
 }
 
 // 7. Keep pre-built portable bundle synchronized so start-desktop scripts never run stale payloads

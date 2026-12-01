@@ -175,8 +175,17 @@ async function startBridgeServer(options = {}) {
         switch (endpoint) {
           case "load": {
             const reqPayload = payload && typeof payload === "object" ? payload : {};
+            const preferToday = Boolean(reqPayload.preferToday);
             const sheetName = typeof reqPayload.sheetName === "string" && reqPayload.sheetName.trim() !== "" ? reqPayload.sheetName.trim() : cfg.preferredSheet;
-            const snapshot = await excelStore.loadWorkbookData(cfg.excelPath, sheetName);
+            const snapshot = await excelStore.loadWorkbookData(
+              cfg.excelPath,
+              sheetName,
+              /* @__PURE__ */ new Date(),
+              preferToday
+            );
+            if (preferToday && snapshot.matchedToday && cfg.preferredSheet && cfg.preferredSheet !== snapshot.activeSheet) {
+              configStore.write({ excelPath: cfg.excelPath });
+            }
             sendJson(res, 200, { ok: true, value: snapshot });
             return;
           }

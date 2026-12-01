@@ -232,6 +232,7 @@ export function resolveTargetSheet(
   workbook: ExcelJS.Workbook,
   requestedSheetName?: string,
   now: Date = new Date(),
+  preferToday = false,
 ): {
   sheetNames: string[]
   activeSheetName: string | null
@@ -241,6 +242,19 @@ export function resolveTargetSheet(
     .map(ws => ws.name)
     .filter(name => !CATEGORY_DICT_SHEET_NAMES.has(name.trim()))
   const candidates = getTodayDateCandidates(now).map(c => c.toLowerCase())
+
+  if (preferToday) {
+    for (const candidate of candidates) {
+      const found = sheetNames.find(name => name.trim().toLowerCase() === candidate)
+      if (found) {
+        return {
+          sheetNames,
+          activeSheetName: found,
+          matchedToday: true,
+        }
+      }
+    }
+  }
 
   if (requestedSheetName && requestedSheetName.trim() !== '') {
     const target = requestedSheetName.trim()
@@ -277,6 +291,7 @@ export async function loadWorkbookData(
   excelPath: string,
   requestedSheetName?: string,
   now: Date = new Date(),
+  preferToday = false,
 ): Promise<DrawerSnapshot> {
   const resolvedPath = resolve(excelPath)
   const todaySheetName = getTodaySheetName(now)
@@ -306,6 +321,7 @@ export async function loadWorkbookData(
       workbook,
       requestedSheetName,
       now,
+      preferToday,
     )
 
     if (!activeSheetName) {

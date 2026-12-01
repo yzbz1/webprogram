@@ -7762,11 +7762,14 @@
       setBridgeOffline(false);
       setExpandedRow((prev) => prev !== null && next.rows.some((r) => r.rowNumber === prev) ? prev : null);
     }, []);
-    const loadData = (0, import_react.useCallback)(async (sheetName) => {
+    const loadData = (0, import_react.useCallback)(async (sheetName, preferToday = false) => {
       setLoading(true);
       setBannerError(null);
       try {
-        const next = await apiCall("load", sheetName ? { sheetName } : {});
+        const next = await apiCall("load", {
+          ...sheetName ? { sheetName } : {},
+          ...preferToday ? { preferToday: true } : {}
+        });
         applySnapshot(next);
       } catch (err) {
         if (err instanceof BridgeOfflineError) {
@@ -7779,7 +7782,7 @@
       }
     }, [apiCall, applySnapshot]);
     (0, import_react.useEffect)(() => {
-      void loadData();
+      void loadData(void 0, true);
     }, [loadData]);
     const checkStatus = (0, import_react.useCallback)(async () => {
       if (loading) return;
@@ -8086,7 +8089,7 @@
         setConfirmRefresh(true);
         return;
       }
-      void loadData(snapshotRef.current?.activeSheet ?? void 0);
+      void loadData(snapshotRef.current?.activeSheet ?? void 0, true);
     }, [hasDirty, loadData, stale]);
     const handleToggleHidden = (0, import_react.useCallback)((nextHidden) => {
       setHidden(nextHidden);
@@ -8293,7 +8296,7 @@
                 title: bridgeOffline ? "\u70B9\u51FB\u5C1D\u8BD5\u91CD\u65B0\u8FDE\u63A5\u672C\u5730 Excel \u670D\u52A1" : hasDirty || hasFieldError ? "\u70B9\u51FB\u7ACB\u5373\u4FDD\u5B58\u4FEE\u6539\u5230 Excel" : "\u5F53\u524D\u81EA\u52A8\u4FDD\u5B58\u72B6\u6001\uFF08\u5931\u7126\u81EA\u52A8\u4FDD\u5B58\uFF0C\u4E0E DSH \u5171\u4EAB\u540C\u4E00\u4EFD Excel\uFF09",
                 onClick: () => {
                   if (bridgeOffline) {
-                    void loadData(snapshotRef.current?.activeSheet ?? void 0);
+                    void loadData(snapshotRef.current?.activeSheet ?? void 0, true);
                   } else if (hasDirty || hasFieldError) {
                     void saveAllDirty(false);
                   } else {
@@ -8352,7 +8355,7 @@
             type: "button",
             className: "idw-mini-pill",
             "data-primary": "true",
-            onClick: () => void loadData(snapshot?.activeSheet ?? void 0),
+            onClick: () => void loadData(snapshot?.activeSheet ?? void 0, true),
             children: "\u91CD\u8FDE"
           }
         )
@@ -8369,7 +8372,7 @@
               "data-primary": "true",
               onClick: () => {
                 setConfirmRefresh(false);
-                void loadData(snapshot?.activeSheet ?? void 0);
+                void loadData(snapshot?.activeSheet ?? void 0, true);
               },
               children: "\u5237\u65B0"
             }
@@ -8395,7 +8398,7 @@
               type: "button",
               className: "idw-mini-pill",
               "data-primary": !conflict,
-              onClick: () => void loadData(snapshot?.activeSheet ?? void 0),
+              onClick: () => void loadData(snapshot?.activeSheet ?? void 0, true),
               children: conflict ? "\u653E\u5F03\u5E76\u5237\u65B0" : "\u5237\u65B0"
             }
           ),

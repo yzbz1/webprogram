@@ -25,8 +25,9 @@ webprogram/
 │   ├── start-bridge-silent.vbs
 │   ├── stop-bridge.bat
 │   └── extension/
-├── win-incident-stage/                 # Windows 桌面端 iPadOS 前台调度风事件单悬浮台（含快捷红绿灯 / 键盘小猫待办 / 悬浮球播放器）
+├── win-incident-stage/                 # Windows 桌面端 iPadOS 前台调度风事件单悬浮台（含快捷红绿灯 / KuroCat 桌宠 / 悬浮球播放器）
 │   ├── incidents-template.xlsx         # 标准 9 列事件单 Excel 模板（含服务分类字典）
+│   ├── portable-parts/unpack-portable.bat  # GitHub 分卷一键联动解压脚本（含完整 Electron 运行时）
 │   ├── start-desktop.bat
 │   └── start-desktop-silent.vbs
 └── README.md
@@ -77,8 +78,8 @@ webprogram/
 
 ### 6. Windows 事件单前台调度台 (`win-incident-stage`)
 
-- **技术栈**：Electron 透明置顶穿透窗 + React + TypeScript + iPadOS 前台调度（Stage Manager）3D UI + Win32/SMTC 系统集成
-- **核心功能**：全局置顶悬浮在所有桌面应用上方（空白处完全鼠标穿透），与 DSH 和 Chrome 插件三端共用配置与本地 Excel（根目录自带标准 9 列 [incidents-template.xlsx](win-incident-stage/incidents-template.xlsx) 模板）；右侧 3D 透视事件单（工作日 `08:30–18:00` SLA 红黄绿角标 + 悬停工时提示）与可拖拽调宽前台编辑卡片（单行联动分类下拉）、顶部状态按钮下方分离式 macOS 快捷红绿灯（支持组合键录制）、右下角经典键盘小猫与全息前景待办卡片、琉璃光弧悬浮球音乐播放器（悬停放大黑洞光晕 + 滚轮调节动态液态水位音量 + 网页音乐内嵌登录 / 本地音乐目录 / Windows SMTC 联动），并支持打包绿色便携 `IncidentStage.exe`。详见 [win-incident-stage/README.md](win-incident-stage/README.md)。
+- **技术栈**：Electron 透明置顶穿透窗 + React + TypeScript + iPadOS 前台调度（Stage Manager）3D UI + KuroCat Canvas 2D 引擎 + Win32/SMTC 系统集成
+- **核心功能**：全局置顶悬浮在所有桌面应用上方（空白处完全鼠标穿透），与 DSH 和 Chrome 插件三端共用配置与本地 Excel（根目录自带标准 9 列 [incidents-template.xlsx](win-incident-stage/incidents-template.xlsx) 模板，新建今日工作表后点刷新即可自动切换）；右侧 3D 透视事件单（工作日 `08:30–18:00` SLA 红黄绿角标 + 悬停工时提示）与可拖拽调宽前台编辑卡片（单行联动分类下拉）、顶部状态按钮下方分离式 macOS 快捷红绿灯（支持组合键录制）、右下角 **KuroCat** 65% 全键盘互动桌宠（内置 6 只猫猫，右键切肤自动播放 5 秒双猫交接动画）与全息前景待办卡片、琉璃光弧悬浮球音乐播放器（悬停放大黑洞光晕 + 滚轮调节动态液态水位音量 + 网页音乐内嵌登录 / 本地音乐目录 / Windows SMTC 联动），并提供分卷绿色包 [portable-parts/unpack-portable.bat](win-incident-stage/portable-parts/unpack-portable.bat) 一键解压出含完整 Electron 运行时的 `IncidentStage.exe`。详见 [win-incident-stage/README.md](win-incident-stage/README.md)。
 
 ---
 
@@ -93,7 +94,7 @@ webprogram/
 - **防掉盘安全搬运助手**（`safe-usb-mover/`）：双击 `启动-安全搬运助手.bat`（端口 `3005`） / `停止-安全搬运助手.bat` / `开机静默启动-安全搬运助手.vbs`
 - **Chrome 事件单悬浮侧边栏**（`chrome-incident-drawer/`）：双击 `start-bridge-silent.vbs`（端口 `17892`） / `start-bridge.bat` / `stop-bridge.bat`，再于 Chrome `chrome://extensions/` 加载 `extension/` 目录
 - **DSH 事件单悬浮侧边栏**（`dsh-plugin-incident-drawer/`）：执行 `scripts\pack-offline.bat` 或 `scripts\install-local.bat` 安装至 DSH
-- **Windows 事件单前台调度台**（`win-incident-stage/`）：双击 `start-desktop-silent.vbs` 或 `start-desktop.bat`（支持 `npm run pack:portable` 生成免安装 `IncidentStage.exe`）
+- **Windows 事件单前台调度台**（`win-incident-stage/`）：内网拉取后先双击 `portable-parts\unpack-portable.bat` 一键合并解压分卷，再双击 `start-desktop-silent.vbs` 或 `release\win-incident-stage-portable\IncidentStage.exe`（无需 Node/npm/pip）
 
 > 如需开机自启，请右键对应 `.vbs` **创建快捷方式**后拖入 `Win + R` → `shell:startup`（不要移动原 `.vbs` 文件）。
 

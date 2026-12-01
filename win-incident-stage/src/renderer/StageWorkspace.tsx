@@ -29,6 +29,7 @@ import {
   isSlaHeader,
 } from '../shared/sla.ts'
 import { BongoCatWidget, HoloTodoStageCard } from './BongoCatWidget.tsx'
+import { SELECTABLE_KURO_CATS } from './kurocat/builtinCats.ts'
 import {
   CheckIcon,
   CloseIcon,
@@ -210,6 +211,7 @@ export function StageWorkspace() {
     hidden: false,
     stageWidth: 344,
     showCat: true,
+    catSkin: 'black',
     showPlayer: true,
     musicSource: 'smtc',
     musicFolder: '',
@@ -408,11 +410,14 @@ export function StageWorkspace() {
     setActiveRowNumber(prev => (prev !== null && next.rows.some(r => r.rowNumber === prev) ? prev : null))
   }, [])
 
-  const loadData = useCallback(async (sheetName?: string) => {
+  const loadData = useCallback(async (sheetName?: string, preferToday = false) => {
     setLoading(true)
     setBannerError(null)
     try {
-      const next = await window.stageApi.invoke<DrawerSnapshot>('load', sheetName ? { sheetName } : {})
+      const next = await window.stageApi.invoke<DrawerSnapshot>('load', {
+        ...(sheetName ? { sheetName } : {}),
+        ...(preferToday ? { preferToday: true } : {}),
+      })
       applySnapshot(next)
     } catch (err) {
       setBannerError(err instanceof Error ? err.message : '加载事件单失败')
@@ -428,7 +433,7 @@ export function StageWorkspace() {
       setWebMusicUrlInput(p.musicWebUrl)
       setShortcutDrafts(p.trafficLights.map(item => ({ ...item })))
     })
-    void loadData()
+    void loadData(undefined, true)
 
     const offPrefs = window.stageApi.onPrefsChanged((p) => {
       setPrefs(p)
@@ -445,7 +450,7 @@ export function StageWorkspace() {
       }
     })
     const offRefresh = window.stageApi.onTriggerRefresh(() => {
-      void loadData(snapshotRef.current?.activeSheet ?? undefined)
+      void loadData(snapshotRef.current?.activeSheet ?? undefined, true)
     })
     return () => {
       offPrefs()
@@ -457,10 +462,13 @@ export function StageWorkspace() {
   const checkStatus = useCallback(async () => {
     if (loading || !snapshotRef.current?.exists) return
     try {
+      const now = new Date()
+      const currentTodayStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`
+      const dateChanged = snapshotRef.current.todaySheetName !== currentTodayStr
       const res = await window.stageApi.invoke<StatusCheckResult>('check-status', {
         knownVersion: versionRef.current,
       })
-      if (res.stale) {
+      if (res.stale || dateChanged) {
         setStale(true)
         if (collectDirtyEdits(snapshotRef.current, draftsRef.current).length > 0) {
           setConflict(true)
@@ -772,7 +780,7 @@ export function StageWorkspace() {
       setConfirmRefresh(true)
       return
     }
-    void loadData(snapshotRef.current?.activeSheet ?? undefined)
+    void loadData(snapshotRef.current?.activeSheet ?? undefined, true)
   }, [hasDirty, loadData, stale])
 
   const handleToggleHidden = useCallback((nextHidden: boolean) => {
@@ -1046,9 +1054,9 @@ export function StageWorkspace() {
   }
 
   const railBottomOffset = prefs.showCat && prefs.showPlayer
-    ? 212
+    ? 268
     : prefs.showCat
-      ? 134
+      ? 192
       : prefs.showPlayer
         ? 92
         : 18
@@ -1170,7 +1178,7 @@ export function StageWorkspace() {
                 data-primary="true"
                 onClick={() => {
                   setConfirmRefresh(false)
-                  void loadData(snapshot?.activeSheet ?? undefined)
+                  void loadData(snapshot?.activeSheet ?? undefined, true)
                 }}
               >
                 刷新
@@ -1199,7 +1207,7 @@ export function StageWorkspace() {
                 type="button"
                 className="stg-mini-pill"
                 data-primary={!conflict}
-                onClick={() => void loadData(snapshot?.activeSheet ?? undefined)}
+                onClick={() => void loadData(snapshot?.activeSheet ?? undefined, true)}
               >
                 {conflict ? '放弃并刷新' : '刷新'}
               </button>
@@ -1344,6 +1352,23 @@ export function StageWorkspace() {
                     <span className="stg-switch-thumb" />
                   </button>
                 </div>
+
+                {prefs.showCat && (
+                  <div className="stg-settings-section">
+                    <div className="stg-settings-label">KuroCat 桌宠皮肤（也可右键猫猫快捷切换）</div>
+                    <select
+                      className="stg-select"
+                      value={prefs.catSkin}
+                      onChange={e => void window.stageApi.updatePrefs({ catSkin: e.target.value })}
+                    >
+                      {SELECTABLE_KURO_CATS.map(skin => (
+                        <option key={skin.id} value={skin.id}>
+                          {(skin.emoji ? `${skin.emoji} ` : '') + skin.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
 
                 <div
                   className="stg-toggle-card"
@@ -2048,6 +2073,9 @@ export function StageWorkspace() {
           stageOpen={todoStageOpen}
           selectedTodoIndex={selectedTodoIndex}
           previewSignal={bubblePreviewSignal}
+          catSkin={prefs.catSkin}
+          resolvedTheme={prefs.resolvedTheme}
+          onChangeCatSkin={(nextId) => void window.stageApi.updatePrefs({ catSkin: nextId })}
           onSelectTodoIndex={setSelectedTodoIndex}
           onToggleStage={handleToggleTodoStage}
         />

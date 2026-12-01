@@ -145,10 +145,19 @@ export async function startBridgeServer(options: BridgeServerOptions = {}): Prom
         switch (endpoint) {
           case 'load': {
             const reqPayload = (payload && typeof payload === 'object' ? payload : {}) as LoadRequest
+            const preferToday = Boolean(reqPayload.preferToday)
             const sheetName = typeof reqPayload.sheetName === 'string' && reqPayload.sheetName.trim() !== ''
               ? reqPayload.sheetName.trim()
               : cfg.preferredSheet
-            const snapshot = await excelStore.loadWorkbookData(cfg.excelPath, sheetName)
+            const snapshot = await excelStore.loadWorkbookData(
+              cfg.excelPath,
+              sheetName,
+              new Date(),
+              preferToday,
+            )
+            if (preferToday && snapshot.matchedToday && cfg.preferredSheet && cfg.preferredSheet !== snapshot.activeSheet) {
+              configStore.write({ excelPath: cfg.excelPath })
+            }
             sendJson(res, 200, { ok: true, value: snapshot })
             return
           }

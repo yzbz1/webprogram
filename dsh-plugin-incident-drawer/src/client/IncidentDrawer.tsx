@@ -302,11 +302,14 @@ export function IncidentDrawer({ rpcCall }: IncidentDrawerProps) {
     setExpandedRow(prev => (prev !== null && next.rows.some(r => r.rowNumber === prev) ? prev : null))
   }, [])
 
-  const loadData = useCallback(async (sheetName?: string) => {
+  const loadData = useCallback(async (sheetName?: string, preferToday = false) => {
     setLoading(true)
     setBannerError(null)
     try {
-      const next = await rpcCall<DrawerSnapshot>('load', sheetName ? { sheetName } : {})
+      const next = await rpcCall<DrawerSnapshot>('load', {
+        ...(sheetName ? { sheetName } : {}),
+        ...(preferToday ? { preferToday: true } : {}),
+      })
       applySnapshot(next)
     } catch (err) {
       setBannerError(err instanceof Error ? err.message : '加载事件单失败')
@@ -316,7 +319,7 @@ export function IncidentDrawer({ rpcCall }: IncidentDrawerProps) {
   }, [applySnapshot, rpcCall])
 
   useEffect(() => {
-    void loadData()
+    void loadData(undefined, true)
   }, [loadData])
 
   const checkStatus = useCallback(async () => {
@@ -626,7 +629,7 @@ export function IncidentDrawer({ rpcCall }: IncidentDrawerProps) {
       setConfirmRefresh(true)
       return
     }
-    void loadData(snapshotRef.current?.activeSheet ?? undefined)
+    void loadData(snapshotRef.current?.activeSheet ?? undefined, true)
   }, [hasDirty, loadData, stale])
 
   const handleToggleHidden = useCallback((nextHidden: boolean) => {
@@ -893,7 +896,7 @@ export function IncidentDrawer({ rpcCall }: IncidentDrawerProps) {
               data-primary="true"
               onClick={() => {
                 setConfirmRefresh(false)
-                void loadData(snapshot?.activeSheet ?? undefined)
+                void loadData(snapshot?.activeSheet ?? undefined, true)
               }}
             >
               刷新
@@ -923,7 +926,7 @@ export function IncidentDrawer({ rpcCall }: IncidentDrawerProps) {
               type="button"
               className="idw-mini-pill"
               data-primary={!conflict}
-              onClick={() => void loadData(snapshot?.activeSheet ?? undefined)}
+              onClick={() => void loadData(snapshot?.activeSheet ?? undefined, true)}
             >
               {conflict ? '放弃并刷新' : '刷新'}
             </button>

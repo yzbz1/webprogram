@@ -51,6 +51,9 @@ cpSync(resolve(root, 'sample'), join(appDir, 'sample'), { recursive: true })
 if (existsSync(resolve(root, 'README.md'))) {
   cpSync(resolve(root, 'README.md'), join(appDir, 'README.md'))
 }
+if (existsSync(resolve(root, 'incidents-template.xlsx'))) {
+  cpSync(resolve(root, 'incidents-template.xlsx'), join(outDir, 'incidents-template.xlsx'))
+}
 
 // Copy minimal koffi + Windows x64 prebuilt native binary (keeping package compact & 100% offline-portable)
 const koffiSrc = resolve(root, 'node_modules/koffi')

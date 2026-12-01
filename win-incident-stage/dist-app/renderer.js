@@ -6,8 +6,15 @@
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getProtoOf = Object.getPrototypeOf;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __esm = (fn, res) => function __init() {
+    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+  };
   var __commonJS = (cb, mod) => function __require() {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
@@ -35,7 +42,7 @@
       var p = Symbol.for("react.fragment");
       var q = Symbol.for("react.strict_mode");
       var r = Symbol.for("react.profiler");
-      var t = Symbol.for("react.provider");
+      var t2 = Symbol.for("react.provider");
       var u = Symbol.for("react.context");
       var v = Symbol.for("react.forward_ref");
       var w = Symbol.for("react.suspense");
@@ -219,7 +226,7 @@
       };
       exports.createContext = function(a) {
         a = { $$typeof: u, _currentValue: a, _currentValue2: a, _threadCount: 0, Provider: null, Consumer: null, _defaultValue: null, _globalName: null };
-        a.Provider = { $$typeof: t, _context: a };
+        a.Provider = { $$typeof: t2, _context: a };
         return a.Consumer = a;
       };
       exports.createElement = M;
@@ -360,7 +367,7 @@
       var p;
       var q;
       var r = [];
-      var t = [];
+      var t2 = [];
       var u = 1;
       var v = null;
       var y = 3;
@@ -372,11 +379,11 @@
       var F = "undefined" !== typeof setImmediate ? setImmediate : null;
       "undefined" !== typeof navigator && void 0 !== navigator.scheduling && void 0 !== navigator.scheduling.isInputPending && navigator.scheduling.isInputPending.bind(navigator.scheduling);
       function G(a) {
-        for (var b = h(t); null !== b; ) {
-          if (null === b.callback) k(t);
-          else if (b.startTime <= a) k(t), b.sortIndex = b.expirationTime, f(r, b);
+        for (var b = h(t2); null !== b; ) {
+          if (null === b.callback) k(t2);
+          else if (b.startTime <= a) k(t2), b.sortIndex = b.expirationTime, f(r, b);
           else break;
-          b = h(t);
+          b = h(t2);
         }
       }
       function H(a) {
@@ -384,7 +391,7 @@
         G(a);
         if (!A) if (null !== h(r)) A = true, I(J);
         else {
-          var b = h(t);
+          var b = h(t2);
           null !== b && K(H, b.startTime - a);
         }
       }
@@ -409,7 +416,7 @@
           }
           if (null !== v) var w = true;
           else {
-            var m = h(t);
+            var m = h(t2);
             null !== m && K(H, m.startTime - b);
             w = false;
           }
@@ -545,7 +552,7 @@
         }
         e = c + e;
         a = { id: u++, callback: b, priorityLevel: a, startTime: c, expirationTime: e, sortIndex: -1 };
-        c > d ? (a.sortIndex = c, f(t, a), null === h(r) && a === h(t) && (B ? (E(L), L = -1) : B = true, K(H, c - d))) : (a.sortIndex = e, f(r, a), A || z || (A = true, I(J)));
+        c > d ? (a.sortIndex = c, f(t2, a), null === h(r) && a === h(t2) && (B ? (E(L), L = -1) : B = true, K(H, c - d))) : (a.sortIndex = e, f(r, a), A || z || (A = true, I(J)));
         return a;
       };
       exports.unstable_shouldYield = M;
@@ -2498,16 +2505,16 @@
                 case "pointerup":
                   k2 = Td;
               }
-              var t = 0 !== (b & 4), J = !t && "scroll" === a, x = t ? null !== h2 ? h2 + "Capture" : null : h2;
-              t = [];
+              var t2 = 0 !== (b & 4), J = !t2 && "scroll" === a, x = t2 ? null !== h2 ? h2 + "Capture" : null : h2;
+              t2 = [];
               for (var w = d2, u; null !== w; ) {
                 u = w;
                 var F = u.stateNode;
-                5 === u.tag && null !== F && (u = F, null !== x && (F = Kb(w, x), null != F && t.push(tf(w, F, u))));
+                5 === u.tag && null !== F && (u = F, null !== x && (F = Kb(w, x), null != F && t2.push(tf(w, F, u))));
                 if (J) break;
                 w = w.return;
               }
-              0 < t.length && (h2 = new k2(h2, n, null, c, e2), g2.push({ event: h2, listeners: t }));
+              0 < t2.length && (h2 = new k2(h2, n, null, c, e2), g2.push({ event: h2, listeners: t2 }));
             }
           }
           if (0 === (b & 7)) {
@@ -2521,38 +2528,38 @@
                   if (n = c.relatedTarget || c.toElement, k2 = d2, n = n ? Wc(n) : null, null !== n && (J = Vb(n), n !== J || 5 !== n.tag && 6 !== n.tag)) n = null;
                 } else k2 = null, n = d2;
                 if (k2 !== n) {
-                  t = Bd;
+                  t2 = Bd;
                   F = "onMouseLeave";
                   x = "onMouseEnter";
                   w = "mouse";
-                  if ("pointerout" === a || "pointerover" === a) t = Td, F = "onPointerLeave", x = "onPointerEnter", w = "pointer";
+                  if ("pointerout" === a || "pointerover" === a) t2 = Td, F = "onPointerLeave", x = "onPointerEnter", w = "pointer";
                   J = null == k2 ? h2 : ue(k2);
                   u = null == n ? h2 : ue(n);
-                  h2 = new t(F, w + "leave", k2, c, e2);
+                  h2 = new t2(F, w + "leave", k2, c, e2);
                   h2.target = J;
                   h2.relatedTarget = u;
                   F = null;
-                  Wc(e2) === d2 && (t = new t(x, w + "enter", n, c, e2), t.target = u, t.relatedTarget = J, F = t);
+                  Wc(e2) === d2 && (t2 = new t2(x, w + "enter", n, c, e2), t2.target = u, t2.relatedTarget = J, F = t2);
                   J = F;
                   if (k2 && n) b: {
-                    t = k2;
+                    t2 = k2;
                     x = n;
                     w = 0;
-                    for (u = t; u; u = vf(u)) w++;
+                    for (u = t2; u; u = vf(u)) w++;
                     u = 0;
                     for (F = x; F; F = vf(F)) u++;
-                    for (; 0 < w - u; ) t = vf(t), w--;
+                    for (; 0 < w - u; ) t2 = vf(t2), w--;
                     for (; 0 < u - w; ) x = vf(x), u--;
                     for (; w--; ) {
-                      if (t === x || null !== x && t === x.alternate) break b;
-                      t = vf(t);
+                      if (t2 === x || null !== x && t2 === x.alternate) break b;
+                      t2 = vf(t2);
                       x = vf(x);
                     }
-                    t = null;
+                    t2 = null;
                   }
-                  else t = null;
-                  null !== k2 && wf(g2, h2, k2, t, false);
-                  null !== n && null !== J && wf(g2, J, n, t, true);
+                  else t2 = null;
+                  null !== k2 && wf(g2, h2, k2, t2, false);
+                  null !== n && null !== J && wf(g2, J, n, t2, true);
                 }
               }
             }
@@ -3158,22 +3165,22 @@
           I && tg(e2, w);
           return l2;
         }
-        function t(e2, g2, h2, k2) {
+        function t2(e2, g2, h2, k2) {
           var l2 = Ka(h2);
           if ("function" !== typeof l2) throw Error(p(150));
           h2 = l2.call(h2);
           if (null == h2) throw Error(p(151));
           for (var u = l2 = null, m2 = g2, w = g2 = 0, x = null, n2 = h2.next(); null !== m2 && !n2.done; w++, n2 = h2.next()) {
             m2.index > w ? (x = m2, m2 = null) : x = m2.sibling;
-            var t2 = r(e2, m2, n2.value, k2);
-            if (null === t2) {
+            var t3 = r(e2, m2, n2.value, k2);
+            if (null === t3) {
               null === m2 && (m2 = x);
               break;
             }
-            a && m2 && null === t2.alternate && b(e2, m2);
-            g2 = f(t2, g2, w);
-            null === u ? l2 = t2 : u.sibling = t2;
-            u = t2;
+            a && m2 && null === t3.alternate && b(e2, m2);
+            g2 = f(t3, g2, w);
+            null === u ? l2 = t3 : u.sibling = t3;
+            u = t3;
             m2 = x;
           }
           if (n2.done) return c(
@@ -3250,7 +3257,7 @@
                 return l2 = f2._init, J(a2, d2, l2(f2._payload), h2);
             }
             if (eb(f2)) return n(a2, d2, f2, h2);
-            if (Ka(f2)) return t(a2, d2, f2, h2);
+            if (Ka(f2)) return t2(a2, d2, f2, h2);
             Mg(a2, f2);
           }
           return "string" === typeof f2 && "" !== f2 || "number" === typeof f2 ? (f2 = "" + f2, null !== d2 && 6 === d2.tag ? (c(a2, d2.sibling), d2 = e(d2, f2), d2.return = a2, a2 = d2) : (c(a2, d2), d2 = Qg(f2, a2.mode, h2), d2.return = a2, a2 = d2), g(a2)) : c(a2, d2);
@@ -3399,12 +3406,12 @@
                 next: null
               });
               a: {
-                var n = a, t = h;
+                var n = a, t2 = h;
                 r = b;
                 y = c;
-                switch (t.tag) {
+                switch (t2.tag) {
                   case 1:
-                    n = t.payload;
+                    n = t2.payload;
                     if ("function" === typeof n) {
                       q = n.call(y, q, r);
                       break a;
@@ -3414,7 +3421,7 @@
                   case 3:
                     n.flags = n.flags & -65537 | 128;
                   case 0:
-                    n = t.payload;
+                    n = t2.payload;
                     r = "function" === typeof n ? n.call(y, q, r) : n;
                     if (null === r || void 0 === r) break a;
                     q = A({}, q, r);
@@ -5101,7 +5108,7 @@
                 break;
               case 1:
                 if (null !== n) {
-                  var t = n.memoizedProps, J = n.memoizedState, x = b.stateNode, w = x.getSnapshotBeforeUpdate(b.elementType === b.type ? t : Ci(b.type, t), J);
+                  var t2 = n.memoizedProps, J = n.memoizedState, x = b.stateNode, w = x.getSnapshotBeforeUpdate(b.elementType === b.type ? t2 : Ci(b.type, t2), J);
                   x.__reactInternalSnapshotBeforeUpdate = w;
                 }
                 break;
@@ -5345,13 +5352,13 @@
             if (d & 4) {
               try {
                 Pj(3, a, a.return), Qj(3, a);
-              } catch (t) {
-                W(a, a.return, t);
+              } catch (t2) {
+                W(a, a.return, t2);
               }
               try {
                 Pj(5, a, a.return);
-              } catch (t) {
-                W(a, a.return, t);
+              } catch (t2) {
+                W(a, a.return, t2);
               }
             }
             break;
@@ -5368,8 +5375,8 @@
               var e = a.stateNode;
               try {
                 ob(e, "");
-              } catch (t) {
-                W(a, a.return, t);
+              } catch (t2) {
+                W(a, a.return, t2);
               }
             }
             if (d & 4 && (e = a.stateNode, null != e)) {
@@ -5402,8 +5409,8 @@
                     ) : fb(e, !!f.multiple, f.multiple ? [] : "", false));
                 }
                 e[Pf] = f;
-              } catch (t) {
-                W(a, a.return, t);
+              } catch (t2) {
+                W(a, a.return, t2);
               }
             }
             break;
@@ -5416,8 +5423,8 @@
               f = a.memoizedProps;
               try {
                 e.nodeValue = f;
-              } catch (t) {
-                W(a, a.return, t);
+              } catch (t2) {
+                W(a, a.return, t2);
               }
             }
             break;
@@ -5426,8 +5433,8 @@
             ek(a);
             if (d & 4 && null !== c && c.memoizedState.isDehydrated) try {
               bd(b.containerInfo);
-            } catch (t) {
-              W(a, a.return, t);
+            } catch (t2) {
+              W(a, a.return, t2);
             }
             break;
           case 4:
@@ -5466,8 +5473,8 @@
                         c = r.return;
                         try {
                           b = d, n.props = b.memoizedProps, n.state = b.memoizedState, n.componentWillUnmount();
-                        } catch (t) {
-                          W(d, c, t);
+                        } catch (t2) {
+                          W(d, c, t2);
                         }
                       }
                       break;
@@ -5490,15 +5497,15 @@
                     m = q;
                     try {
                       e = q.stateNode, l ? (f = e.style, "function" === typeof f.setProperty ? f.setProperty("display", "none", "important") : f.display = "none") : (h = q.stateNode, k = q.memoizedProps.style, g = void 0 !== k && null !== k && k.hasOwnProperty("display") ? k.display : null, h.style.display = rb("display", g));
-                    } catch (t) {
-                      W(a, a.return, t);
+                    } catch (t2) {
+                      W(a, a.return, t2);
                     }
                   }
                 } else if (6 === q.tag) {
                   if (null === m) try {
                     q.stateNode.nodeValue = l ? "" : q.memoizedProps;
-                  } catch (t) {
-                    W(a, a.return, t);
+                  } catch (t2) {
+                    W(a, a.return, t2);
                   }
                 } else if ((22 !== q.tag && 23 !== q.tag || null === q.memoizedState || q === a) && null !== q.child) {
                   q.child.return = q;
@@ -6130,9 +6137,9 @@
                   k = l;
                   var n = b.updateQueue;
                   if (null === n) {
-                    var t = /* @__PURE__ */ new Set();
-                    t.add(k);
-                    b.updateQueue = t;
+                    var t2 = /* @__PURE__ */ new Set();
+                    t2.add(k);
+                    b.updateQueue = t2;
                   } else n.add(k);
                   break a;
                 } else {
@@ -6377,14 +6384,14 @@
                     }
                     var n = f.alternate;
                     if (null !== n) {
-                      var t = n.child;
-                      if (null !== t) {
+                      var t2 = n.child;
+                      if (null !== t2) {
                         n.child = null;
                         do {
-                          var J = t.sibling;
-                          t.sibling = null;
-                          t = J;
-                        } while (null !== t);
+                          var J = t2.sibling;
+                          t2.sibling = null;
+                          t2 = J;
+                        } while (null !== t2);
                       }
                     }
                     V = f;
@@ -7280,6 +7287,2463 @@
     }
   });
 
+  // src/renderer/kurocat/handoverLite/residentStep.js
+  function swingFoot(u, travel2, from, height) {
+    const ease = u * u * (3 - 2 * u);
+    return {
+      x: from + u * travel2 - (from + travel2 + STANCE / 2) * ease,
+      y: -height * Math.sin(Math.PI * u) ** 2
+    };
+  }
+  function residentFootstep(distance, leg) {
+    const first = STRIDE * LIFTOFF[leg];
+    const height = leg % 2 === 0 ? 16 : 13;
+    if (distance < first) {
+      const landing = first - STANCE;
+      if (landing <= 0) return { x: distance, y: 0 };
+      if (distance < landing) return swingFoot(distance / landing, landing, 0, height * 0.4);
+      return { x: distance - landing - STANCE / 2, y: 0 };
+    }
+    const sinceFirst = distance - first;
+    const phase = sinceFirst % STRIDE;
+    if (phase >= SWING) return { x: phase - SWING - STANCE / 2, y: 0 };
+    const start = sinceFirst < STRIDE && first <= STANCE ? first : STANCE / 2;
+    return swingFoot(phase / SWING, SWING, start, height);
+  }
+  function section(ctx, sheet, frame, x1, y1, x2, y2) {
+    const [sx, sy, sw, sh, x, y, w, h] = frame;
+    const l = Math.max(x, x1), r = Math.min(x + w, x2);
+    const t2 = Math.max(y, y1), b = Math.min(y + h, y2);
+    if (l >= r || t2 >= b) return;
+    const u = sw / w, v = sh / h;
+    ctx.drawImage(sheet, sx + (l - x) * u, sy + (t2 - y) * v, (r - l) * u, (b - t2) * v, l, t2, r - l, b - t2);
+  }
+  function drawResidentLeg(ctx, sheet, frame, left, right, joints, footstep) {
+    const { x, y } = footstep;
+    for (let i = joints.length - 1; i > 0; i--) {
+      const [top, start] = joints[i - 1], [bottom, end] = joints[i];
+      const slope = (end - start) / (bottom - top);
+      const shift = start - slope * top;
+      ctx.save();
+      ctx.transform(1, 0, x * slope, 1 + y * slope, x * shift, y * shift);
+      section(ctx, sheet, frame, left, top, right, bottom + 2);
+      ctx.restore();
+    }
+  }
+  var STRIDE, STANCE, SWING, LIFTOFF;
+  var init_residentStep = __esm({
+    "src/renderer/kurocat/handoverLite/residentStep.js"() {
+      "use strict";
+      STRIDE = 96;
+      STANCE = STRIDE * 0.62;
+      SWING = STRIDE - STANCE;
+      LIFTOFF = [0, 0.5, 0.25, 0.75];
+    }
+  });
+
+  // src/renderer/kurocat/handoverLite/yieldSlice.js
+  var init_yieldSlice = __esm({
+    "src/renderer/kurocat/handoverLite/yieldSlice.js"() {
+      "use strict";
+    }
+  });
+
+  // src/renderer/kurocat/handoverLite/canvasPool.js
+  function acquireScratchTile(ctx, width, height) {
+    const w = Math.max(1, width | 0);
+    const h = Math.max(1, height | 0);
+    const byteLen = w * h * 4;
+    if (typeof ImageData === "function") {
+      if (!scratchTileBuf || scratchTileBuf.length < byteLen) {
+        scratchTileBuf = new Uint8ClampedArray(byteLen);
+      }
+      const view = scratchTileBuf.length === byteLen ? scratchTileBuf : scratchTileBuf.subarray(0, byteLen);
+      return new ImageData(view, w, h);
+    }
+    return ctx.createImageData(w, h);
+  }
+  function acquireExpandRowScratch(width) {
+    const n = Math.max(1, width | 0);
+    if (!scratchFlowF32A || scratchFlowF32A.length < n) {
+      scratchFlowF32A = new Float32Array(n);
+      scratchFlowF32B = new Float32Array(n);
+      scratchFlowU8 = new Uint8Array(n);
+    }
+    return { xBase: scratchFlowF32A, xMix: scratchFlowF32B, xCell: scratchFlowU8 };
+  }
+  function acquireProjectRowScratch(width) {
+    const n = Math.max(1, width | 0);
+    if (!scratchProjBase || scratchProjBase.length < n) {
+      scratchProjBase = new Float32Array(n);
+      scratchProjFx = new Float32Array(n);
+      scratchProjCell = new Uint8Array(n);
+    }
+    return { xBase: scratchProjBase, xFx: scratchProjFx, xCell: scratchProjCell };
+  }
+  function acquirePooledCanvas(role, minWidth, minHeight, readFrequently = false, clear = true) {
+    const w = Math.max(1, Math.ceil(minWidth));
+    const h = Math.max(1, Math.ceil(minHeight));
+    let entry = pool.get(role);
+    if (entry && entry.readFrequently !== readFrequently) {
+      entry.canvas.width = 1;
+      entry.canvas.height = 1;
+      pool.delete(role);
+      entry = void 0;
+    }
+    if (!entry) {
+      const canvas2 = document.createElement("canvas");
+      canvas2.width = w;
+      canvas2.height = h;
+      const ctx2 = readFrequently ? canvas2.getContext("2d", { willReadFrequently: true }) : canvas2.getContext("2d");
+      if (!ctx2) throw new Error("Canvas 2D unavailable for handover pool role " + role);
+      entry = { canvas: canvas2, ctx: ctx2, readFrequently };
+      pool.set(role, entry);
+      pooledCanvases.add(canvas2);
+    } else if (entry.canvas.width < w || entry.canvas.height < h) {
+      entry.canvas.width = Math.max(entry.canvas.width, w);
+      entry.canvas.height = Math.max(entry.canvas.height, h);
+    }
+    const { canvas, ctx } = entry;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    if (clear) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    return { canvas, ctx };
+  }
+  function isPooledCanvas(el) {
+    return Boolean(el && typeof el === "object" && pooledCanvases.has(el));
+  }
+  function releaseCanvasPool() {
+    for (const entry of pool.values()) {
+      entry.canvas.width = 1;
+      entry.canvas.height = 1;
+    }
+    pool.clear();
+    scratchTileBuf = null;
+    scratchFlowF32A = null;
+    scratchFlowF32B = null;
+    scratchFlowU8 = null;
+    scratchProjBase = null;
+    scratchProjFx = null;
+    scratchProjCell = null;
+  }
+  var pool, pooledCanvases, scratchTileBuf, scratchFlowF32A, scratchFlowF32B, scratchFlowU8, scratchProjBase, scratchProjFx, scratchProjCell;
+  var init_canvasPool = __esm({
+    "src/renderer/kurocat/handoverLite/canvasPool.js"() {
+      "use strict";
+      pool = /* @__PURE__ */ new Map();
+      pooledCanvases = /* @__PURE__ */ new WeakSet();
+      scratchTileBuf = null;
+      scratchFlowF32A = null;
+      scratchFlowF32B = null;
+      scratchFlowU8 = null;
+      scratchProjBase = null;
+      scratchProjFx = null;
+      scratchProjCell = null;
+    }
+  });
+
+  // src/renderer/kurocat/handoverLite/actors.js
+  function installActors(loadArt, loadData) {
+    const actors = { loadArt, loadData, cueTime: 0.72 };
+    function shrinkSurface(s) {
+      if (!s) return;
+      const c = s.canvas || s;
+      if (c && typeof c.width === "number" && typeof c.height === "number" && !isPooledCanvas(c)) {
+        c.width = 1;
+        c.height = 1;
+      }
+    }
+    (() => {
+      "use strict";
+      const contactTime = 0.72, touch = [806.42, 390.51], seat = 502.57, floor = 560;
+      actors.cueTime = contactTime;
+      let native, lighting, face, neck, lids, views, lidParts, preparing, plate, overlap, ensureCoat;
+      const motion = {};
+      let tileWidth = 64, tileHeight = 50, eyeStates, tread, seatMix, seatPhoto;
+      let warmTimer = null, disposed = false;
+      function decodeStroke(encoded) {
+        const steps = [];
+        for (let i = 0; i < encoded.length; i++) {
+          let change = encoded.charCodeAt(i) - 64;
+          if (encoded[i] === "!") {
+            const high = encoded.charCodeAt(++i) - 65;
+            change = high * 16 + encoded.charCodeAt(++i) - 65;
+          }
+          const previous = steps[steps.length - 2] ?? 0;
+          steps.push((previous + change + 128 & 255) - 128);
+        }
+        return steps;
+      }
+      function trace(rings, strokes, points) {
+        if (!rings) return null;
+        const path = new Path2D();
+        for (const [startX, startY, index] of rings) {
+          const steps = strokes[index], p = [[startX, startY]];
+          let x = startX, y = startY;
+          for (let i = 0; i < steps.length; i += 2) {
+            x += steps[i];
+            y += steps[i + 1];
+            p.push([x, y]);
+          }
+          if (points) points.push(p);
+          path.moveTo(p[0][0], p[0][1]);
+          for (let i = 0; i < p.length; i++) {
+            const a = p[(i - 1 + p.length) % p.length], b = p[i], c = p[(i + 1) % p.length], d = p[(i + 2) % p.length];
+            const seg = Math.hypot(c[0] - b[0], c[1] - b[1]);
+            const c0 = 0.28 * seg / Math.max(1, Math.hypot(c[0] - a[0], c[1] - a[1]));
+            const c1 = 0.28 * seg / Math.max(1, Math.hypot(d[0] - b[0], d[1] - b[1]));
+            path.bezierCurveTo(
+              b[0] + (c[0] - a[0]) * c0,
+              b[1] + (c[1] - a[1]) * c0,
+              c[0] - (d[0] - b[0]) * c1,
+              c[1] - (d[1] - b[1]) * c1,
+              c[0],
+              c[1]
+            );
+          }
+          path.closePath();
+        }
+        return path;
+      }
+      actors.prepareGuest = () => {
+        if (preparing) return preparing;
+        preparing = Promise.all([
+          actors.loadArt("base/black.webp"),
+          actors.loadArt("guest-part/lighting.webp"),
+          actors.loadArt("guest-part/face.webp"),
+          actors.loadArt("guest-part/neck.webp"),
+          actors.loadArt("guest-part/lids.webp"),
+          actors.loadData("guest-part/motion.json")
+        ]).then(async ([n, l, h, m, e, data]) => {
+          if (data.texture) [tileWidth, tileHeight] = data.texture;
+          eyeStates = data.eyeStates;
+          ensureCoat = typeof data.ensureCoat === "function" ? data.ensureCoat : null;
+          const strokes = data.strokes.map(decodeStroke);
+          for (const [name, rows] of Object.entries(data.geometry)) motion[name] = { frames: rows.map((row2) => {
+            const [i, ox, oy, w, h2, px, py, nx, ny, feet, head, torso, hand] = row2;
+            const spine = ["flinch", "watch", "recover"].includes(name) ? [] : null;
+            const coatPath = trace(torso, strokes, spine);
+            const rect = data.coatRects?.[i] || [i % 10 * (tileWidth + 2) + 1, Math.floor(i / 10) * (tileHeight + 2) + 1, tileWidth, tileHeight];
+            return [rect[0], rect[1], w, h2, ox, oy, px, py, nx, ny, feet, head, coatPath, trace(hand, strokes), spine ? registerHackles(spine, head) : null, rect[2], rect[3], i];
+          }) };
+          native = n;
+          lighting = l;
+          face = h;
+          neck = m;
+          lids = e;
+          views = data.views;
+          lidParts = data.lids;
+          const walk = motion.walk.frames;
+          tread = [0];
+          walk.forEach((f, i) => {
+            const next = walk[(i + 1) % walk.length][10];
+            let weight = -1, travel2 = 7;
+            for (const [a, , wa] of f[10]) for (const [b, , wb] of next) {
+              const step = b - a, w = Math.min(wa, wb);
+              if (step > 1 && step < 16 && w > weight) {
+                weight = w;
+                travel2 = step;
+              }
+            }
+            tread.push(tread[i] + travel2);
+          });
+          const pendingThroats = [];
+          for (const name of ["walk", "extend", "flinch", "watch", "recover", "lower"]) {
+            const clip = motion[name];
+            if (!clip) continue;
+            for (const f of clip.frames) {
+              const armDown = smooth2(between(0.65, 0.87, (f[7] - f[11][1]) / f[11][2]));
+              if (armDown) pendingThroats.push(f);
+            }
+          }
+          let warmIdx = 0;
+          const warmOne = () => {
+            if (disposed || throatReadbackFailed) return false;
+            while (warmIdx < pendingThroats.length) {
+              const f = pendingThroats[warmIdx++];
+              if (neckCache.has(f)) continue;
+              const h0 = { x: f[11][0], y: f[11][1], width: f[11][2], yaw: 45, pitch: 0, tension: 0 };
+              neckCache.set(f, makeThroat(h0, f, 0, 0));
+              return !disposed && !throatReadbackFailed;
+            }
+            return false;
+          };
+          const finishWarm = () => {
+            warmTimer = null;
+            shrinkSurface(neckSample);
+            neckSample = null;
+            throatImgData = null;
+          };
+          const warmStart = performance.now();
+          const warmLimit = ensureCoat ? 3 : pendingThroats.length;
+          let warmed = 0;
+          while (warmed < warmLimit && performance.now() - warmStart < 8 && warmOne()) {
+            warmed++;
+          }
+          finishWarm();
+        }).catch((err) => {
+          preparing = null;
+          throw err;
+        });
+        return preparing;
+      };
+      function smallSurface(w, h, readFrequently = false) {
+        const c = document.createElement("canvas");
+        c.width = w;
+        c.height = h;
+        return readFrequently ? c.getContext("2d", { willReadFrequently: true }) : c.getContext("2d");
+      }
+      function drawCoat(ctx, f, x, y, part) {
+        if (!part) return;
+        if (ensureCoat) ensureCoat(f[17]);
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.clip(part, "evenodd");
+        ctx.drawImage(lighting, f[0], f[1], f[15], f[16], f[4], f[5], f[2], f[3]);
+        ctx.restore();
+      }
+      function movingCoat(ctx, f, x, y, part, soleOffset) {
+        if (!part || Math.abs(soleOffset) < 0.02) {
+          drawCoat(ctx, f, x, y, part);
+          return;
+        }
+        const root = -116, shear = soleOffset / -root;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.transform(1, 0, shear, 1, -root * shear, 0);
+        ctx.beginPath();
+        ctx.rect(f[4] - 4, root, f[2] + 8, 180);
+        ctx.clip();
+        drawCoat(ctx, f, 0, 0, part);
+        ctx.restore();
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.rect(f[4] - 4, f[5] - 2, f[2] + 8, root - f[5] + 3);
+        ctx.clip();
+        drawCoat(ctx, f, 0, 0, part);
+        ctx.restore();
+      }
+      const hackleLocks = [
+        [0.417, 0.129, 0.03, 0.022],
+        [0.501, 0.146, 0.046, 0.027],
+        [0.616, 0.168, 0.06, 0.035],
+        [0.748, 0.141, 0.05, 0.025],
+        [0.856, 0.103, 0.032, 0.018]
+      ];
+      function registerHackles(rings, head) {
+        function ridge(px) {
+          let top = Infinity;
+          for (const ring of rings) {
+            let a = ring[ring.length - 1];
+            for (const b of ring) {
+              if (a[0] <= px && b[0] > px || b[0] <= px && a[0] > px)
+                top = Math.min(top, a[1] + (b[1] - a[1]) * (px - a[0]) / (b[0] - a[0]));
+              a = b;
+            }
+          }
+          return top;
+        }
+        const [hx, , width] = head;
+        return hackleLocks.map(([u, spread, rise, lean]) => {
+          const left = hx + u * width, right = left + spread * width, tip = right + lean * width;
+          return { left, right, tip, baseL: ridge(left), baseR: ridge(right), baseTip: ridge(tip), height: rise * width };
+        }).filter((hair) => Number.isFinite(hair.baseL + hair.baseR + hair.baseTip));
+      }
+      function drawHackles(ctx, f, x, y, strength) {
+        const locks = f[14];
+        if (!locks || strength <= 0) return;
+        if (ensureCoat) ensureCoat(f[17]);
+        const path = new Path2D();
+        let tallest = 0;
+        for (const { left, right, tip, baseL, baseR, baseTip, height } of locks) {
+          const lift = height * strength, span = right - left;
+          const endX = right + (tip - right) * strength, endY = mix2(baseR, baseTip, strength) - lift;
+          tallest = Math.max(tallest, lift);
+          path.moveTo(left, baseL + 3);
+          path.bezierCurveTo(
+            left + span * 0.27,
+            baseL - 0.12 * lift,
+            endX - 0.4 * span,
+            endY + 0.1 * lift,
+            endX - 0.8,
+            endY
+          );
+          path.quadraticCurveTo(endX + 1.2, endY - 0.1, endX + 0.45, endY + 1.3);
+          path.bezierCurveTo(
+            endX - 0.08 * span,
+            endY + 0.31 * lift,
+            right - 0.1 * span,
+            baseR - 0.26 * lift,
+            right + 1,
+            baseR + 3
+          );
+          path.lineTo(right, baseR + 10);
+          path.lineTo(left, baseL + 10);
+          path.closePath();
+        }
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.clip(path);
+        ctx.drawImage(lighting, f[0], f[1], f[15], 1, f[4], f[5] - tallest - 2, f[2], tallest + 3);
+        ctx.drawImage(lighting, f[0], f[1], f[15], f[16], f[4], f[5], f[2], f[3]);
+        ctx.restore();
+      }
+      function drawHead(ctx, h, f, x, y) {
+        const view = views.reduce((a, b) => Math.abs(b[0] - h.yaw) < Math.abs(a[0] - h.yaw) ? b : a);
+        const [, sx, sy, w, height] = view, rx = w / 420, ry = height / 367, s = h.width / 400;
+        if (!plate || plate.canvas.width < w || plate.canvas.height < height) {
+          plate = acquirePooledCanvas("actor-plate", Math.max(420, w), Math.max(367, height), false).ctx;
+        }
+        if (!overlap || overlap.canvas.width < w || overlap.canvas.height < height) {
+          overlap = acquirePooledCanvas("actor-overlap", Math.max(420, w), Math.max(367, height), false).ctx;
+        }
+        plate.clearRect(0, 0, w, height);
+        plate.drawImage(face, sx, sy, w, height, 0, 0, w, height);
+        if (view[0] === 0) {
+          const h0 = motion.seat.frames[motion.seat.frames.length - 1][11], scale = h0[2] / 400;
+          plate.save();
+          plate.globalCompositeOperation = "source-in";
+          plate.drawImage(native, seat + h0[0] - 210 * scale, floor + h0[1] - 165 * scale, 420 * scale, 367 * scale, 0, 0, w, height);
+          plate.restore();
+        }
+        if (eyeStates && h.tension >= eyeStates[0][0] / 2 && view[0] === 45) {
+          const part = eyeStates.reduce((a, b) => Math.abs(b[0] - h.tension) < Math.abs(a[0] - h.tension) ? b : a);
+          const [, ux, uy, ew, eh, dx, dy] = part;
+          plate.drawImage(lids, ux, uy, ew, eh, dx, dy, ew, eh);
+        } else if (!eyeStates && h.tension > 0 && view[0] === 45) {
+          plate.save();
+          plate.scale(rx, ry);
+          plate.globalCompositeOperation = "source-atop";
+          for (const [sx2, sy2, pw, ph, u, v, cx, cy, ew, eh, side] of lidParts) {
+            const slope = side * 0.57 * eh / ew * Math.min(1, 0.58 + 0.42 * ew / eh) * h.tension;
+            const mid = cy + eh * (-0.76 + 0.75 * h.tension);
+            const a = mid + (u - cx) * slope, b = mid + (u + pw - cx) * slope;
+            plate.save();
+            plate.beginPath();
+            plate.moveTo(u, v - 2);
+            plate.lineTo(u + pw, v - 2);
+            plate.lineTo(u + pw, b);
+            plate.quadraticCurveTo(u + pw * 0.5, (a + b) * 0.5 + 2 * h.tension, u, a);
+            plate.closePath();
+            plate.clip();
+            plate.drawImage(lids, sx2, sy2, pw, ph, u, v, pw, ph);
+            plate.restore();
+          }
+          plate.restore();
+        }
+        overlap.clearRect(0, 0, w, height);
+        overlap.save();
+        overlap.scale(rx, ry);
+        overlap.translate(210, 165);
+        overlap.scale(1 / s, 1 / s);
+        overlap.translate(x - h.x, y - h.y);
+        overlap.fill(f[12], "evenodd");
+        overlap.restore();
+        overlap.globalCompositeOperation = "source-in";
+        overlap.drawImage(
+          neck,
+          sx * neck.width / face.width,
+          sy * neck.height / face.height,
+          w * neck.width / face.width,
+          height * neck.height / face.height,
+          0,
+          0,
+          w,
+          height
+        );
+        overlap.globalCompositeOperation = "source-over";
+        plate.globalCompositeOperation = "destination-out";
+        plate.drawImage(overlap.canvas, 0, 0, w, height, 0, 0, w, height);
+        plate.globalCompositeOperation = "source-over";
+        ctx.drawImage(plate.canvas, 0, 0, w, height, h.x - 210 * s, h.y - 165 * s, 420 * s, 367 * s);
+      }
+      const neckCache = /* @__PURE__ */ new WeakMap();
+      let neckSample, throatAtlas, throatImgData;
+      let throatNextSlot = 0;
+      let throatReadbackFailed = false;
+      const neckBox = { x: 32, y: 205, w: 296, h: 225, scale: 0.36 };
+      const THROAT_COLS = 10, THROAT_MAX_SLOTS = 100;
+      function neckTransition(ctx, h, f, x, y) {
+        if (disposed || throatReadbackFailed) return;
+        const armDown = smooth2(between(0.65, 0.87, (f[7] - f[11][1]) / f[11][2]));
+        if (h.yaw < 30 || !armDown) return;
+        let patch = neckCache.get(f);
+        if (patch === void 0) {
+          patch = makeThroat({ ...h, yaw: 45, tension: 0 }, f, x, y);
+          neckCache.set(f, patch);
+        }
+        if (!patch || !throatAtlas) return;
+        const k = h.width / 277;
+        ctx.save();
+        if (armDown < 0.999 || h.yaw < 44.9) {
+          ctx.translate(x, y);
+          ctx.clip(f[12], "evenodd");
+          ctx.translate(-x, -y);
+        }
+        ctx.globalAlpha *= armDown * smooth2(between(30, 42, h.yaw));
+        ctx.drawImage(
+          throatAtlas.canvas,
+          patch.sx,
+          patch.sy,
+          patch.w,
+          patch.h,
+          h.x + (neckBox.x - 180) * k,
+          h.y + (neckBox.y - 155) * k,
+          neckBox.w * k,
+          neckBox.h * k
+        );
+        ctx.restore();
+      }
+      function makeThroat(h, f, x, y) {
+        if (disposed || throatReadbackFailed || throatNextSlot >= THROAT_MAX_SLOTS) return null;
+        const box = neckBox, w = Math.round(box.w * box.scale), rows = Math.round(box.h * box.scale);
+        const sample = neckSample || (neckSample = acquirePooledCanvas("actor-neck-sample", w, rows, true).ctx);
+        const px = w / box.w, py = rows / box.h, world = 277 / h.width;
+        sample.clearRect(0, 0, w, rows);
+        sample.save();
+        sample.scale(px, py);
+        sample.translate(180 - box.x, 155 - box.y);
+        sample.scale(world, world);
+        sample.translate(-h.x, -h.y);
+        drawCoat(sample, f, x, y, f[12]);
+        drawHead(sample, h, f, x, y);
+        sample.restore();
+        let raw;
+        try {
+          raw = sample.getImageData(0, 0, w, rows).data;
+        } catch (err) {
+          if (!throatReadbackFailed) {
+            throatReadbackFailed = true;
+            console.warn("[KuroCat] makeThroat getImageData fallback:", err);
+          }
+          return null;
+        }
+        const edge = new Float32Array(rows);
+        for (let r = 0; r < rows; r++) {
+          let c = 0;
+          for (; c < w - 6; c++) if (raw[(r * w + c) * 4 + 3] > 130 && raw[(r * w + c + 2) * 4 + 3] > 220 && raw[(r * w + c + 4) * 4 + 3] > 220) break;
+          const now = raw[(r * w + c) * 4 + 3], prior = c ? raw[(r * w + c - 1) * 4 + 3] : 0;
+          edge[r] = c > 0 && now > prior ? c - 0.5 + Math.max(0, Math.min(1, (128 - prior) / (now - prior))) : c;
+        }
+        const radius = Math.round(120 * py), arc = new Float32Array(radius * 2 + 1), left = new Float32Array(rows), closed = new Float32Array(rows);
+        for (let d = -radius; d <= radius; d++) arc[radius + d] = Math.sqrt(radius * radius - d * d);
+        for (let r = 0; r < rows; r++) {
+          let a = 1e5;
+          for (let j = Math.max(0, r - radius); j <= Math.min(rows - 1, r + radius); j++) a = Math.min(a, edge[j] - arc[radius + j - r]);
+          left[r] = a;
+        }
+        for (let r = 0; r < rows; r++) {
+          let b = -1e5;
+          for (let j = Math.max(0, r - radius); j <= Math.min(rows - 1, r + radius); j++) b = Math.max(b, left[j] + arc[radius + j - r]);
+          closed[r] = b;
+        }
+        const cellW = w + 2, cellH = rows + 2;
+        if (!throatAtlas) {
+          throatAtlas = acquirePooledCanvas("throat-atlas", THROAT_COLS * cellW, Math.ceil(THROAT_MAX_SLOTS / THROAT_COLS) * cellH, false).ctx;
+        }
+        if (!throatImgData) throatImgData = throatAtlas.createImageData(w, rows);
+        const dst = throatImgData.data;
+        dst.fill(0);
+        const ypx = (y2) => Math.max(0, Math.min(rows - 1, Math.round((y2 - box.y) * py)));
+        const xpx = (x2) => Math.max(0, Math.min(w - 1, Math.round((x2 - box.x) * px)));
+        const sampleAt = (r, c) => 4 * (r * w + Math.max(0, Math.min(w - 1, Math.max(c, Math.ceil(edge[r]) + 4))));
+        const jawAt = (u) => 236 + 25 * Math.exp(-(((u - 170) / 85) ** 2));
+        const topColors = [];
+        if (!eyeStates) {
+          for (let u = box.x; u <= box.x + box.w + 10; u += 9) {
+            const center = ypx(jawAt(u) - 19), column = xpx(u), colors = [];
+            for (let dr = -3; dr <= 3; dr++) for (let dc = -4; dc <= 4; dc += 2) {
+              const k = sampleAt(center + dr, column + dc);
+              colors.push([raw[k], raw[k + 1], raw[k + 2]]);
+            }
+            colors.sort((a, b) => a[0] + a[1] + a[2] - (b[0] + b[1] + b[2]));
+            const lo = colors.slice(6, 17);
+            topColors.push([0, 1, 2].map((k) => lo.reduce((sum, col) => sum + col[k], 0) / lo.length));
+          }
+        }
+        const contour = new Float32Array(rows);
+        for (let r = 0; r < rows; r++) {
+          const v = box.y + (r + 0.5) / py, orig = box.x + edge[r] / px;
+          const room = 24 * smooth2(between(237, 257, v)) * (1 - smooth2(between(390, 419, v))) * smooth2(between(56, 96, orig));
+          contour[r] = orig - Math.min(room, Math.max(0, (edge[r] - closed[r]) / px));
+        }
+        for (let r = 0; r < rows; r++) {
+          const v = box.y + (r + 0.5) / py, orig = box.x + edge[r] / px;
+          const clipY = smooth2(between(236, 249, v)) * (1 - smooth2(between(390, 419, v)));
+          if (!clipY) continue;
+          let filtered = 0, weights = 0;
+          for (let j = Math.max(0, r - 5); j <= Math.min(rows - 1, r + 5); j++) {
+            const weight = 6 - Math.abs(r - j);
+            filtered += weight * contour[j];
+            weights += weight;
+          }
+          const front = Math.min(orig, filtered / weights), move = orig - front;
+          for (let c = Math.max(0, xpx(Math.max(57, front - 3))); c < w; c++) {
+            const u = box.x + (c + 0.5) / px;
+            if (u >= 292) break;
+            const jaw = jawAt(u);
+            const feather = smooth2(between(jaw - 20, jaw - 6, v)) * (1 - smooth2(between(jaw + 25, jaw + 62, v)));
+            const i = 4 * (r * w + c), originalA = raw[i + 3] / 255;
+            const outside = smooth2(between(0.3, 2, move)) * (1 - smooth2(between(orig + 1, orig + 5, u))) * smooth2(between(front - 1, front + 1, u));
+            const band = (1 - smooth2(between(orig + 2, orig + 31, u))) * clipY;
+            const opacity = Math.max(outside, Math.max(band, feather) * originalA * clipY) * (1 - smooth2(between(238, 292, u)));
+            if (opacity < 3e-3) continue;
+            if (eyeStates) {
+              const neighbor = sampleAt(r, c), up = sampleAt(Math.max(0, r - 2), c), down = sampleAt(Math.min(rows - 1, r + 2), c);
+              const interior = 1 - smooth2(between(orig + 1, orig + 13, u));
+              const a = Math.max(outside, interior * band * originalA) * clipY;
+              if (a > 3e-3) {
+                for (let ch = 0; ch < 3; ch++) dst[i + ch] = 0.5 * raw[neighbor + ch] + 0.25 * (raw[up + ch] + raw[down + ch]);
+                dst[i + 3] = Math.round(255 * a);
+              }
+              continue;
+            }
+            const below = ypx(Math.max(v, jaw + 53));
+            const pos = (u - box.x) / 9, idx = Math.floor(pos), weight = pos - idx;
+            const bottom = sampleAt(below, c);
+            const blend = smooth2(between(jaw - 18, jaw + 58, v));
+            for (let ch = 0; ch < 3; ch++) {
+              const top = mix2(topColors[idx][ch], topColors[idx + 1][ch], weight);
+              dst[i + ch] = mix2(top, raw[bottom + ch], blend);
+            }
+            dst[i + 3] = Math.round(255 * opacity);
+          }
+        }
+        const slot = throatNextSlot++;
+        const sx = slot % THROAT_COLS * cellW + 1;
+        const sy = Math.floor(slot / THROAT_COLS) * cellH + 1;
+        throatAtlas.putImageData(throatImgData, sx, sy);
+        return { sx, sy, w, h: rows };
+      }
+      const beats = [
+        [0, 0],
+        [0.32, 0.46],
+        [contactTime, 0.86],
+        [0.98, 1.12],
+        [2, 2.6],
+        [2.45, 3.05],
+        [3.61, 4.61],
+        [5, 6]
+      ];
+      function celTime(seconds) {
+        for (let i = 1; i < beats.length; i++) {
+          const [end, last] = beats[i];
+          if (seconds <= end) {
+            const [start, first] = beats[i - 1];
+            const fraction = (Math.max(0, seconds) - start) / (end - start);
+            return first + (last - first) * fraction;
+          }
+        }
+        return beats[beats.length - 1][1];
+      }
+      const limit = (x) => Math.min(1, Math.max(0, x));
+      const between = (a, b, t2) => limit((t2 - a) / (b - a));
+      const smooth2 = (x) => {
+        x = limit(x);
+        return x * x * (3 - 2 * x);
+      };
+      const mix2 = (a, b, t2) => a + (b - a) * t2;
+      function read(name, value) {
+        const clip = motion[name];
+        const frame = clip.frames[Math.round(limit(value) * (clip.frames.length - 1))];
+        return { clip, frame };
+      }
+      function cycle(cycles, name = "walk") {
+        const clip = motion[name];
+        const i = Math.round(cycles * clip.frames.length);
+        return { clip, frame: clip.frames[(i % clip.frames.length + clip.frames.length) % clip.frames.length] };
+      }
+      function walkExposure(u, laps, from, to) {
+        const f = motion.walk.frames, stride = tread[f.length];
+        const cycle2 = u * laps, whole = Math.floor(cycle2), where = (cycle2 - whole) * stride;
+        let i = 0;
+        while (i < f.length && where > (tread[i] + tread[i + 1]) * 0.5) i++;
+        const x = mix2(from, to, u);
+        const registeredX = mix2(from, to, (whole + tread[i] / stride) / laps);
+        return { x, frame: f[i % f.length], soleOffset: registeredX - x };
+      }
+      function contactShadow(ctx, frame, x, y, opacity) {
+        const feet = frame[10];
+        if (!feet || !opacity) return;
+        for (const [center, width, weight] of feet) {
+          ctx.save();
+          ctx.translate(x + center, y - 2);
+          ctx.scale(width, 6);
+          const shade = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+          shade.addColorStop(0, "rgba(40,43,53," + (0.14 * opacity * weight).toFixed(3) + ")");
+          shade.addColorStop(1, "rgba(40,43,53,0)");
+          ctx.fillStyle = shade;
+          ctx.fillRect(-1, -1, 2, 2);
+          ctx.restore();
+        }
+      }
+      actors.drawGuest = function(ctx, seconds, behind) {
+        if (disposed || !native || !motion.seat) return;
+        const t2 = celTime(seconds);
+        if (t2 >= 5.55) {
+          if (seatPhoto || seatMix) {
+            shrinkSurface(seatPhoto);
+            seatPhoto = null;
+            shrinkSurface(seatMix);
+            seatMix = null;
+          }
+          const head2 = { x: 504.54, y: 190.37, width: 281.47, yaw: 0, pitch: 0, native: true };
+          behind?.(head2);
+          ctx.drawImage(native, 0, 0);
+          return {
+            pose: "native",
+            paw: [346, 538],
+            nose: [501.81, 265.71],
+            mouthOpen: 0,
+            mouthAnchor: null,
+            head: head2
+          };
+        }
+        const last = motion.extend.frames[motion.extend.frames.length - 1];
+        const stand = touch[0] - last[6];
+        const begin = 1080 - motion.walk.frames[0][8];
+        const faceOff = stand;
+        let x, y = floor, photo, pose, soleOffset = 0;
+        if (t2 < 0.46) {
+          const u = between(0, 0.46, t2);
+          photo = walkExposure(smooth2(u), 1, begin, stand + 52);
+          x = photo.x;
+          soleOffset = photo.soleOffset;
+          pose = "walk";
+        } else if (t2 < 0.86) {
+          const u = between(0.46, 0.86, t2);
+          const swat = 15 * smooth2(between(0.69, 0.8, t2)) * (1 - smooth2(between(0.84, 0.86, t2)));
+          x = stand + 52 * (1 - u ** 1.25) + swat;
+          photo = read("extend", smooth2(u));
+          pose = "reach";
+        } else if (t2 < 0.9) {
+          x = stand;
+          photo = read("extend", 1);
+          pose = "touch";
+        } else if (t2 < 1.12) {
+          const u = smooth2(between(0.9, 1.12, t2));
+          x = stand;
+          photo = read("flinch", u);
+          pose = "recoil";
+        } else if (t2 < 2.6) {
+          x = faceOff;
+          photo = cycle(between(1.12, 2.6, t2), "watch");
+          pose = "arch";
+        } else if (t2 < 3.05) {
+          x = faceOff - 14 * smooth2(between(2.77, 3.05, t2));
+          photo = read("recover", smooth2(between(2.6, 3.05, t2)));
+          pose = "lower-back";
+        } else if (t2 < 4.61) {
+          const u = between(3.05, 4.61, t2);
+          const distance = u - Math.sin(2 * Math.PI * u) / (2 * Math.PI) * 0.61;
+          photo = walkExposure(distance, 4, faceOff - 14, seat + 34);
+          x = photo.x;
+          soleOffset = photo.soleOffset;
+          pose = "walk-to-seat";
+        } else if (t2 < 5.12) {
+          const u = smooth2(between(4.61, 5.12, t2));
+          x = mix2(seat + 34, seat, u);
+          photo = read("lower", u);
+          pose = "sit";
+        } else {
+          x = seat;
+          photo = read("seat", smooth2(between(5.12, 5.41, t2)));
+          pose = "settle";
+        }
+        const f = photo.frame;
+        const turnFront = smooth2(between(4.61, 5.15, t2));
+        const faceReaction = smooth2(between(0.98, 1.18, t2));
+        const h = f[11];
+        const head = {
+          x: x + h[0],
+          y: y + h[1],
+          width: h[2],
+          yaw: 45 * (1 - turnFront),
+          pitch: 0,
+          tension: faceReaction * (1 - smooth2(between(2.6, 3.05, t2)))
+        };
+        const revealNative = smooth2(between(5.41, 5.55, t2));
+        behind?.(head);
+        contactShadow(ctx, f, x + soleOffset, y, (1 - smooth2(between(4.85, 5.41, t2))) * Math.min(1, (y - floor + 14) / 14));
+        if (revealNative > 0) {
+          if (!seatPhoto) {
+            seatPhoto = acquirePooledCanvas("actor-seat-photo", native.width, native.height, false).ctx;
+            drawCoat(seatPhoto, f, x, y, f[12]);
+            drawHead(seatPhoto, head, f, x, y);
+            seatMix = acquirePooledCanvas("actor-seat-mix", native.width, native.height, false).ctx;
+          }
+          seatMix.clearRect(0, 0, native.width, native.height);
+          seatMix.drawImage(native, 0, 0);
+          seatMix.save();
+          seatMix.globalCompositeOperation = "source-atop";
+          seatMix.globalAlpha = 1 - revealNative;
+          seatMix.drawImage(seatPhoto.canvas, 0, 0, native.width, native.height, 0, 0, native.width, native.height);
+          seatMix.restore();
+          ctx.drawImage(seatMix.canvas, 0, 0, native.width, native.height, 0, 0, native.width, native.height);
+        } else {
+          if (f[14]) drawHackles(ctx, f, x, y, smooth2(between(0.9, 1.08, t2)) * (1 - smooth2(between(2.6, 3, t2))));
+          movingCoat(ctx, f, x, y, f[12], soleOffset);
+          drawHead(ctx, head, f, x, y);
+          neckTransition(ctx, head, f, x, y);
+          movingCoat(ctx, f, x, y, f[13], soleOffset);
+        }
+        return { pose, head, mouthOpen: 0, mouthAnchor: null, paw: [x + f[6], y + f[7]], nose: [x + f[8], y + f[9]] };
+      };
+      actors.disposeGuest = () => {
+        disposed = true;
+        if (warmTimer !== null) {
+          clearTimeout(warmTimer);
+          warmTimer = null;
+        }
+        shrinkSurface(plate);
+        plate = null;
+        shrinkSurface(overlap);
+        overlap = null;
+        shrinkSurface(seatPhoto);
+        seatPhoto = null;
+        shrinkSurface(seatMix);
+        seatMix = null;
+        shrinkSurface(neckSample);
+        neckSample = null;
+        shrinkSurface(throatAtlas);
+        throatAtlas = null;
+        throatImgData = null;
+        native = lighting = face = neck = lids = ensureCoat = null;
+        preparing = null;
+      };
+    })();
+    (() => {
+      "use strict";
+      let seat, sheet, data, ready;
+      actors.prepareResident = () => ready ??= Promise.all([
+        actors.loadArt("base/siamese.webp"),
+        actors.loadArt("resident-part/motion.webp"),
+        actors.loadData("resident-part/motion.json")
+      ]).then(([s, a, d]) => {
+        seat = s;
+        sheet = a;
+        data = d;
+      }).catch((error) => {
+        ready = void 0;
+        throw error;
+      });
+      const clamp2 = (n) => Math.max(0, Math.min(n, 1));
+      const smooth2 = (n) => {
+        n = clamp2(n);
+        return n * n * (3 - 2 * n);
+      };
+      const span = (n, a, b) => clamp2((n - a) / (b - a));
+      const exit = 4.56;
+      function travel2(t2, a, b, from, to, inSpeed, outSpeed) {
+        const u = span(t2, a, b);
+        return from + (to - from) * smooth2(u) + (b - a) * u * (1 - u) * ((1 - u) * inSpeed - u * outSpeed);
+      }
+      function distance(t2) {
+        if (t2 < 2.9) return travel2(t2, 1.6, 2.9, 0, 365, 0, 195);
+        if (t2 < 4.1) return travel2(t2, 2.9, 4.1, 365, 535, 195, 135);
+        return travel2(t2, 4.1, exit, 535, 814, 135, 80);
+      }
+      function closest(list, value, key) {
+        let i = 0;
+        while (i + 1 < list.length && value >= (key(list[i]) + key(list[i + 1])) / 2) i++;
+        return i;
+      }
+      const legEdges = [0, 248, 390, 549, 860];
+      const rearJoints = [[490, 0], [501, 0.12], [515, 0.5], [530, 0.9], [536, 1], [572, 1]];
+      const foreRows = [[444, 0], [458, 0.11], [477, 0.36], [498, 0.68], [518, 1], [525, 1]];
+      const foreCols = [390, 438, 514, 568, 758];
+      function drawForelegs(ctx, body, distance2) {
+        const near = residentFootstep(distance2, 2), far = residentFootstep(distance2, 3);
+        const offsets = [{ x: 0, y: 0 }, near, near, far, far];
+        for (let j = 1; j < foreRows.length; j++) {
+          const [top, from] = foreRows[j - 1], [bottom, to] = foreRows[j];
+          const dh = bottom - top;
+          for (let i = 1; i < foreCols.length; i++) {
+            const l = foreCols[i - 1], r = foreCols[i], dw = r - l;
+            const a = offsets[i - 1], b = offsets[i];
+            const count = a === b ? 1 : Math.ceil(dh / 2), strip = dh / count;
+            const x = (l + r) / 2, dx = (a.x + b.x) / 2, dy = (a.y + b.y) / 2, slope = (to - from) / dh;
+            for (let k = 0; k < count; k++) {
+              const y = top + (k + 0.5) * strip, weight = from + (y - top) * slope;
+              ctx.save();
+              ctx.translate(x + dx * weight, y + dy * weight);
+              ctx.transform(1 + (b.x - a.x) * weight / dw, (b.y - a.y) * weight / dw, dx * slope, 1 + dy * slope, 0, 0);
+              ctx.translate(-x, -y);
+              section(ctx, sheet, body, l - 1, y - strip / 2 - 0.8, r + 1, y + strip / 2 + 0.8);
+              ctx.restore();
+            }
+          }
+        }
+        for (const i of [3, 2]) {
+          const paw = i === 2 ? near : far;
+          ctx.save();
+          ctx.translate(paw.x, paw.y);
+          section(ctx, sheet, body, legEdges[i], 524, legEdges[i + 1], 572);
+          ctx.restore();
+        }
+      }
+      function backstep2(ctx, body, distance2) {
+        for (let i = 0; i < 2; i++) {
+          drawResidentLeg(ctx, sheet, body, legEdges[i], legEdges[i + 1], rearJoints, residentFootstep(distance2, i));
+        }
+        drawForelegs(ctx, body, distance2);
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, 860, 445);
+        ctx.rect(0, 444, 390, 48);
+        ctx.clip();
+        section(ctx, sheet, body, 0, 0, 860, 492);
+        ctx.restore();
+      }
+      const shift = (p, dx) => [p[0] + dx, p[1]];
+      function shadow(ctx, dx, t2) {
+        ctx.save();
+        ctx.translate(475 + dx, 559);
+        ctx.scale(176, 10);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        const a = 0.12 * smooth2(span(t2, 0.86, 1.05));
+        g.addColorStop(0, "rgba(78,57,40," + a + ")");
+        g.addColorStop(1, "rgba(78,57,40,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(-1, -1, 2, 2);
+        ctx.restore();
+      }
+      actors.drawResident = (ctx, seconds, behind) => {
+        const elapsed = seconds - (actors.cueTime ?? 0.72), t2 = 0.86 + elapsed;
+        if (elapsed <= 0) {
+          const head2 = { x: 504.54, y: 190.37, width: 281.47, yaw: 0 };
+          behind?.(head2);
+          if (seat) ctx.drawImage(seat, 0, 0);
+          return {
+            tail: [806.42, 390.51],
+            arch: 0,
+            root: [502.57, 560],
+            pose: "seated",
+            mouthOpen: 0,
+            mouthAnchor: [501.81, 273],
+            eyeAnger: 0,
+            head: head2
+          };
+        }
+        if (t2 >= exit || !data) return { tail: null, arch: 0, pose: "offstage", mouthOpen: 0, mouthAnchor: null, eyeAnger: 0 };
+        const dx = -distance(t2);
+        let i = 0;
+        while (i + 1 < data.start.length && t2 - 0.86 >= data.start[i + 1]) i++;
+        const [body, eyes, mouth, anger] = data.poses[i];
+        const tail = data.tails[closest(data.tails, elapsed * 50, (k) => k[0])];
+        const turn = Math.min(i / (data.start.length - 1), 1);
+        const head = {
+          x: dx + (eyes[0][0] + eyes[1][0]) / 2 + 3.2 - 53 * turn,
+          y: (eyes[0][1] + eyes[1][1]) / 2 - 37,
+          width: 281.47 - 24 * turn,
+          yaw: -45 * turn
+        };
+        behind?.(head);
+        shadow(ctx, dx, t2);
+        ctx.save();
+        ctx.translate(dx, 0);
+        ctx.drawImage(sheet, ...tail[1]);
+        if (dx < -0.01) backstep2(ctx, body, -dx);
+        else ctx.drawImage(sheet, ...body);
+        ctx.restore();
+        return {
+          tail: t2 < 1.04 ? shift(tail[2], dx) : null,
+          arch: smooth2(span(t2, 0.86, 1.02)),
+          root: [502.57 + dx, 560],
+          pose: t2 < 1.02 ? "startle" : t2 <= 1.6 ? "arch" : "retreat",
+          mouthOpen: 0,
+          mouthAnchor: shift(mouth, dx),
+          head,
+          eyeAnger: anger,
+          eyeAnchors: eyes.map((p) => shift(p, dx))
+        };
+      };
+      actors.disposeResident = () => {
+        seat = sheet = data = ready = void 0;
+      };
+    })();
+    actors.dispose = () => {
+      actors.disposeGuest?.();
+      actors.disposeResident?.();
+    };
+    return actors;
+  }
+  var init_actors = __esm({
+    "src/renderer/kurocat/handoverLite/actors.js"() {
+      "use strict";
+      init_residentStep();
+      init_yieldSlice();
+      init_canvasPool();
+    }
+  });
+
+  // src/renderer/kurocat/handoverLite/castResident.js
+  var castResident_exports = {};
+  __export(castResident_exports, {
+    prepareCastResident: () => prepareCastResident
+  });
+  function unit(value) {
+    return Math.max(0, Math.min(1, value));
+  }
+  function smooth(value) {
+    const u = unit(value);
+    return u * u * (3 - 2 * u);
+  }
+  function mix(a, b, t2) {
+    return a + (b - a) * t2;
+  }
+  function travel(time, a, b, start, end, startSpeed, endSpeed) {
+    const u = unit((time - a) / (b - a));
+    return mix(start, end, smooth(u)) + (b - a) * u * (1 - u) * ((1 - u) * startSpeed - u * endSpeed);
+  }
+  function retreatDistance(t2) {
+    if (t2 < 2.76) return travel(t2, RETREAT, 2.76, 0, 365, 0, 195);
+    if (t2 < 3.96) return travel(t2, 2.76, 3.96, 365, 535, 195, 135);
+    return travel(t2, 3.96, EXIT, 535, 814, 135, 80);
+  }
+  function tailShape(points) {
+    const p = new Path2D();
+    for (const [i, point] of points.entries()) {
+      if (i === 0) p.moveTo(...point);
+      else p.lineTo(...point);
+    }
+    p.closePath();
+    return p;
+  }
+  function tailBone(data) {
+    const [x, y, tipX, tipY] = data;
+    return { x, y, angle: Math.atan2(tipY - y, tipX - x), length: Math.hypot(tipX - x, tipY - y) };
+  }
+  function rowEdges(data, width, row2, x1, x2) {
+    let first = x1, last = x2 - 1;
+    const alpha = (x) => data[4 * (row2 * width + x) + 3];
+    while (first < last && alpha(first) < 128) first++;
+    while (last > first && alpha(last) < 128) last--;
+    if (last <= first) return null;
+    const aF = alpha(first), aFm = first > x1 ? alpha(first - 1) : 0;
+    const aL = alpha(last), aLp = last + 1 < x2 ? alpha(last + 1) : 0;
+    return [
+      first - (aF - 128) / Math.max(1, aF - aFm),
+      last + (aL - 128) / Math.max(1, aL - aLp)
+    ];
+  }
+  function shrinkOwnedCanvas(el) {
+    if (el && typeof el.getContext === "function" && !isPooledCanvas(el)) {
+      el.width = 1;
+      el.height = 1;
+    }
+  }
+  function detachReadbackCanvas(src, poolRole, minW, minH) {
+    const { canvas: out, ctx: outCtx } = acquirePooledCanvas(
+      poolRole,
+      Math.max(minW || 0, src.width),
+      Math.max(minH || 0, src.height),
+      false
+    );
+    outCtx.drawImage(src, 0, 0);
+    shrinkOwnedCanvas(src);
+    return out;
+  }
+  function prepareHeldPose(sheet, held) {
+    const [sx, sy, sw, sh, ox, oy, w, h] = held;
+    const canvasHeight = Math.max(h, 568 - oy);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = canvasHeight;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(sheet, sx, sy, sw, sh, 0, 0, w, h);
+    const stripX = 490, stripY = 456, stripW = 230;
+    const stripH = Math.min(112, canvasHeight - (stripY - oy));
+    const localX = stripX - ox, localY = stripY - oy;
+    if (localX < 0 || localY < 0 || localX + stripW > w || stripH < 24) {
+      return { sheet: detachReadbackCanvas(canvas, "resident-held", 592, 452), rect: [0, 0, w, canvasHeight, ox, oy, w, canvasHeight] };
+    }
+    let image;
+    try {
+      image = ctx.getImageData(localX, localY, stripW, stripH);
+    } catch (err) {
+      console.warn("[KuroCat] prepareHeldPose getImageData fallback:", err);
+      return { sheet: detachReadbackCanvas(canvas, "resident-held", 592, 452), rect: [0, 0, w, canvasHeight, ox, oy, w, canvasHeight] };
+    }
+    const data = image.data;
+    const divider = 592 - stripX;
+    const jointRow = 464 - stripY;
+    const socket = rowEdges(data, stripW, jointRow, divider, stripW);
+    const sockL = socket ? socket[0] : 602 - stripX;
+    const sockR = socket ? socket[1] : 660 - stripX;
+    const legW = 100, axis = 537 - stripX;
+    const comb = new Float32Array(stripH * legW * 4);
+    const combEdges = new Array(stripH);
+    for (let r = 0; r < stripH; r++) {
+      const u = smooth((stripY + r - 498) / 24);
+      for (let c = 0; c < legW; c++) {
+        const mx = Math.max(0, Math.min(legW - 1, 2 * axis - c));
+        const m0 = Math.floor(mx), m1 = Math.min(m0 + 1, legW - 1), mf = mx - m0;
+        const kO = 4 * (r * stripW + c);
+        const k0 = 4 * (r * stripW + m0), k1 = 4 * (r * stripW + m1);
+        const aM = (data[k0 + 3] * (1 - mf) + data[k1 + 3] * mf) / 255;
+        const aO = data[kO + 3] / 255;
+        const a = aM * (1 - u) + aO * u;
+        const dst = 4 * (r * legW + c);
+        if (a > 1e-4) {
+          const wM = aM * (1 - u), wO = aO * u;
+          for (let ch = 0; ch < 3; ch++) {
+            const mCol = data[k0 + ch] * (1 - mf) + data[k1 + ch] * mf;
+            comb[dst + ch] = (mCol * wM + data[kO + ch] * wO) / a;
+          }
+        }
+        comb[dst + 3] = a * 255;
+      }
+      combEdges[r] = rowEdges(comb, legW, r, 0, legW);
+    }
+    const sxScale = 0.89, syScale = 0.985;
+    const refEdge = combEdges[476 - stripY];
+    const refR = refEdge ? refEdge[1] : 76;
+    const originX = sockR - 1.5 - refR * sxScale;
+    const origRow = data.slice(4 * jointRow * stripW, 4 * (jointRow + 1) * stripW);
+    for (let r = jointRow; r < stripH; r++) {
+      data.fill(0, 4 * (r * stripW + divider), 4 * ((r + 1) * stripW));
+    }
+    for (let r = jointRow; r < stripH; r++) {
+      const stageY = stripY + r;
+      const srcR = jointRow + (stageY - 464) / syScale;
+      const r0 = Math.floor(srcR), r1 = r0 + 1;
+      if (r0 < 0 || r1 >= stripH) continue;
+      const e0 = combEdges[r0], e1 = combEdges[r1];
+      if (!e0 || !e1) continue;
+      const rf = srcR - r0;
+      const sl = mix(e0[0], e1[0], rf);
+      const sr = mix(e0[1], e1[1], rf);
+      const natL = originX + sl * sxScale;
+      const natR = originX + sr * sxScale;
+      const edgeBlend = smooth((stageY - 464) / 18);
+      const dstL = mix(sockL, natL, edgeBlend);
+      const dstR = mix(sockR, natR, edgeBlend);
+      const colorBlend = smooth((stageY - 464) / 12);
+      const span = Math.max(1e-4, dstR - dstL);
+      const xStart = Math.max(divider, Math.floor(dstL) - 3);
+      const xEnd = Math.min(stripW - 1, Math.ceil(dstR) + 3);
+      for (let c = xStart; c <= xEnd; c++) {
+        const u = (c - dstL) / span;
+        const sxF = sl + u * (sr - sl);
+        if (sxF < 0 || sxF >= legW - 1) continue;
+        const c0 = Math.floor(sxF), cf = sxF - c0;
+        const i00 = 4 * (r0 * legW + c0), i01 = i00 + 4;
+        const i10 = 4 * (r1 * legW + c0), i11 = i10 + 4;
+        const a0 = mix(comb[i00 + 3], comb[i01 + 3], cf) / 255;
+        const a1 = mix(comb[i10 + 3], comb[i11 + 3], cf) / 255;
+        const a = mix(a0, a1, rf);
+        if (a < 1e-4) continue;
+        const dst = 4 * (r * stripW + c);
+        let rgb0 = 0, rgb1 = 0, rgb2 = 0;
+        for (let ch = 0; ch < 3; ch++) {
+          const topP = mix(comb[i00 + ch] * (comb[i00 + 3] / 255), comb[i01 + ch] * (comb[i01 + 3] / 255), cf);
+          const botP = mix(comb[i10 + ch] * (comb[i10 + 3] / 255), comb[i11 + ch] * (comb[i11 + 3] / 255), cf);
+          const val = mix(topP, botP, rf) / a;
+          if (ch === 0) rgb0 = val;
+          else if (ch === 1) rgb1 = val;
+          else rgb2 = val;
+        }
+        if (colorBlend < 1) {
+          const oxF = Math.max(sockL + 1, Math.min(sockR - 1, sockL + u * (sockR - sockL)));
+          const oc0 = Math.max(divider, Math.min(stripW - 2, Math.floor(oxF)));
+          const ocf = oxF - oc0;
+          const ok0 = 4 * oc0, ok1 = ok0 + 4;
+          const oa0 = origRow[ok0 + 3] / 255, oa1 = origRow[ok1 + 3] / 255;
+          const oa = mix(oa0, oa1, ocf);
+          if (oa > 0.25) {
+            const or0 = mix(origRow[ok0] * oa0, origRow[ok1] * oa1, ocf) / oa;
+            const or1 = mix(origRow[ok0 + 1] * oa0, origRow[ok1 + 1] * oa1, ocf) / oa;
+            const or2 = mix(origRow[ok0 + 2] * oa0, origRow[ok1 + 2] * oa1, ocf) / oa;
+            rgb0 = mix(or0, rgb0, colorBlend);
+            rgb1 = mix(or1, rgb1, colorBlend);
+            rgb2 = mix(or2, rgb2, colorBlend);
+          }
+        }
+        data[dst] = Math.max(0, Math.min(255, Math.round(rgb0)));
+        data[dst + 1] = Math.max(0, Math.min(255, Math.round(rgb1)));
+        data[dst + 2] = Math.max(0, Math.min(255, Math.round(rgb2)));
+        data[dst + 3] = Math.max(0, Math.min(255, Math.round(a * 255)));
+      }
+    }
+    ctx.putImageData(image, localX, localY);
+    return { sheet: detachReadbackCanvas(canvas, "resident-held", 592, 452), rect: [0, 0, w, canvasHeight, ox, oy, w, canvasHeight] };
+  }
+  function backstep(ctx, sheet, frame, distance) {
+    if (distance === 0) {
+      ctx.drawImage(sheet, ...frame);
+      return;
+    }
+    for (const leg of LEG_DEPTH_ORDER) {
+      const step = residentFootstep(distance, leg);
+      drawResidentLeg(ctx, sheet, frame, LEG_EDGES[leg], LEG_EDGES[leg + 1], leg >= 2 ? FORELEG_JOINTS : LEG_JOINTS, step);
+    }
+    section(ctx, sheet, frame, 0, 0, 860, LEG_JOINTS[0][0] + 2);
+  }
+  async function prepareCoat(id, loadArt, edits) {
+    const color = loadArt("cast-resident/" + id + ".webp");
+    if (id === "ragdoll" || edits === void 0) return color;
+    const [paint, silhouette] = await Promise.all([color, loadArt("cast-resident/coverage.webp")]);
+    const canvas = document.createElement("canvas");
+    canvas.width = paint.width;
+    canvas.height = paint.height;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(silhouette, 0, 0);
+    if (edits.length) {
+      try {
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const bytes = Uint8Array.from(atob(edits), (c) => c.charCodeAt(0));
+        let position = 0;
+        for (let i = 0; i < bytes.length; ) {
+          let byte, shift = 0;
+          do {
+            byte = bytes[i++];
+            position += (byte & 127) << shift;
+            shift += 7;
+          } while (byte & 128);
+          pixels.data[position * 4 + 3] = bytes[i++];
+        }
+        ctx.putImageData(pixels, 0, 0);
+      } catch (err) {
+        console.warn("[KuroCat] prepareCoat getImageData fallback:", err);
+      }
+    }
+    ctx.globalCompositeOperation = "source-in";
+    ctx.drawImage(paint, 0, 0);
+    return detachReadbackCanvas(canvas, "resident-sheet", 1194, 574);
+  }
+  function createBlackCoatGrader(image, regions, frames, times, isRuff = false) {
+    const poolRole = isRuff ? "resident-fur" : "resident-sheet";
+    const minW = isRuff ? 589 : 1194;
+    const minH = isRuff ? 303 : 574;
+    const shade = isRuff ? SHADE_RUFF_LUT : SHADE_BODY_LUT;
+    const jobs = [];
+    const visited = /* @__PURE__ */ new Set();
+    for (let i = 0; i < frames.length; i++) {
+      const strength = smooth((times[i] - 0.75) / 0.15);
+      const frame = frames[i];
+      for (let j = 0; j < frame.length; j++) {
+        const index = frame[j];
+        if (index < 0 || visited.has(index)) continue;
+        visited.add(index);
+        if (!strength) continue;
+        jobs.push({ rect: regions[index], strength });
+      }
+    }
+    let srcImage = image;
+    let canvas = null;
+    let ctx = null;
+    let pixels = null;
+    let rgba = null;
+    let green = null;
+    let jobIdx = 0;
+    let result = null;
+    let disposed = false;
+    function init() {
+      if (canvas || result || disposed) return;
+      canvas = document.createElement("canvas");
+      canvas.width = srcImage.width;
+      canvas.height = srcImage.height;
+      ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(srcImage, 0, 0);
+      srcImage = null;
+      try {
+        pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      } catch (err) {
+        console.warn("[KuroCat] matchBlackCoat getImageData fallback:", err);
+        result = detachReadbackCanvas(canvas, poolRole, minW, minH);
+        canvas = ctx = null;
+        return;
+      }
+      rgba = pixels.data;
+      if (!isRuff) {
+        const len = canvas.width * canvas.height;
+        green = new Uint8Array(len);
+        for (let p = 0, k = 1; p < len; p++, k += 4) green[p] = rgba[k];
+      }
+    }
+    function processJob(job) {
+      const [x, y, w, h] = job.rect;
+      const strength = job.strength;
+      const width = canvas.width;
+      const offset = width << 1;
+      const yEnd = y + h;
+      const yWhiskerMax = yEnd - 2;
+      const yWhiskerMin = y + 2;
+      for (let row2 = y; row2 < yEnd; row2++) {
+        const rowBase = row2 * width;
+        const start = rowBase + x << 2;
+        const end = rowBase + x + w << 2;
+        const checkWhisker = green !== null && row2 >= yWhiskerMin && row2 < yWhiskerMax;
+        for (let k = start; k < end; k += 4) {
+          if (!rgba[k + 3]) continue;
+          const r = rgba[k], g = rgba[k + 1], b = rgba[k + 2];
+          const avg = (r + g + b) * 21846 + 32768 >> 16;
+          const maxC = r >= g ? r >= b ? r : b : g >= b ? g : b;
+          const minC = r <= g ? r <= b ? r : b : g <= b ? g : b;
+          let weight = strength * shade[avg] * NEUTRAL_LUT[maxC - minC];
+          if (!weight) continue;
+          if (checkWhisker && g >= 30) {
+            const p = k >> 2;
+            const up = green[p - offset];
+            const dn = green[p + offset];
+            const contrast = g - (up >= dn ? up : dn);
+            weight *= 1 - smooth((contrast - 3) / 7);
+          }
+          const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          rgba[k] = r + (0.79 * luma + 0.5 - r) * weight;
+          rgba[k + 1] = g + (0.8 * luma + 1 - g) * weight;
+          rgba[k + 2] = b + (0.86 * luma + 3 - b) * weight;
+        }
+      }
+    }
+    function finalize() {
+      if (result || disposed || !canvas) return result;
+      ctx.putImageData(pixels, 0, 0);
+      result = detachReadbackCanvas(canvas, poolRole, minW, minH);
+      canvas = ctx = pixels = rgba = green = null;
+      return result;
+    }
+    function step(deadline) {
+      if (result || disposed) return result;
+      init();
+      if (result || disposed) return result;
+      while (jobIdx < jobs.length) {
+        processJob(jobs[jobIdx++]);
+        if (deadline !== void 0 && performance.now() >= deadline) break;
+      }
+      if (jobIdx >= jobs.length) return finalize();
+      return null;
+    }
+    function finishAll() {
+      return step(void 0);
+    }
+    function dispose() {
+      disposed = true;
+      shrinkOwnedCanvas(canvas);
+      canvas = ctx = pixels = rgba = green = srcImage = null;
+    }
+    return { step, finishAll, isDone: () => result !== null, dispose };
+  }
+  async function prepareCastResident(id, loadArt, loadData, nativeBody, isCancelled) {
+    if (isCancelled?.()) return null;
+    const data = await loadData("cast-resident/poses.json");
+    if (!Object.prototype.hasOwnProperty.call(data.cast, id)) throw new Error("Unknown resident " + id);
+    const [coatImage, furImage, furLayout] = await Promise.all([
+      prepareCoat(id, loadArt, data.coverageEdits[id]),
+      loadArt("cast-resident/ruff.webp"),
+      loadData("cast-resident/ruff.json")
+    ]);
+    if (isCancelled?.()) {
+      shrinkOwnedCanvas(coatImage);
+      return null;
+    }
+    const { regions, turn: breakdowns, head, front, side } = data.cast[id];
+    const held = regions[0];
+    let bodyGrader = id === "black" ? createBlackCoatGrader(coatImage, regions, [...breakdowns, [0]], data.times, false) : null;
+    let ruffGrader = id === "black" ? createBlackCoatGrader(furImage, furLayout.regions, furLayout.cast[id].map((index) => [index]), data.times, true) : null;
+    let pendingCoatImage = id === "black" ? coatImage : null;
+    let sheet = id === "black" ? null : coatImage;
+    let furPaint = id === "black" ? null : furImage;
+    let heldSheet = null;
+    let heldRect = null;
+    let turnPhoto = null;
+    let turnContext = null;
+    let turnReady = false;
+    let disposed = false;
+    function finishHeldSetup() {
+      if (turnReady || disposed || !sheet || !furPaint) return;
+      const preparedHeld = prepareHeldPose(sheet, held);
+      heldSheet = preparedHeld.sheet;
+      heldRect = preparedHeld.rect;
+      const turnPool = acquirePooledCanvas("resident-turn", 860, 572, false);
+      turnPhoto = turnPool.canvas;
+      turnContext = turnPool.ctx;
+      turnReady = true;
+    }
+    function pump(budgetMs) {
+      if (turnReady || disposed) return;
+      const deadline = performance.now() + Math.max(0.5, budgetMs);
+      if (bodyGrader) {
+        const doneSheet = bodyGrader.step(deadline);
+        if (doneSheet) {
+          sheet = doneSheet;
+          bodyGrader = null;
+          if (pendingCoatImage && pendingCoatImage !== sheet) {
+            shrinkOwnedCanvas(pendingCoatImage);
+          }
+          pendingCoatImage = null;
+        }
+        if (performance.now() >= deadline) return;
+      }
+      if (ruffGrader) {
+        const doneRuff = ruffGrader.step(deadline);
+        if (doneRuff) {
+          furPaint = doneRuff;
+          ruffGrader = null;
+        }
+        if (performance.now() >= deadline) return;
+      }
+      if (sheet && furPaint) {
+        finishHeldSetup();
+      }
+    }
+    function ensureTurnReady() {
+      if (turnReady || disposed) return;
+      if (bodyGrader) {
+        sheet = bodyGrader.finishAll();
+        bodyGrader = null;
+        if (pendingCoatImage && pendingCoatImage !== sheet) {
+          shrinkOwnedCanvas(pendingCoatImage);
+        }
+        pendingCoatImage = null;
+      }
+      if (ruffGrader) {
+        furPaint = ruffGrader.finishAll();
+        ruffGrader = null;
+      }
+      finishHeldSetup();
+    }
+    let preparedPose = -1;
+    function drawTurn(ctx, i) {
+      if (i === breakdowns.length) {
+        ctx.drawImage(heldSheet, ...heldRect);
+        return;
+      }
+      if (i !== preparedPose) {
+        turnContext.clearRect(0, 0, turnPhoto.width, turnPhoto.height);
+        for (const region of breakdowns[i]) {
+          if (region >= 0) turnContext.drawImage(sheet, ...regions[region]);
+          else {
+            const band = -region - 1;
+            section(turnContext, heldSheet, heldRect, 0, data.bands[band], 860, data.bands[band + 1]);
+          }
+        }
+        if (id === "ragdoll") {
+          const count = data.bands.length - 2;
+          const stripTop = sheet.height - 14 * Math.ceil(breakdowns.length * count / 2);
+          for (let band = 0; band < count; band++) {
+            const index = i * count + band;
+            turnContext.drawImage(
+              sheet,
+              2 + index % 2 * 434,
+              stripTop + 1 + 14 * Math.floor(index / 2),
+              430,
+              12,
+              0,
+              data.bands[band + 1] - 6,
+              860,
+              12
+            );
+          }
+        }
+        preparedPose = i;
+      }
+      ctx.drawImage(turnPhoto, 0, 0);
+    }
+    const firstTail = tailBone(front), lastTail = tailBone(side);
+    const frontMask = tailShape([[860, 352], [661, 352], [661, 421], [669, 442], [668, 459], [664, 470], [658, 484], [651, 496], [860, 496]]);
+    const sideMask = tailShape([[0, 40], [344, 40], [344, 195], [329, 226], [313, 256], [305, 283], [308, 299], [304, 317], [299, 331], [297, 342], [298, 352], [0, 352]]);
+    function raisedFur(ctx, i, seconds) {
+      const rect = furLayout.regions[furLayout.cast[id][i]];
+      if (!rect) return;
+      const lift = smooth((seconds - TOUCH) / 0.15) * (1 - smooth((seconds - 1.87) / 1.02));
+      if (lift < 5e-3) return;
+      const [sx, sy, sw, sh, x, y, w, h] = rect;
+      ctx.drawImage(furPaint, sx, sy, sw, sh, x, y + h * (1 - lift), w, h * lift);
+    }
+    function turnTail(ctx, u) {
+      const startPhoto = u < 0.52;
+      const photo = startPhoto ? firstTail : lastTail;
+      const x = mix(firstTail.x, lastTail.x, u), y = mix(firstTail.y, lastTail.y, u);
+      const angle = mix(firstTail.angle, lastTail.angle, u);
+      const length = mix(firstTail.length, lastTail.length, u);
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle - photo.angle);
+      ctx.scale(length / photo.length, length / photo.length);
+      ctx.translate(-photo.x, -photo.y);
+      ctx.clip(startPhoto ? frontMask : sideMask);
+      if (startPhoto) ctx.drawImage(nativeBody, 0, 0);
+      else ctx.drawImage(sheet, ...held);
+      ctx.restore();
+      return [x + length * Math.cos(angle), y + length * Math.sin(angle)];
+    }
+    const draw = (ctx, t2, behind) => {
+      if (t2 <= TOUCH) {
+        const seatedHead = { x: 504.54, y: 190.37, width: 281.47, yaw: 0, pitch: 0, tension: 0 };
+        behind?.(seatedHead);
+        ctx.drawImage(nativeBody, 0, 0);
+        return {
+          tail: front.slice(2),
+          root: [ORIGIN, GROUND],
+          arch: 0,
+          pose: "seated",
+          eyeAnger: 0,
+          mouthOpen: 0,
+          head: seatedHead
+        };
+      }
+      if (t2 >= EXIT) return { tail: null, root: null, arch: 0, pose: "offstage", eyeAnger: 0, mouthOpen: 0 };
+      if (!turnReady) ensureTurnReady();
+      if (!turnReady) return { tail: null, root: null, arch: 0, pose: "offstage", eyeAnger: 0, mouthOpen: 0 };
+      const arch = smooth((t2 - TOUCH) / (HIGH - TOUCH));
+      const turn = smooth((t2 - TOUCH) / (0.935 - TOUCH));
+      const anger = smooth((t2 - TOUCH) / 0.105);
+      const distance = t2 > RETREAT ? retreatDistance(t2) : 0;
+      const turnedHead = {
+        x: mix(504.54, head[0], turn) - distance,
+        y: mix(190.37, head[1], turn),
+        width: mix(281.47, head[2], turn),
+        yaw: -45 * turn,
+        pitch: 0,
+        tension: anger
+      };
+      behind?.(turnedHead);
+      ctx.save();
+      ctx.translate(-distance, 0);
+      let tip = null;
+      if (t2 < 0.935) {
+        let i = 0;
+        while (i + 1 < data.times.length && t2 >= (data.times[i] + data.times[i + 1]) / 2) i++;
+        if (i !== breakdowns.length) {
+          const point = turnTail(ctx, arch);
+          if (arch < 1) tip = point;
+        }
+        raisedFur(ctx, i, t2);
+        drawTurn(ctx, i);
+      } else {
+        raisedFur(ctx, breakdowns.length, t2);
+        backstep(ctx, heldSheet, heldRect, distance);
+      }
+      ctx.restore();
+      return {
+        tail: tip,
+        root: [ORIGIN - distance, GROUND],
+        arch,
+        pose: t2 < HIGH ? "startle" : t2 <= RETREAT ? "arch" : "retreat",
+        eyeAnger: anger,
+        mouthOpen: 0,
+        head: turnedHead
+      };
+    };
+    draw.pump = pump;
+    draw.isComplete = () => turnReady;
+    draw.dispose = () => {
+      disposed = true;
+      bodyGrader?.dispose();
+      ruffGrader?.dispose();
+      bodyGrader = ruffGrader = null;
+      shrinkOwnedCanvas(pendingCoatImage);
+      shrinkOwnedCanvas(heldSheet);
+      shrinkOwnedCanvas(turnPhoto);
+      shrinkOwnedCanvas(sheet);
+      shrinkOwnedCanvas(furPaint);
+      pendingCoatImage = heldSheet = turnPhoto = turnContext = sheet = furPaint = null;
+    };
+    return draw;
+  }
+  var TOUCH, HIGH, RETREAT, EXIT, ORIGIN, GROUND, LEG_EDGES, LEG_JOINTS, FORELEG_JOINTS, LEG_DEPTH_ORDER, SHADE_BODY_LUT, SHADE_RUFF_LUT, NEUTRAL_LUT;
+  var init_castResident = __esm({
+    "src/renderer/kurocat/handoverLite/castResident.js"() {
+      "use strict";
+      init_residentStep();
+      init_canvasPool();
+      TOUCH = 0.72;
+      HIGH = 0.89;
+      RETREAT = 1.46;
+      EXIT = 4.42;
+      ORIGIN = 502.57;
+      GROUND = 560;
+      LEG_EDGES = [0, 374, 476, 592, 860];
+      LEG_JOINTS = [[464, 0], [478, 0.07], [491, 0.3], [509, 0.73], [522, 0.95], [529, 1], [572, 1]];
+      FORELEG_JOINTS = [[464, 0], [476, 0.09], [492, 0.34], [510, 0.66], [526, 0.91], [536, 1], [572, 1]];
+      LEG_DEPTH_ORDER = [1, 3, 0, 2];
+      SHADE_BODY_LUT = Float32Array.from({ length: 256 }, (_, v) => smooth((v - 5) / 13) * (1 - smooth((v - 43) / 24)));
+      SHADE_RUFF_LUT = Float32Array.from({ length: 256 }, (_, v) => smooth((v - 5) / 13) * (1 - smooth((v - 43) / 79)));
+      NEUTRAL_LUT = Float32Array.from({ length: 256 }, (_, v) => 1 - smooth((v - 10) / 13));
+    }
+  });
+
+  // src/renderer/kurocat/handoverLite/castHead.js
+  async function prepareHead(id, loadArt, loadData) {
+    const [color, coverage, layout] = await Promise.all([
+      loadArt("cast-guest/" + id + "/face.webp"),
+      loadArt("cast-guest/head-coverage.webp"),
+      loadData("cast-guest/head-layout.json")
+    ]);
+    const STRIP_H = 128;
+    const { ctx: stripCtx } = acquirePooledCanvas("guest-head-strip", layout.width, STRIP_H, true);
+    const { canvas: atlas, ctx } = acquirePooledCanvas("guest-head", layout.width, layout.height, false);
+    const channel = layout.channels[id];
+    let masked = true;
+    try {
+      for (let y = 0; y < layout.height; y += STRIP_H) {
+        const sh = Math.min(STRIP_H, layout.height - y);
+        stripCtx.clearRect(0, 0, layout.width, sh);
+        stripCtx.drawImage(coverage, 0, y, layout.width, sh, 0, 0, layout.width, sh);
+        const mask = stripCtx.getImageData(0, 0, layout.width, sh);
+        const pixels = mask.data;
+        for (let i = 0; i < pixels.length; i += 4) pixels[i + 3] = pixels[i + channel];
+        stripCtx.putImageData(mask, 0, 0);
+        ctx.drawImage(stripCtx.canvas, 0, 0, layout.width, sh, 0, y, layout.width, sh);
+      }
+    } catch (err) {
+      console.warn("[KuroCat] prepareHead getImageData fallback:", err);
+      ctx.clearRect(0, 0, layout.width, layout.height);
+      masked = false;
+    }
+    ctx.globalCompositeOperation = masked ? "source-atop" : "source-over";
+    ctx.imageSmoothingQuality = "high";
+    for (const [i, [, x, y, w, h]] of layout.views.entries()) {
+      ctx.drawImage(color, ...layout.tiles[i], x, y, w, h);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    return { atlas, views: layout.views };
+  }
+  var init_castHead = __esm({
+    "src/renderer/kurocat/handoverLite/castHead.js"() {
+      "use strict";
+      init_canvasPool();
+    }
+  });
+
+  // src/renderer/kurocat/handoverLite/coatMotion.js
+  function readRegion(scratchRole, image, sx, sy, sw, sh, onFail) {
+    const { ctx } = acquirePooledCanvas(scratchRole, Math.max(440, sw), Math.max(320, sh), true, false);
+    ctx.drawImage(image, sx, sy, sw, sh, 0, 0, sw, sh);
+    try {
+      return ctx.getImageData(0, 0, sw, sh).data;
+    } catch (err) {
+      onFail(err);
+      return null;
+    }
+  }
+  function correction(value) {
+    const delta = value - 128;
+    return delta + Math.sign(delta) * 2 * Math.max(0, Math.abs(delta) - 64);
+  }
+  function readFlow(steps, count, cols, rows) {
+    const values = new Int8Array(count * cols * rows * 2);
+    let cursor = 0;
+    for (let i = 0; i < values.length; i++) {
+      let code = steps.charCodeAt(cursor++) - 35;
+      if (code === 56) code = (steps.charCodeAt(cursor++) - 35) * 56 + steps.charCodeAt(cursor++) - 35;
+      const left = i % cols ? values[i - 1] : 0;
+      const above = Math.floor(i / cols) % rows ? values[i - cols] : 0;
+      const corner = i % cols && Math.floor(i / cols) % rows ? values[i - cols - 1] : 0;
+      const prediction = Math.min(Math.max(left, above), Math.max(Math.min(left, above), left + above - corner));
+      values[i] = prediction + (code >>> 1 ^ -(code & 1));
+    }
+    return values;
+  }
+  function createCoatExpander(layout, keyImage, patchImage) {
+    const { frames, keys, patches, steps, grid } = layout.motion;
+    const [cols, rows] = grid;
+    const flow = readFlow(steps, layout.motion.flows ?? patches.length, cols, rows);
+    const gridSize = cols * rows;
+    const shiftsX = new Float32Array(cols);
+    const shiftsY = new Float32Array(cols);
+    const keyCache = /* @__PURE__ */ new Map();
+    let keySrc = keyImage;
+    let patchSrc = patchImage;
+    let readbackFailed = false;
+    let disposed = false;
+    const onReadbackFail = (err) => {
+      if (!readbackFailed) {
+        readbackFailed = true;
+        console.warn("[KuroCat] expandCoat getImageData fallback:", err);
+      }
+    };
+    function paintPoseToTargets(pose, dstCtx, targets) {
+      if (disposed || !targets.length) return;
+      const frame = frames[pose];
+      const rect = layout.rects[pose];
+      if (!frame || !rect) return;
+      const [key, patch] = frame;
+      const [, , w, h] = rect;
+      if (key < 0) {
+        const [px2, py2] = patches[patch];
+        for (let t2 = 0; t2 < targets.length; t2++) {
+          const [dx, dy, dw, dh] = targets[t2];
+          dstCtx.drawImage(patchSrc, px2 - 1, py2 - 1, w + 2, h + 2, dx - 1, dy - 1, dw + 2, dh + 2);
+        }
+        return;
+      }
+      const [kx, ky, kw, kh] = keys[key];
+      if (patch === void 0 || readbackFailed) {
+        for (let t2 = 0; t2 < targets.length; t2++) {
+          const [dx, dy, dw, dh] = targets[t2];
+          dstCtx.drawImage(keySrc, kx - 1, ky - 1, kw + 2, kh + 2, dx - 1, dy - 1, dw + 2, dh + 2);
+        }
+        return;
+      }
+      let keyTile = keyCache.get(key);
+      if (keyTile === void 0) {
+        keyTile = readRegion("expand-key-read", keySrc, kx, ky, kw, kh, onReadbackFail);
+        keyCache.set(key, keyTile);
+      }
+      const [px, py] = patches[patch];
+      const patchTile = readbackFailed ? null : readRegion("expand-patch-read", patchSrc, px, py, w, h, onReadbackFail);
+      if (!keyTile || !patchTile) {
+        for (let t2 = 0; t2 < targets.length; t2++) {
+          const [dx, dy, dw, dh] = targets[t2];
+          dstCtx.drawImage(keySrc, kx - 1, ky - 1, kw + 2, kh + 2, dx - 1, dy - 1, dw + 2, dh + 2);
+        }
+        return;
+      }
+      const tile = acquireScratchTile(dstCtx, w + 2, h + 2);
+      const pixels = tile.data;
+      const stride = w + 2 << 2;
+      const keyStride = kw << 2;
+      const { xBase, xCell, xMix } = acquireExpandRowScratch(w);
+      const kwOverW = kw / w;
+      const colsM1 = cols - 1;
+      const colsM2 = cols - 2;
+      const wM1 = Math.max(1, w - 1);
+      const rowsM1 = rows - 1;
+      const rowsM2 = rows - 2;
+      const hM1 = Math.max(1, h - 1);
+      const khOverH = kh / h;
+      for (let i = 0; i < w; i++) {
+        xBase[i] = (i + 0.5) * kwOverW - 0.5;
+        const u = i * colsM1 / wM1;
+        const cell = u | 0;
+        const clamped = cell > colsM2 ? colsM2 : cell;
+        xCell[i] = clamped;
+        xMix[i] = u - clamped;
+      }
+      const kwMax = kw - 1, kwLim = kw - 2, khMax = kh - 1, khLim = kh - 2;
+      const patchBaseOffset = patch * 2 * gridSize;
+      for (let j = 0; j < h; j++) {
+        const v = j * rowsM1 / hM1;
+        const rowRaw = v | 0;
+        const row2 = rowRaw > rowsM2 ? rowsM2 : rowRaw;
+        const mix2 = v - row2;
+        const invMix = 1 - mix2;
+        const iy = patchBaseOffset + row2 * cols;
+        const ix = iy + gridSize;
+        for (let c = 0; c < cols; c++) {
+          shiftsY[c] = 0.5 * (flow[iy + c] * invMix + flow[iy + c + cols] * mix2);
+          shiftsX[c] = 0.5 * (flow[ix + c] * invMix + flow[ix + c + cols] * mix2);
+        }
+        const yBase = (j + 0.5) * khOverH - 0.5;
+        let p = j * w << 2;
+        let dst = (1 + j) * stride + 4;
+        for (let i = 0; i < w; i++, p += 4, dst += 4) {
+          const k = xCell[i], a = xMix[i], b = 1 - a;
+          let sx = xBase[i] + shiftsX[k] * b + shiftsX[k + 1] * a;
+          let sy = yBase + shiftsY[k] * b + shiftsY[k + 1] * a;
+          if (sx < 0) sx = 0;
+          else if (sx > kwMax) sx = kwMax;
+          if (sy < 0) sy = 0;
+          else if (sy > khMax) sy = khMax;
+          let left = sx | 0;
+          if (left > kwLim) left = kwLim;
+          let top = sy | 0;
+          if (top > khLim) top = khLim;
+          const fx = sx - left, invFx = 1 - fx, fy = sy - top, invFy = 1 - fy;
+          const w00 = invFx * invFy, w01 = fx * invFy, w10 = invFx * fy, w11 = fx * fy;
+          const c00 = top * keyStride + (left << 2);
+          const c10 = c00 + keyStride;
+          pixels[dst] = (keyTile[c00] * w00 + keyTile[c00 + 4] * w01 + keyTile[c10] * w10 + keyTile[c10 + 4] * w11 + 0.5 | 0) + corrections[patchTile[p]];
+          pixels[dst + 1] = (keyTile[c00 + 1] * w00 + keyTile[c00 + 5] * w01 + keyTile[c10 + 1] * w10 + keyTile[c10 + 5] * w11 + 0.5 | 0) + corrections[patchTile[p + 1]];
+          pixels[dst + 2] = (keyTile[c00 + 2] * w00 + keyTile[c00 + 6] * w01 + keyTile[c10 + 2] * w10 + keyTile[c10 + 6] * w11 + 0.5 | 0) + corrections[patchTile[p + 2]];
+          pixels[dst + 3] = 255;
+        }
+        const start = (j + 1) * stride;
+        pixels.copyWithin(start, start + 4, start + 8);
+        pixels.copyWithin(start + stride - 4, start + stride - 8, start + stride - 4);
+      }
+      pixels.copyWithin(0, stride, 2 * stride);
+      pixels.copyWithin((h + 1) * stride, h * stride, (h + 1) * stride);
+      for (let t2 = 0; t2 < targets.length; t2++) {
+        const [dx, dy, dw, dh] = targets[t2];
+        if (dw === w && dh === h) {
+          dstCtx.putImageData(tile, dx - 1, dy - 1);
+        } else {
+          const { canvas: tmpCanvas, ctx: tmpCtx } = acquirePooledCanvas(
+            "expand-patch-read",
+            Math.max(440, w + 2),
+            Math.max(320, h + 2),
+            true,
+            false
+          );
+          tmpCtx.putImageData(tile, 0, 0);
+          dstCtx.drawImage(tmpCanvas, 0, 0, w + 2, h + 2, dx - 1, dy - 1, dw + 2, dh + 2);
+        }
+      }
+    }
+    function dispose() {
+      disposed = true;
+      keyCache.clear();
+      keySrc = null;
+      patchSrc = null;
+    }
+    return { paintPoseToTargets, dispose };
+  }
+  var corrections;
+  var init_coatMotion = __esm({
+    "src/renderer/kurocat/handoverLite/coatMotion.js"() {
+      "use strict";
+      init_yieldSlice();
+      init_canvasPool();
+      corrections = Int16Array.from({ length: 256 }, (_, value) => correction(value));
+    }
+  });
+
+  // src/renderer/kurocat/handoverLite/guestCoatTurn.js
+  function surface(width, height, readFrequently = false) {
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    return readFrequently ? canvas.getContext("2d", { willReadFrequently: true }) : canvas.getContext("2d");
+  }
+  function bodyPaintSync(native) {
+    const x = 325, y = 293, w = native.width - x, h = native.height - y;
+    const ctx = surface(w, h, true);
+    ctx.drawImage(native, -x, -y);
+    let data;
+    try {
+      data = ctx.getImageData(0, 0, w, h).data;
+    } catch (err) {
+      console.warn("[KuroCat] registerGuestCoat getImageData fallback:", err);
+      ctx.canvas.width = ctx.canvas.height = 1;
+      return null;
+    }
+    ctx.canvas.width = ctx.canvas.height = 1;
+    const wh = w * h;
+    const wMinus1 = w - 1;
+    const wBytes = w << 2;
+    const lastRowStart = wh - w;
+    const queue = new Int32Array(wh);
+    let end = 0;
+    for (let p = 0, k = 3; p < wh; p++, k += 4) {
+      if (data[k] >= 180) queue[end++] = p;
+      else data[k] = 0;
+    }
+    for (let i = 0; i < end; i++) {
+      const p = queue[i];
+      const p4 = p << 2;
+      const r = data[p4], g = data[p4 + 1], b = data[p4 + 2];
+      const col = p % w;
+      if (col > 0) {
+        const q4 = p4 - 4;
+        if (!data[q4 + 3]) {
+          data[q4] = r;
+          data[q4 + 1] = g;
+          data[q4 + 2] = b;
+          data[q4 + 3] = 255;
+          queue[end++] = p - 1;
+        }
+      }
+      if (col < wMinus1) {
+        const q4 = p4 + 4;
+        if (!data[q4 + 3]) {
+          data[q4] = r;
+          data[q4 + 1] = g;
+          data[q4 + 2] = b;
+          data[q4 + 3] = 255;
+          queue[end++] = p + 1;
+        }
+      }
+      if (p >= w) {
+        const q4 = p4 - wBytes;
+        if (!data[q4 + 3]) {
+          data[q4] = r;
+          data[q4 + 1] = g;
+          data[q4 + 2] = b;
+          data[q4 + 3] = 255;
+          queue[end++] = p - w;
+        }
+      }
+      if (p < lastRowStart) {
+        const q4 = p4 + wBytes;
+        if (!data[q4 + 3]) {
+          data[q4] = r;
+          data[q4 + 1] = g;
+          data[q4 + 2] = b;
+          data[q4 + 3] = 255;
+          queue[end++] = p + w;
+        }
+      }
+    }
+    return { data, w, h, originX: 502.57 - x, originY: 560 - y };
+  }
+  function project(ctx, rect, frame, grid, mesh, source, dxRow, dyRow) {
+    const [left, top, w, h] = rect;
+    const [, ox, oy, width, height] = frame;
+    const paint = acquireScratchTile(ctx, w + 2, h + 2);
+    const out = paint.data;
+    const { cols, rows } = mesh;
+    const colsM1 = cols - 1, colsM2 = cols - 2;
+    const rowsM1 = rows - 1, rowsM2 = rows - 2;
+    const invW = 1 / w, invH = 1 / h;
+    const { xBase, xFx, xCell } = acquireProjectRowScratch(w);
+    const originXOffset = ox + source.originX - 0.5;
+    for (let i = 0; i < w; i++) {
+      const u = (i + 0.5) * invW;
+      xBase[i] = originXOffset + u * width;
+      const gx = u * colsM1;
+      const cx = gx | 0;
+      const clamped = cx > colsM2 ? colsM2 : cx;
+      xCell[i] = clamped;
+      xFx[i] = gx - clamped;
+    }
+    const pixels = source.data;
+    const swMax = source.w - 1, swLim = source.w - 2;
+    const shMax = source.h - 1, shLim = source.h - 2;
+    const srcStride = source.w << 2;
+    const outStride = w + 2 << 2;
+    const originYOffset = oy + source.originY - 0.5;
+    const rowStep = cols << 1;
+    for (let j = 0; j < h; j++) {
+      const v = (j + 0.5) * invH;
+      const gy = v * rowsM1;
+      const cyRaw = gy | 0;
+      const cellY = cyRaw > rowsM2 ? rowsM2 : cyRaw;
+      const fy = gy - cellY;
+      const invFy = 1 - fy;
+      const rowK = cellY * rowStep;
+      const botK = rowK + rowStep;
+      for (let c = 0; c < cols; c++) {
+        const k = rowK + (c << 1);
+        const b = botK + (c << 1);
+        dxRow[c] = 0.5 * (invFy * grid[k] + fy * grid[b]);
+        dyRow[c] = 0.5 * (invFy * grid[k + 1] + fy * grid[b + 1]);
+      }
+      const yBase = originYOffset + v * height;
+      let dst = (j + 1) * outStride + 4;
+      for (let i = 0; i < w; i++, dst += 4) {
+        const cx = xCell[i], fx = xFx[i], invFx = 1 - fx;
+        let sx = xBase[i] + invFx * dxRow[cx] + fx * dxRow[cx + 1];
+        let sy = yBase + invFx * dyRow[cx] + fx * dyRow[cx + 1];
+        if (sx < 0) sx = 0;
+        else if (sx > swMax) sx = swMax;
+        if (sy < 0) sy = 0;
+        else if (sy > shMax) sy = shMax;
+        let px = sx | 0;
+        if (px > swLim) px = swLim;
+        let py = sy | 0;
+        if (py > shLim) py = shLim;
+        const a = sx - px, invA = 1 - a;
+        const b = sy - py, invB = 1 - b;
+        const w00 = invA * invB, w01 = a * invB, w10 = invA * b, w11 = a * b;
+        const near = py * srcStride + (px << 2);
+        const far = near + srcStride;
+        out[dst] = pixels[near] * w00 + pixels[near + 4] * w01 + pixels[far] * w10 + pixels[far + 4] * w11;
+        out[dst + 1] = pixels[near + 1] * w00 + pixels[near + 5] * w01 + pixels[far + 1] * w10 + pixels[far + 5] * w11;
+        out[dst + 2] = pixels[near + 2] * w00 + pixels[near + 6] * w01 + pixels[far + 2] * w10 + pixels[far + 6] * w11;
+        out[dst + 3] = 255;
+      }
+      const rowStart = (j + 1) * outStride;
+      out.copyWithin(rowStart, rowStart + 4, rowStart + 8);
+      out.copyWithin(rowStart + outStride - 4, rowStart + outStride - 8, rowStart + outStride - 4);
+    }
+    out.copyWithin(0, outStride, 2 * outStride);
+    out.copyWithin((h + 1) * outStride, h * outStride, (h + 1) * outStride);
+    ctx.putImageData(paint, left - 1, top - 1);
+  }
+  function applyLegShading(ctx, target, row2, phase, weight) {
+    const [x, y, w, h] = target;
+    const [, ox, oy, width, height, pawX, pawY] = row2;
+    const advance = phase <= 0.25 ? phase * 150 : phase <= 0.75 ? (0.5 - phase) * 150 : (phase - 1) * 150;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    ctx.translate(x, y);
+    ctx.scale(w / width, h / height);
+    ctx.translate(-ox, -oy);
+    function shade(cx, cy, rx, ry, alpha) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(rx, ry);
+      const light = ctx.createRadialGradient(0, 0, 0.16, 0, 0, 1);
+      light.addColorStop(0, "rgba(57,53,55," + alpha * weight + ")");
+      light.addColorStop(1, "rgba(57,53,55,0)");
+      ctx.fillStyle = light;
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
+    }
+    shade(-70 + advance, -42, 48, 89, 0.17);
+    shade(46 + advance, -54, 46, 79, 0.27);
+    shade(pawX + 11, pawY + 6, 34, 23, 0.12);
+    ctx.restore();
+  }
+  function blitStaticRect(ctx, img, srcRect, dstRect) {
+    const [sx, sy, sw, sh] = srcRect;
+    const [dx, dy, dw, dh] = dstRect;
+    const padL = sx > 0 ? 1 : 0;
+    const padT = sy > 0 ? 1 : 0;
+    const padR = sx + sw + 1 <= img.width ? 1 : 0;
+    const padB = sy + sh + 1 <= img.height ? 1 : 0;
+    if (dw === sw && dh === sh) {
+      ctx.drawImage(
+        img,
+        sx - padL,
+        sy - padT,
+        sw + padL + padR,
+        sh + padT + padB,
+        dx - padL,
+        dy - padT,
+        sw + padL + padR,
+        sh + padT + padB
+      );
+    } else {
+      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    }
+  }
+  function createGuestCoatAtlas({
+    paintImage,
+    keyImage,
+    layout,
+    rects,
+    indices,
+    motion,
+    mesh,
+    nativeBody,
+    onComplete
+  }) {
+    const frames = [...motion.geometry.lower, ...motion.geometry.seat].filter((row2) => row2[0] >= mesh.first);
+    const stride = 2 * mesh.rows * mesh.cols;
+    const meshPoseIds = new Set(frames.map((row2) => row2[0]));
+    const origRects = rects.slice();
+    const targetW = layout.motion ? Math.max(...layout.rects.map(([x, , w]) => x + w + 1)) : paintImage.width;
+    const wholeWidth = Math.max(1536, targetW);
+    let packX = 1, packY = 1, lineH = 0;
+    function allocate(w, h) {
+      if (packX + w + 1 > wholeWidth) {
+        packX = 1;
+        packY += lineH + 2;
+        lineH = 0;
+      }
+      const tile = [packX, packY, w, h];
+      packX += w + 2;
+      lineH = Math.max(lineH, h);
+      return tile;
+    }
+    const legs = [];
+    const legPoseIds = /* @__PURE__ */ new Set();
+    function shadeClip(clip, weights) {
+      const poses = motion.geometry[clip];
+      poses.forEach((row2, i) => {
+        const strength = weights(i, poses.length);
+        if (!strength || meshPoseIds.has(row2[0])) return;
+        const origBaseIdx = indices[row2[0]];
+        const srcRect = origRects[origBaseIdx];
+        legs.push({
+          row: row2,
+          origBaseIdx,
+          source: srcRect,
+          target: null,
+          rectIdx: -1,
+          phase: clip === "walk" ? i / poses.length : 0,
+          strength
+        });
+        legPoseIds.add(row2[0]);
+      });
+    }
+    shadeClip("walk", () => 1);
+    shadeClip("extend", (i) => Math.max(0, 1 - i / 5));
+    shadeClip("recover", (i, n) => Math.max(0, 1 - (n - 1 - i) / 5));
+    shadeClip("lower", (i) => Math.max(0, 1 - i / 5));
+    const liveBaseIndices = /* @__PURE__ */ new Set();
+    for (const poses of Object.values(motion.geometry)) {
+      for (const row2 of poses) {
+        const poseId = row2[0];
+        if (!meshPoseIds.has(poseId) && !legPoseIds.has(poseId)) {
+          liveBaseIndices.add(indices[poseId]);
+        }
+      }
+    }
+    const copiedBase = [];
+    for (const origIdx of liveBaseIndices) {
+      const origRect = origRects[origIdx];
+      if (!origRect) continue;
+      copiedBase.push({ origIdx, origRect, newRect: null });
+    }
+    const tiles = frames.map((row2) => ({
+      row: row2,
+      origBaseIdx: indices[row2[0]],
+      w: Math.round(row2[3] * 0.48),
+      h: Math.round(row2[4] * 0.48),
+      rect: null,
+      rectIdx: -1
+    }));
+    const packJobs = [];
+    for (const item of copiedBase) packJobs.push({ w: item.origRect[2], h: item.origRect[3], assign: (r) => {
+      item.newRect = r;
+    } });
+    for (const limb of legs) packJobs.push({ w: limb.source[2], h: limb.source[3], assign: (r) => {
+      limb.target = r;
+    } });
+    for (const t2 of tiles) packJobs.push({ w: t2.w, h: t2.h, assign: (r) => {
+      t2.rect = r;
+    } });
+    packJobs.sort((a, b) => b.h - a.h || b.w - a.w);
+    for (const job of packJobs) job.assign(allocate(job.w, job.h));
+    const requiredH = packY + lineH + 1;
+    const bucketH = requiredH <= 1280 ? 1280 : Math.max(2432, requiredH);
+    const { canvas, ctx } = acquirePooledCanvas("guest-coat", wholeWidth, bucketH, false);
+    const baseGroups = /* @__PURE__ */ new Map();
+    function getGroup(origBaseIdx) {
+      let g = baseGroups.get(origBaseIdx);
+      if (!g) {
+        g = { origBaseIdx, origRect: origRects[origBaseIdx], baseTarget: null, legs: [], done: false };
+        baseGroups.set(origBaseIdx, g);
+      }
+      return g;
+    }
+    for (const item of copiedBase) {
+      rects[item.origIdx] = item.newRect;
+      getGroup(item.origIdx).baseTarget = { rectIdx: item.origIdx, rect: item.newRect };
+    }
+    for (const limb of legs) {
+      limb.rectIdx = rects.push(limb.target) - 1;
+      indices[limb.row[0]] = limb.rectIdx;
+      getGroup(limb.origBaseIdx).legs.push(limb);
+    }
+    for (const t2 of tiles) {
+      t2.rectIdx = rects.push(t2.rect) - 1;
+      indices[t2.row[0]] = t2.rectIdx;
+    }
+    const baked = new Uint8Array(rects.length);
+    const rectTasks = new Array(rects.length);
+    for (const group of baseGroups.values()) {
+      const task = { kind: "group", group };
+      if (group.baseTarget) rectTasks[group.baseTarget.rectIdx] = task;
+      for (const limb of group.legs) rectTasks[limb.rectIdx] = task;
+    }
+    for (let i = 0; i < tiles.length; i++) {
+      rectTasks[tiles[i].rectIdx] = { kind: "warp", warpIdx: i };
+    }
+    let paintSrc = paintImage;
+    let nativeSrc = nativeBody;
+    let expander = layout.motion ? createCoatExpander(layout, keyImage, paintImage) : null;
+    let bytes = Uint8Array.from(atob(mesh.delta), (ch) => ch.charCodeAt(0));
+    let changes = new DataView(bytes.buffer);
+    let grid = new Int16Array(stride);
+    let dxRow = new Float32Array(mesh.cols);
+    let dyRow = new Float32Array(mesh.cols);
+    let bodySource = void 0;
+    let nextWarpIdx = 0;
+    let remainingUnits = baseGroups.size + tiles.length;
+    let completed = remainingUnits === 0;
+    let disposed = false;
+    function releaseWorkingState() {
+      expander?.dispose();
+      expander = null;
+      paintSrc = null;
+      nativeSrc = null;
+      bodySource = null;
+      bytes = null;
+      changes = null;
+      grid = null;
+      dxRow = null;
+      dyRow = null;
+    }
+    function markCompleteIfDone() {
+      if (!completed && remainingUnits <= 0) {
+        completed = true;
+        queueIdx = queue.length;
+        releaseWorkingState();
+        onComplete?.();
+      }
+    }
+    function bakeGroup(group) {
+      if (group.done || disposed) return;
+      group.done = true;
+      remainingUnits--;
+      const destRects = [];
+      if (group.baseTarget) destRects.push(group.baseTarget.rect);
+      for (let i = 0; i < group.legs.length; i++) destRects.push(group.legs[i].target);
+      if (expander) {
+        expander.paintPoseToTargets(group.origBaseIdx, ctx, destRects);
+      } else if (paintSrc) {
+        for (let i = 0; i < destRects.length; i++) {
+          blitStaticRect(ctx, paintSrc, group.origRect, destRects[i]);
+        }
+      }
+      if (group.baseTarget) {
+        baked[group.baseTarget.rectIdx] = 1;
+      }
+      for (let i = 0; i < group.legs.length; i++) {
+        const limb = group.legs[i];
+        applyLegShading(ctx, limb.target, limb.row, limb.phase, limb.strength);
+        baked[limb.rectIdx] = 1;
+      }
+      markCompleteIfDone();
+    }
+    function ensureBodyPaint() {
+      if (bodySource !== void 0 || disposed) return;
+      bodySource = nativeSrc ? bodyPaintSync(nativeSrc) : null;
+    }
+    function bakeWarpUpTo(targetWarpIdx) {
+      if (disposed || nextWarpIdx > targetWarpIdx) return;
+      ensureBodyPaint();
+      while (nextWarpIdx <= targetWarpIdx && nextWarpIdx < tiles.length) {
+        const i = nextWarpIdx++;
+        const t2 = tiles[i];
+        for (let j = 0; j < stride; j++) {
+          grid[j] += changes.getInt16(2 * (i * stride + j), true);
+        }
+        if (bodySource) {
+          project(ctx, t2.rect, t2.row, grid, mesh, bodySource, dxRow, dyRow);
+        } else if (expander) {
+          expander.paintPoseToTargets(t2.origBaseIdx, ctx, [t2.rect]);
+        } else if (paintSrc && origRects[t2.origBaseIdx]) {
+          blitStaticRect(ctx, paintSrc, origRects[t2.origBaseIdx], t2.rect);
+        }
+        baked[t2.rectIdx] = 1;
+        remainingUnits--;
+      }
+      markCompleteIfDone();
+    }
+    const queue = [];
+    const queuedGroups = /* @__PURE__ */ new Set();
+    function enqueueRow(row2) {
+      const task = rectTasks[indices[row2[0]]];
+      if (task && task.kind === "group" && !queuedGroups.has(task.group)) {
+        queuedGroups.add(task.group);
+        queue.push(task);
+      }
+    }
+    const clipOrder = ["walk", "extend", "flinch", "watch", "recover", "lower"];
+    for (const clip of clipOrder) {
+      const rows = motion.geometry[clip];
+      if (!rows) continue;
+      for (let i = 0; i < rows.length; i++) enqueueRow(rows[i]);
+    }
+    for (const group of baseGroups.values()) {
+      if (!queuedGroups.has(group)) {
+        queuedGroups.add(group);
+        queue.push({ kind: "group", group });
+      }
+    }
+    if (tiles.length > 0) {
+      queue.push({ kind: "bodyPaint" });
+      for (let i = 0; i < tiles.length; i++) {
+        queue.push({ kind: "warp", warpIdx: i });
+      }
+    }
+    let queueIdx = 0;
+    function ensureRect(rectIdx) {
+      if (baked[rectIdx] || disposed) return;
+      const task = rectTasks[rectIdx];
+      if (!task) return;
+      if (task.kind === "group") {
+        bakeGroup(task.group);
+      } else if (task.kind === "warp") {
+        bakeWarpUpTo(task.warpIdx);
+      }
+    }
+    function pump(budgetMs) {
+      if (completed || disposed) return;
+      const deadline = performance.now() + Math.max(0.5, budgetMs);
+      while (queueIdx < queue.length && !completed && !disposed) {
+        const item = queue[queueIdx++];
+        if (item.kind === "group") {
+          if (item.group.done) continue;
+          bakeGroup(item.group);
+        } else if (item.kind === "bodyPaint") {
+          if (bodySource !== void 0) continue;
+          ensureBodyPaint();
+        } else if (item.kind === "warp") {
+          if (nextWarpIdx > item.warpIdx) continue;
+          bakeWarpUpTo(item.warpIdx);
+        }
+        if (performance.now() >= deadline) break;
+      }
+      markCompleteIfDone();
+    }
+    const openingRows = [
+      motion.geometry.walk?.[0],
+      motion.geometry.walk?.[1],
+      motion.geometry.walk?.[2],
+      motion.geometry.extend?.[0]
+    ];
+    for (const row2 of openingRows) {
+      if (row2) ensureRect(indices[row2[0]]);
+    }
+    markCompleteIfDone();
+    return {
+      canvas,
+      ensureRect,
+      pump,
+      isComplete: () => completed,
+      dispose() {
+        disposed = true;
+        releaseWorkingState();
+      }
+    };
+  }
+  var init_guestCoatTurn = __esm({
+    "src/renderer/kurocat/handoverLite/guestCoatTurn.js"() {
+      "use strict";
+      init_yieldSlice();
+      init_canvasPool();
+      init_coatMotion();
+    }
+  });
+
+  // src/renderer/kurocat/handoverLite/castGuest.js
+  var castGuest_exports = {};
+  __export(castGuest_exports, {
+    prepareCastGuest: () => prepareCastGuest
+  });
+  function shrinkOwnedCanvas2(el) {
+    if (el && typeof el.getContext === "function" && !isPooledCanvas(el)) {
+      el.width = 1;
+      el.height = 1;
+    }
+  }
+  async function prepareCastGuest(id, loadArt, loadData, nativeBody, restBody = nativeBody, isCancelled, onSourcesDone) {
+    let sourcesReleased = false;
+    const releaseSourcesOnce = () => {
+      if (!sourcesReleased) {
+        sourcesReleased = true;
+        onSourcesDone?.();
+      }
+    };
+    if (isCancelled?.()) {
+      releaseSourcesOnce();
+      return null;
+    }
+    if (id === "black") {
+      const actor2 = installActors(
+        (path) => path === "base/black.webp" ? Promise.resolve(restBody) : loadArt(path),
+        loadData
+      );
+      try {
+        await actor2.prepareGuest();
+      } finally {
+        releaseSourcesOnce();
+      }
+      if (isCancelled?.()) {
+        actor2.dispose?.();
+        return null;
+      }
+      const draw = actor2.drawGuest;
+      draw.isComplete = () => true;
+      draw.dispose = () => actor2.dispose?.();
+      return draw;
+    }
+    if (!colorfulCats.has(id)) {
+      releaseSourcesOnce();
+      throw new RangeError("Unknown guest cat " + id);
+    }
+    const base = "cast-guest/" + id + "/";
+    let atlas = null;
+    let head = null;
+    let actor = null;
+    try {
+      const [motion, face, paintImage, layout, preparedHead, mesh, prefetchedKeys] = await Promise.all([
+        loadData("guest-part/motion.json"),
+        loadData(base + "face.json"),
+        loadArt(base + "coat.webp"),
+        loadData(base + "coat.json"),
+        prepareHead(id, loadArt, loadData),
+        loadData("cast-guest/seat-warp.json"),
+        motionCoatCats.has(id) ? loadArt(base + "coat-keys.webp") : Promise.resolve(null)
+      ]);
+      head = preparedHead;
+      if (isCancelled?.()) {
+        shrinkOwnedCanvas2(head?.atlas);
+        releaseSourcesOnce();
+        return null;
+      }
+      const keyImage = layout.motion ? prefetchedKeys || await loadArt(base + "coat-keys.webp") : null;
+      if (isCancelled?.()) {
+        shrinkOwnedCanvas2(head?.atlas);
+        releaseSourcesOnce();
+        return null;
+      }
+      const paint = Array.from(atob(layout.poses), (char) => char.charCodeAt(0));
+      const rects = layout.rects.slice();
+      atlas = createGuestCoatAtlas({
+        paintImage,
+        keyImage,
+        layout,
+        rects,
+        indices: paint,
+        motion,
+        mesh,
+        nativeBody,
+        onComplete: releaseSourcesOnce
+      });
+      if (isCancelled?.()) {
+        atlas.dispose();
+        shrinkOwnedCanvas2(head?.atlas);
+        releaseSourcesOnce();
+        return null;
+      }
+      const geometry = Object.fromEntries(Object.entries(motion.geometry).map(
+        ([name, rows]) => [name, rows.map(([index, ...pose]) => [paint[index], ...pose])]
+      ));
+      const parts = {
+        "guest-part/neck.webp": "cast-guest/neck.webp",
+        "guest-part/lids.webp": base + "eyes.webp"
+      };
+      actor = installActors(
+        (path) => path === "base/black.webp" ? Promise.resolve(restBody) : path === "guest-part/face.webp" ? Promise.resolve(head.atlas) : path === "guest-part/lighting.webp" ? Promise.resolve(atlas.canvas) : loadArt(parts[path] || path),
+        (path) => path === "guest-part/motion.json" ? Promise.resolve({
+          ...motion,
+          ...face,
+          geometry,
+          views: head.views,
+          texture: layout.tile,
+          coatRects: rects,
+          ensureCoat: atlas.ensureRect
+        }) : loadData(path)
+      );
+      await actor.prepareGuest();
+      if (isCancelled?.()) {
+        actor.dispose?.();
+        atlas.dispose();
+        shrinkOwnedCanvas2(head?.atlas);
+        releaseSourcesOnce();
+        return null;
+      }
+      const draw = actor.drawGuest;
+      const ownedAtlas = atlas;
+      const ownedHeadAtlas = head.atlas;
+      const ownedActor = actor;
+      draw.pump = (budgetMs) => ownedAtlas.pump(budgetMs);
+      draw.isComplete = () => ownedAtlas.isComplete();
+      draw.dispose = () => {
+        ownedActor.dispose?.();
+        ownedAtlas.dispose();
+        shrinkOwnedCanvas2(ownedAtlas.canvas);
+        shrinkOwnedCanvas2(ownedHeadAtlas);
+        releaseSourcesOnce();
+      };
+      return draw;
+    } catch (err) {
+      actor?.dispose?.();
+      atlas?.dispose();
+      shrinkOwnedCanvas2(head?.atlas);
+      releaseSourcesOnce();
+      throw err;
+    }
+  }
+  var colorfulCats, motionCoatCats;
+  var init_castGuest = __esm({
+    "src/renderer/kurocat/handoverLite/castGuest.js"() {
+      "use strict";
+      init_castHead();
+      init_actors();
+      init_guestCoatTurn();
+      init_canvasPool();
+      colorfulCats = /* @__PURE__ */ new Set(["siamese", "ragdoll", "orange-tabby", "calico", "tuxedo"]);
+      motionCoatCats = /* @__PURE__ */ new Set(["orange-tabby", "calico", "tuxedo"]);
+    }
+  });
+
   // src/renderer/index.tsx
   var import_client = __toESM(require_client());
 
@@ -7565,9 +10029,10546 @@
     }
   }
 
+  // src/renderer/kurocat/builtinCats.ts
+  var BUILTIN_WEB_CATS = [
+    {
+      id: "black",
+      name: "\u5C0F\u9ED1\u732B",
+      emoji: "\u{1F408}\u200D\u2B1B",
+      builtin: true,
+      furColor: "#141314",
+      legLineColor: "rgba(210, 212, 216, 0.64)",
+      pattern: "solid",
+      earOuterColor: "#141314",
+      tailColor: "#141314",
+      tailFluffy: false,
+      tailStripes: false,
+      eyeColorTop: "#d4f044",
+      eyeColorBottom: "#d4f044",
+      pupilColor: "#0e0e10",
+      eyeCatchlight: false,
+      squintColor: "#d4f044",
+      whiskerColor: "rgba(205, 208, 214, 0.54)",
+      armColor: "#141314",
+      pawColor: "#141314",
+      armCreaseColor: "rgba(216, 218, 222, 0.64)",
+      accentColor: "#d2f244",
+      accentSideColor: "#8cb014",
+      spots: []
+    },
+    {
+      id: "ragdoll",
+      name: "\u5E03\u5076\u732B",
+      emoji: "\u{1F431}",
+      builtin: true,
+      furColor: "#fbf9f3",
+      furSecondaryColor: "#e8e2d6",
+      outlineColor: "#5d5148",
+      legLineColor: "rgba(93, 81, 72, 0.65)",
+      pattern: "bicolor",
+      maskColor: "#9e8e7f",
+      foreheadBridgeColor: "#d0c2b0",
+      flankColor: "#8a7b6c",
+      bellyBibColor: "#fbf9f3",
+      earOuterColor: "#8b7c6e",
+      earTipColor: "#463b33",
+      earInnerColor: "#dec4be",
+      earTuftColor: "#fcf9f2",
+      tailColor: "#726356",
+      tailTipColor: "#584b40",
+      tailFluffy: true,
+      tailStripes: false,
+      eyeColorTop: "#2c5594",
+      eyeColorBottom: "#a3d2f2",
+      pupilColor: "#101624",
+      eyeCatchlight: true,
+      eyeRimColor: "rgba(34, 39, 54, 0.85)",
+      squintColor: "#212533",
+      squintGlowColor: "rgba(174, 224, 255, 0.72)",
+      noseColor: "#ee8e9e",
+      mouthColor: "rgba(72, 77, 92, 0.80)",
+      blushColor: "#f492a6",
+      whiskerColor: "rgba(98, 86, 76, 0.52)",
+      armColor: "#f9f6ef",
+      pawColor: "#fcfaf4",
+      pawOutlineColor: "#5d5148",
+      accentColor: "#7ac7ff",
+      accentSideColor: "#4690d8",
+      spots: []
+    },
+    {
+      id: "orange-tabby",
+      name: "\u5927\u6A58\u732B",
+      emoji: "\u{1F34A}",
+      builtin: true,
+      furColor: "#f2a452",
+      furSecondaryColor: "#e38c38",
+      outlineColor: "#6b4322",
+      legLineColor: "rgba(107, 67, 34, 0.60)",
+      pattern: "tabby",
+      bellyBibColor: "#fdf6e8",
+      stripeColor: "#b85d19",
+      earOuterColor: "#e38c38",
+      earInnerColor: "#f3b9b5",
+      tailColor: "#eb9640",
+      tailTipColor: "#b85d19",
+      tailFluffy: false,
+      tailStripes: true,
+      eyeColorTop: "#b86b14",
+      eyeColorBottom: "#ffd369",
+      pupilColor: "#141210",
+      eyeCatchlight: true,
+      eyeRimColor: "rgba(82, 52, 24, 0.78)",
+      squintColor: "#523318",
+      noseColor: "#ee8d98",
+      mouthColor: "rgba(92, 62, 36, 0.80)",
+      blushColor: "#f596a2",
+      whiskerColor: "rgba(107, 67, 34, 0.56)",
+      armColor: "#f2a452",
+      pawColor: "#fdf6e8",
+      pawOutlineColor: "#6b4322",
+      accentColor: "#ffb347",
+      accentSideColor: "#cc7a16",
+      spots: []
+    },
+    {
+      id: "calico",
+      name: "\u4E09\u82B1\u732B",
+      emoji: "\u{1F338}",
+      builtin: true,
+      furColor: "#fcfaf5",
+      furSecondaryColor: "#f1ece2",
+      outlineColor: "#4f4640",
+      legLineColor: "rgba(79, 70, 64, 0.60)",
+      pattern: "calico",
+      maskColor: "#ea9446",
+      calicoPatchColor: "#3c3634",
+      earOuterColor: "#3c3634",
+      earInnerColor: "#f2bfc4",
+      tailColor: "#3c3634",
+      tailTipColor: "#ea9446",
+      tailFluffy: false,
+      tailStripes: false,
+      eyeColorTop: "#5a8f3d",
+      eyeColorBottom: "#c9e87c",
+      pupilColor: "#101412",
+      eyeCatchlight: true,
+      eyeRimColor: "rgba(46, 44, 42, 0.80)",
+      squintColor: "#383230",
+      noseColor: "#ef95a2",
+      mouthColor: "rgba(76, 68, 66, 0.80)",
+      blushColor: "#f498a8",
+      whiskerColor: "rgba(86, 76, 70, 0.56)",
+      armColor: "#fcfaf5",
+      pawColor: "#fcfaf5",
+      pawOutlineColor: "#4f4640",
+      accentColor: "#ffa6c1",
+      accentSideColor: "#cc6c8b",
+      spots: []
+    },
+    {
+      id: "tuxedo",
+      name: "\u5976\u725B\u732B",
+      emoji: "\u{1F404}",
+      builtin: true,
+      furColor: "#1d1f24",
+      furSecondaryColor: "#15171b",
+      outlineColor: "#141519",
+      legLineColor: "rgba(120, 126, 138, 0.58)",
+      pattern: "tuxedo",
+      bellyBibColor: "#faf9f5",
+      earOuterColor: "#1d1f24",
+      earInnerColor: "#dfb6bc",
+      tailColor: "#1d1f24",
+      tailTipColor: "#faf9f5",
+      tailFluffy: false,
+      tailStripes: false,
+      eyeColorTop: "#6db840",
+      eyeColorBottom: "#d8f568",
+      pupilColor: "#0e1012",
+      eyeCatchlight: true,
+      squintColor: "#c8f052",
+      noseColor: "#ee9aa6",
+      mouthColor: "rgba(56, 60, 68, 0.78)",
+      blushColor: "#f492a6",
+      whiskerColor: "rgba(214, 218, 224, 0.62)",
+      armColor: "#1d1f24",
+      pawColor: "#faf9f5",
+      pawOutlineColor: "#2c2f38",
+      armCreaseColor: "rgba(216, 218, 222, 0.56)",
+      accentColor: "#7ee8a6",
+      accentSideColor: "#3aa666",
+      spots: []
+    },
+    {
+      id: "siamese",
+      name: "\u66B9\u7F57\u732B",
+      emoji: "\u{1F90E}",
+      builtin: true,
+      furColor: "#f3eadb",
+      furSecondaryColor: "#e2d4be",
+      outlineColor: "#4c3b30",
+      legLineColor: "rgba(76, 59, 48, 0.58)",
+      pattern: "siamese",
+      maskColor: "#4a382c",
+      flankColor: "#cbb9a0",
+      earOuterColor: "#3e2e24",
+      earTipColor: "#2c2018",
+      earInnerColor: "#bfa494",
+      tailColor: "#4a382c",
+      tailTipColor: "#2c2018",
+      tailFluffy: false,
+      tailStripes: false,
+      eyeColorTop: "#245ab8",
+      eyeColorBottom: "#8ad4ff",
+      pupilColor: "#0e1320",
+      eyeCatchlight: true,
+      eyeRimColor: "rgba(28, 22, 18, 0.80)",
+      squintColor: "#8ad4ff",
+      noseColor: "#3c2b22",
+      mouthColor: "rgba(56, 42, 34, 0.78)",
+      blushColor: "#e89aa6",
+      whiskerColor: "rgba(98, 82, 70, 0.58)",
+      armColor: "#5a4638",
+      pawColor: "#3c2c22",
+      pawOutlineColor: "#2c2018",
+      armCreaseColor: "rgba(220, 208, 194, 0.45)",
+      accentColor: "#72c4ff",
+      accentSideColor: "#3a84c8",
+      spots: []
+    },
+    {
+      id: "dafeiyu",
+      name: "\u5927\u80A5\u9C7C",
+      emoji: "\u{1F433}",
+      builtin: true,
+      furColor: "#2957a4",
+      furSecondaryColor: "#1d3269",
+      outlineColor: "#16203d",
+      pattern: "solid",
+      tailColor: "#2957a4",
+      tailTipColor: "#5cc8ff",
+      eyeColorTop: "#2563eb",
+      eyeColorBottom: "#5cc8ff",
+      pupilColor: "#101b36",
+      eyeCatchlight: true,
+      squintColor: "#1e293b",
+      blushColor: "#ff6e94",
+      armColor: "#232745",
+      pawColor: "#fde7df",
+      pawOutlineColor: "#3d2c35",
+      accentColor: "#5cc8ff",
+      accentSideColor: "#2563eb",
+      spots: []
+    }
+  ];
+  var SELECTABLE_KURO_CATS = BUILTIN_WEB_CATS.filter(
+    (c) => c.id !== "dafeiyu"
+  );
+
+  // src/renderer/kurocat/macbookLayout.ts
+  var VK_MAC_FN = 319;
+  var letters = (row2) => [...row2].map((letter) => [letter.toLowerCase(), letter, letter.charCodeAt(0)]);
+  var modifierBubbles = {
+    command: "\u2318",
+    option: "\u2325",
+    control: "\u2303",
+    "caps lock": "\u21EA"
+  };
+  function row(index, caps) {
+    let start = 0;
+    return caps.map(([id, label, vk, uWidth = 1]) => {
+      const key = {
+        id,
+        label,
+        bubble: modifierBubbles[label] ?? (label || "Space"),
+        row: index,
+        uStart: start,
+        uWidth,
+        vkCodes: Array.isArray(vk) ? vk : [vk]
+      };
+      start += uWidth;
+      return key;
+    });
+  }
+  var functionKeys = Array.from({ length: 12 }, (_, index) => {
+    const media = [177, 179, 176, 173, 174, 175];
+    const codes = [112 + index];
+    codes.push(index < 6 ? 320 + index : media[index - 6]);
+    return [`f${index + 1}`, `F${index + 1}`, codes, 13.5 / 13];
+  });
+  var MACBOOK_LAYOUT = {
+    id: "macbook",
+    totalUnits: 15,
+    totalRows: 6,
+    keys: [
+      ...row(0, [["esc", "esc", 27, 1.5], ...functionKeys, ["touchid", "Touch ID", [], 13.5 / 13]]),
+      ...row(1, [
+        ["grave", "`", 192],
+        ...letters("1234567890"),
+        ["minus", "-", 189],
+        ["equal", "=", 187],
+        ["bs", "\u232B", 8, 2]
+      ]),
+      ...row(2, [
+        ["tab", "tab", 9, 1.5],
+        ...letters("QWERTYUIOP"),
+        ["lb", "[", 219],
+        ["rb", "]", 221],
+        ["bslash", "\\", 220, 1.5]
+      ]),
+      ...row(3, [
+        ["caps", "caps lock", 20, 1.75],
+        ...letters("ASDFGHJKL"),
+        ["semi", ";", 186],
+        ["quote", "'", 222],
+        ["enter", "\u21A9\uFE0E", [13, 269], 2.25]
+      ]),
+      ...row(4, [
+        ["lshift", "\u21E7", [160, 16], 2.25],
+        ...letters("ZXCVBNM"),
+        ["comma", ",", 188],
+        ["dot", ".", 190],
+        ["slash", "/", 191],
+        ["rshift", "\u21E7", 161, 2.75]
+      ]),
+      ...row(5, [
+        ["fn", "fn", VK_MAC_FN],
+        ["lctrl", "control", [162, 17, 163]],
+        ["loption", "option", [164, 18]],
+        ["lcommand", "command", 91, 1.25],
+        ["space", "", 32, 5.5],
+        ["rcommand", "command", 92, 1.25],
+        ["roption", "option", 165],
+        ["left", "\u2190", 37]
+      ]),
+      { id: "up", label: "\u2191", bubble: "\u2191", row: 5, rowSpan: 0.5, uStart: 13, uWidth: 1, vkCodes: [38] },
+      { id: "down", label: "\u2193", bubble: "\u2193", row: 5, rowY: 5.5, rowSpan: 0.5, uStart: 13, uWidth: 1, vkCodes: [40] },
+      { id: "right", label: "\u2192", bubble: "\u2192", row: 5, uStart: 14, uWidth: 1, vkCodes: [39] }
+    ]
+  };
+
+  // src/renderer/kurocat/keyboardLayout.ts
+  function isKeyboardLayoutId(raw) {
+    return raw === "65" || raw === "98" || raw === "108" || raw === "macbook";
+  }
+  function normalizeKeyboardLayout(raw) {
+    return isKeyboardLayoutId(raw) ? raw : "65";
+  }
+  var VK_NUMPAD_ENTER = 269;
+  var IS_MAC = typeof navigator !== "undefined" && /Mac/i.test(navigator.platform || navigator.userAgent);
+  var SPACE_ROW_65_WIN = [
+    { id: "lctrl", label: "Ctrl", bubble: "Ctrl", row: 4, uStart: 0, uWidth: 1.25, accent: "mod", vkCodes: [162, 17] },
+    { id: "lwin", label: "Win", bubble: "Win", row: 4, uStart: 1.25, uWidth: 1.25, accent: "mod", vkCodes: [91, 92] },
+    { id: "lalt", label: "Alt", bubble: "Alt", row: 4, uStart: 2.5, uWidth: 1.25, accent: "mod", vkCodes: [164, 18] },
+    { id: "space", label: "\u2423", bubble: "\u2423", row: 4, uStart: 3.75, uWidth: 6.25, vkCodes: [32] },
+    { id: "ralt", label: "Alt", bubble: "Alt", row: 4, uStart: 10, uWidth: 1, accent: "mod", vkCodes: [165, 163] }
+  ];
+  var SPACE_ROW_65_MAC = [
+    { id: "lctrl", label: "\u2303", bubble: "\u2303", row: 4, uStart: 0, uWidth: 1.25, accent: "mod", vkCodes: [162, 17, 163] },
+    { id: "lalt", label: "\u2325", bubble: "\u2325", row: 4, uStart: 1.25, uWidth: 1.25, accent: "mod", vkCodes: [164, 18] },
+    { id: "lwin", label: "\u2318", bubble: "\u2318", row: 4, uStart: 2.5, uWidth: 1.25, accent: "mod", vkCodes: [91] },
+    { id: "space", label: "\u2423", bubble: "\u2423", row: 4, uStart: 3.75, uWidth: 5.25, vkCodes: [32] },
+    { id: "rwin", label: "\u2318", bubble: "\u2318", row: 4, uStart: 9, uWidth: 1, accent: "mod", vkCodes: [92] },
+    { id: "ralt", label: "\u2325", bubble: "\u2325", row: 4, uStart: 10, uWidth: 1, accent: "mod", vkCodes: [165] }
+  ];
+  var KEYBOARD_KEYS_65 = [
+    // Row 0: Esc + 1..0 + - + = + Backspace (15U total)
+    { id: "esc", label: "ESC", bubble: "Esc", row: 0, uStart: 0, uWidth: 1, accent: "mod", vkCodes: [27, 192] },
+    { id: "1", label: "1", bubble: "1", row: 0, uStart: 1, uWidth: 1, vkCodes: [49, 97, 112] },
+    { id: "2", label: "2", bubble: "2", row: 0, uStart: 2, uWidth: 1, vkCodes: [50, 98, 113] },
+    { id: "3", label: "3", bubble: "3", row: 0, uStart: 3, uWidth: 1, vkCodes: [51, 99, 114] },
+    { id: "4", label: "4", bubble: "4", row: 0, uStart: 4, uWidth: 1, vkCodes: [52, 100, 115] },
+    { id: "5", label: "5", bubble: "5", row: 0, uStart: 5, uWidth: 1, vkCodes: [53, 101, 116] },
+    { id: "6", label: "6", bubble: "6", row: 0, uStart: 6, uWidth: 1, vkCodes: [54, 102, 117] },
+    { id: "7", label: "7", bubble: "7", row: 0, uStart: 7, uWidth: 1, vkCodes: [55, 103, 118] },
+    { id: "8", label: "8", bubble: "8", row: 0, uStart: 8, uWidth: 1, vkCodes: [56, 104, 119] },
+    { id: "9", label: "9", bubble: "9", row: 0, uStart: 9, uWidth: 1, vkCodes: [57, 105, 120] },
+    { id: "0", label: "0", bubble: "0", row: 0, uStart: 10, uWidth: 1, vkCodes: [48, 96, 121] },
+    { id: "minus", label: "-", bubble: "-", row: 0, uStart: 11, uWidth: 1, vkCodes: [189, 109, 122] },
+    { id: "equal", label: "=", bubble: "=", row: 0, uStart: 12, uWidth: 1, vkCodes: [187, 107, 123] },
+    { id: "bs", label: "\u232B", bubble: "\u232B", row: 0, uStart: 13, uWidth: 2, accent: "mod", vkCodes: [8, 46] },
+    // Row 1: Tab + Q..P + [ ] \ (15U total; W orange gamer accent)
+    { id: "tab", label: "\u21B9", bubble: "Tab", row: 1, uStart: 0, uWidth: 1.5, accent: "mod", vkCodes: [9] },
+    { id: "q", label: "Q", bubble: "Q", row: 1, uStart: 1.5, uWidth: 1, vkCodes: [81] },
+    { id: "w", label: "W", bubble: "W", row: 1, uStart: 2.5, uWidth: 1, accent: "orange", vkCodes: [87] },
+    { id: "e", label: "E", bubble: "E", row: 1, uStart: 3.5, uWidth: 1, vkCodes: [69] },
+    { id: "r", label: "R", bubble: "R", row: 1, uStart: 4.5, uWidth: 1, vkCodes: [82] },
+    { id: "t", label: "T", bubble: "T", row: 1, uStart: 5.5, uWidth: 1, vkCodes: [84] },
+    { id: "y", label: "Y", bubble: "Y", row: 1, uStart: 6.5, uWidth: 1, vkCodes: [89] },
+    { id: "u", label: "U", bubble: "U", row: 1, uStart: 7.5, uWidth: 1, vkCodes: [85] },
+    { id: "i", label: "I", bubble: "I", row: 1, uStart: 8.5, uWidth: 1, vkCodes: [73] },
+    { id: "o", label: "O", bubble: "O", row: 1, uStart: 9.5, uWidth: 1, vkCodes: [79] },
+    { id: "p", label: "P", bubble: "P", row: 1, uStart: 10.5, uWidth: 1, vkCodes: [80] },
+    { id: "lb", label: "[", bubble: "[", row: 1, uStart: 11.5, uWidth: 1, vkCodes: [219] },
+    { id: "rb", label: "]", bubble: "]", row: 1, uStart: 12.5, uWidth: 1, vkCodes: [221] },
+    { id: "bslash", label: "\\", bubble: "\\", row: 1, uStart: 13.5, uWidth: 1.5, accent: "mod", vkCodes: [220, 45, 36] },
+    // Row 2: Caps + A..L + ; ' + Enter (15U total; A/S/D orange accents)
+    { id: "caps", label: "\u21EA", bubble: "Caps", row: 2, uStart: 0, uWidth: 1.75, accent: "mod", vkCodes: [20] },
+    { id: "a", label: "A", bubble: "A", row: 2, uStart: 1.75, uWidth: 1, accent: "orange", vkCodes: [65] },
+    { id: "s", label: "S", bubble: "S", row: 2, uStart: 2.75, uWidth: 1, accent: "orange", vkCodes: [83] },
+    { id: "d", label: "D", bubble: "D", row: 2, uStart: 3.75, uWidth: 1, accent: "orange", vkCodes: [68] },
+    { id: "f", label: "F", bubble: "F", row: 2, uStart: 4.75, uWidth: 1, vkCodes: [70] },
+    { id: "g", label: "G", bubble: "G", row: 2, uStart: 5.75, uWidth: 1, vkCodes: [71] },
+    { id: "h", label: "H", bubble: "H", row: 2, uStart: 6.75, uWidth: 1, vkCodes: [72] },
+    { id: "j", label: "J", bubble: "J", row: 2, uStart: 7.75, uWidth: 1, vkCodes: [74] },
+    { id: "k", label: "K", bubble: "K", row: 2, uStart: 8.75, uWidth: 1, vkCodes: [75] },
+    { id: "l", label: "L", bubble: "L", row: 2, uStart: 9.75, uWidth: 1, vkCodes: [76] },
+    { id: "semi", label: ";", bubble: ";", row: 2, uStart: 10.75, uWidth: 1, vkCodes: [186] },
+    { id: "quote", label: "'", bubble: "'", row: 2, uStart: 11.75, uWidth: 1, vkCodes: [222] },
+    { id: "enter", label: "\u21B5", bubble: "\u21B5", row: 2, uStart: 12.75, uWidth: 2.25, accent: "orange", vkCodes: [13, VK_NUMPAD_ENTER] },
+    // Row 3: LShift + Z..M + , . / + RShift (15U total)
+    { id: "lshift", label: "\u21E7", bubble: "\u21E7", row: 3, uStart: 0, uWidth: 2.25, accent: "mod", vkCodes: [160, 16] },
+    { id: "z", label: "Z", bubble: "Z", row: 3, uStart: 2.25, uWidth: 1, vkCodes: [90] },
+    { id: "x", label: "X", bubble: "X", row: 3, uStart: 3.25, uWidth: 1, vkCodes: [88] },
+    { id: "c", label: "C", bubble: "C", row: 3, uStart: 4.25, uWidth: 1, vkCodes: [67] },
+    { id: "v", label: "V", bubble: "V", row: 3, uStart: 5.25, uWidth: 1, vkCodes: [86] },
+    { id: "b", label: "B", bubble: "B", row: 3, uStart: 6.25, uWidth: 1, vkCodes: [66] },
+    { id: "n", label: "N", bubble: "N", row: 3, uStart: 7.25, uWidth: 1, vkCodes: [78] },
+    { id: "m", label: "M", bubble: "M", row: 3, uStart: 8.25, uWidth: 1, vkCodes: [77] },
+    { id: "comma", label: ",", bubble: ",", row: 3, uStart: 9.25, uWidth: 1, vkCodes: [188] },
+    { id: "dot", label: ".", bubble: ".", row: 3, uStart: 10.25, uWidth: 1, vkCodes: [190, 110] },
+    { id: "slash", label: "/", bubble: "/", row: 3, uStart: 11.25, uWidth: 1, vkCodes: [191, 111] },
+    { id: "rshift", label: "\u21E7", bubble: "\u21E7", row: 3, uStart: 12.25, uWidth: 2.75, accent: "mod", vkCodes: [161] },
+    // Row 4: space-row modifiers (per platform) + Left Down Up Right (rotates 180° to top row closest to cat!) (15U total)
+    ...IS_MAC ? SPACE_ROW_65_MAC : SPACE_ROW_65_WIN,
+    { id: "left", label: "\u2190", bubble: "\u2190", row: 4, uStart: 11, uWidth: 1, accent: "mod", vkCodes: [37, 35] },
+    { id: "down", label: "\u2193", bubble: "\u2193", row: 4, uStart: 12, uWidth: 1, accent: "mod", vkCodes: [40, 34] },
+    { id: "up", label: "\u2191", bubble: "\u2191", row: 4, uStart: 13, uWidth: 1, accent: "mod", vkCodes: [38, 33] },
+    { id: "right", label: "\u2192", bubble: "\u2192", row: 4, uStart: 14, uWidth: 1, accent: "mod", vkCodes: [39] }
+  ];
+  var NAV_X = 15.35;
+  var NUM_X = 18.7;
+  var SPACE_ROW_108_WIN = [
+    { id: "lctrl", label: "Ctrl", bubble: "Ctrl", row: 5, rowY: 5.25, uStart: 0, uWidth: 1.25, accent: "mod", vkCodes: [162, 17] },
+    { id: "lwin", label: "Win", bubble: "Win", row: 5, rowY: 5.25, uStart: 1.25, uWidth: 1.25, accent: "mod", vkCodes: [91] },
+    { id: "lalt", label: "Alt", bubble: "Alt", row: 5, rowY: 5.25, uStart: 2.5, uWidth: 1.25, accent: "mod", vkCodes: [164, 18] },
+    { id: "space", label: "\u2423", bubble: "\u2423", row: 5, rowY: 5.25, uStart: 3.75, uWidth: 6.25, vkCodes: [32] },
+    { id: "ralt", label: "Alt", bubble: "Alt", row: 5, rowY: 5.25, uStart: 10, uWidth: 1.25, accent: "mod", vkCodes: [165] },
+    { id: "rwin", label: "Win", bubble: "Win", row: 5, rowY: 5.25, uStart: 11.25, uWidth: 1.25, accent: "mod", vkCodes: [92] },
+    { id: "menu", label: "\u25A4", bubble: "Menu", row: 5, rowY: 5.25, uStart: 12.5, uWidth: 1.25, accent: "mod", vkCodes: [93] },
+    { id: "rctrl", label: "Ctrl", bubble: "Ctrl", row: 5, rowY: 5.25, uStart: 13.75, uWidth: 1.25, accent: "mod", vkCodes: [163] }
+  ];
+  var SPACE_ROW_108_MAC = [
+    { id: "lctrl", label: "\u2303", bubble: "\u2303", row: 5, rowY: 5.25, uStart: 0, uWidth: 1.25, accent: "mod", vkCodes: [162, 17] },
+    { id: "lalt", label: "\u2325", bubble: "\u2325", row: 5, rowY: 5.25, uStart: 1.25, uWidth: 1.25, accent: "mod", vkCodes: [164, 18] },
+    { id: "lwin", label: "\u2318", bubble: "\u2318", row: 5, rowY: 5.25, uStart: 2.5, uWidth: 1.25, accent: "mod", vkCodes: [91] },
+    { id: "space", label: "\u2423", bubble: "\u2423", row: 5, rowY: 5.25, uStart: 3.75, uWidth: 6.25, vkCodes: [32] },
+    { id: "rwin", label: "\u2318", bubble: "\u2318", row: 5, rowY: 5.25, uStart: 10, uWidth: 1.25, accent: "mod", vkCodes: [92] },
+    { id: "ralt", label: "\u2325", bubble: "\u2325", row: 5, rowY: 5.25, uStart: 11.25, uWidth: 1.25, accent: "mod", vkCodes: [165] },
+    { id: "menu", label: "\u25A4", bubble: "Menu", row: 5, rowY: 5.25, uStart: 12.5, uWidth: 1.25, accent: "mod", vkCodes: [93] },
+    { id: "rctrl", label: "\u2303", bubble: "\u2303", row: 5, rowY: 5.25, uStart: 13.75, uWidth: 1.25, accent: "mod", vkCodes: [163] }
+  ];
+  var KEYBOARD_KEYS_108 = [
+    // Row 0 (rowY=0): Esc + F1..F12 + Prt/Scr/Pau + 4 signature 108-key media/utility keys above Numpad (20 keys)
+    { id: "esc", label: "Esc", bubble: "Esc", row: 0, rowY: 0, uStart: 0, uWidth: 1, accent: "mod", vkCodes: [27] },
+    { id: "f1", label: "F1", bubble: "F1", row: 0, rowY: 0, uStart: 2, uWidth: 1, vkCodes: [112] },
+    { id: "f2", label: "F2", bubble: "F2", row: 0, rowY: 0, uStart: 3, uWidth: 1, vkCodes: [113] },
+    { id: "f3", label: "F3", bubble: "F3", row: 0, rowY: 0, uStart: 4, uWidth: 1, vkCodes: [114] },
+    { id: "f4", label: "F4", bubble: "F4", row: 0, rowY: 0, uStart: 5, uWidth: 1, vkCodes: [115] },
+    { id: "f5", label: "F5", bubble: "F5", row: 0, rowY: 0, uStart: 6.5, uWidth: 1, accent: "mod", vkCodes: [116] },
+    { id: "f6", label: "F6", bubble: "F6", row: 0, rowY: 0, uStart: 7.5, uWidth: 1, accent: "mod", vkCodes: [117] },
+    { id: "f7", label: "F7", bubble: "F7", row: 0, rowY: 0, uStart: 8.5, uWidth: 1, accent: "mod", vkCodes: [118] },
+    { id: "f8", label: "F8", bubble: "F8", row: 0, rowY: 0, uStart: 9.5, uWidth: 1, accent: "mod", vkCodes: [119] },
+    { id: "f9", label: "F9", bubble: "F9", row: 0, rowY: 0, uStart: 11, uWidth: 1, vkCodes: [120] },
+    { id: "f10", label: "F10", bubble: "F10", row: 0, rowY: 0, uStart: 12, uWidth: 1, vkCodes: [121] },
+    { id: "f11", label: "F11", bubble: "F11", row: 0, rowY: 0, uStart: 13, uWidth: 1, vkCodes: [122] },
+    { id: "f12", label: "F12", bubble: "F12", row: 0, rowY: 0, uStart: 14, uWidth: 1, vkCodes: [123] },
+    { id: "prt", label: "Prt", bubble: "PrtSc", row: 0, rowY: 0, uStart: NAV_X, uWidth: 1, accent: "mod", vkCodes: [44] },
+    { id: "scr", label: "Scr", bubble: "ScrLk", row: 0, rowY: 0, uStart: NAV_X + 1, uWidth: 1, accent: "mod", vkCodes: [145] },
+    { id: "pau", label: "Pau", bubble: "Pause", row: 0, rowY: 0, uStart: NAV_X + 2, uWidth: 1, accent: "mod", vkCodes: [19] },
+    { id: "m_mute", label: "M1", bubble: "Mute", row: 0, rowY: 0, uStart: NUM_X, uWidth: 1, accent: "mod", vkCodes: [173] },
+    { id: "m_vdown", label: "M2", bubble: "Vol-", row: 0, rowY: 0, uStart: NUM_X + 1, uWidth: 1, accent: "mod", vkCodes: [174] },
+    { id: "m_vup", label: "M3", bubble: "Vol+", row: 0, rowY: 0, uStart: NUM_X + 2, uWidth: 1, accent: "mod", vkCodes: [175] },
+    { id: "m_calc", label: "M4", bubble: "Calc", row: 0, rowY: 0, uStart: NUM_X + 3, uWidth: 1, accent: "mod", vkCodes: [183, 179] },
+    // Row 1 (rowY=1.25): ` 1..0 - = Backspace | Ins Hom PgU | Num / * - (21 keys)
+    { id: "grave", label: "`", bubble: "`", row: 1, rowY: 1.25, uStart: 0, uWidth: 1, vkCodes: [192] },
+    { id: "1", label: "1", bubble: "1", row: 1, rowY: 1.25, uStart: 1, uWidth: 1, vkCodes: [49] },
+    { id: "2", label: "2", bubble: "2", row: 1, rowY: 1.25, uStart: 2, uWidth: 1, vkCodes: [50] },
+    { id: "3", label: "3", bubble: "3", row: 1, rowY: 1.25, uStart: 3, uWidth: 1, vkCodes: [51] },
+    { id: "4", label: "4", bubble: "4", row: 1, rowY: 1.25, uStart: 4, uWidth: 1, vkCodes: [52] },
+    { id: "5", label: "5", bubble: "5", row: 1, rowY: 1.25, uStart: 5, uWidth: 1, vkCodes: [53] },
+    { id: "6", label: "6", bubble: "6", row: 1, rowY: 1.25, uStart: 6, uWidth: 1, vkCodes: [54] },
+    { id: "7", label: "7", bubble: "7", row: 1, rowY: 1.25, uStart: 7, uWidth: 1, vkCodes: [55] },
+    { id: "8", label: "8", bubble: "8", row: 1, rowY: 1.25, uStart: 8, uWidth: 1, vkCodes: [56] },
+    { id: "9", label: "9", bubble: "9", row: 1, rowY: 1.25, uStart: 9, uWidth: 1, vkCodes: [57] },
+    { id: "0", label: "0", bubble: "0", row: 1, rowY: 1.25, uStart: 10, uWidth: 1, vkCodes: [48] },
+    { id: "minus", label: "-", bubble: "-", row: 1, rowY: 1.25, uStart: 11, uWidth: 1, vkCodes: [189] },
+    { id: "equal", label: "=", bubble: "=", row: 1, rowY: 1.25, uStart: 12, uWidth: 1, vkCodes: [187] },
+    { id: "bs", label: "\u232B", bubble: "\u232B", row: 1, rowY: 1.25, uStart: 13, uWidth: 2, accent: "mod", vkCodes: [8] },
+    { id: "ins", label: "Ins", bubble: "Ins", row: 1, rowY: 1.25, uStart: NAV_X, uWidth: 1, accent: "mod", vkCodes: [45] },
+    { id: "home", label: "Hm", bubble: "Home", row: 1, rowY: 1.25, uStart: NAV_X + 1, uWidth: 1, accent: "mod", vkCodes: [36] },
+    { id: "pgup", label: "PU", bubble: "PgUp", row: 1, rowY: 1.25, uStart: NAV_X + 2, uWidth: 1, accent: "mod", vkCodes: [33] },
+    { id: "numlk", label: "Num", bubble: "Num", row: 1, rowY: 1.25, uStart: NUM_X, uWidth: 1, accent: "mod", vkCodes: [144] },
+    { id: "np_div", label: "/", bubble: "Num/", row: 1, rowY: 1.25, uStart: NUM_X + 1, uWidth: 1, accent: "mod", vkCodes: [111] },
+    { id: "np_mul", label: "*", bubble: "Num*", row: 1, rowY: 1.25, uStart: NUM_X + 2, uWidth: 1, accent: "mod", vkCodes: [106] },
+    { id: "np_sub", label: "-", bubble: "Num-", row: 1, rowY: 1.25, uStart: NUM_X + 3, uWidth: 1, accent: "mod", vkCodes: [109] },
+    // Row 2 (rowY=2.25): Tab Q..P [ ] \ | Del End PgD | 7 8 9 +(2U tall) (21 keys)
+    { id: "tab", label: "\u21B9", bubble: "Tab", row: 2, rowY: 2.25, uStart: 0, uWidth: 1.5, accent: "mod", vkCodes: [9] },
+    { id: "q", label: "Q", bubble: "Q", row: 2, rowY: 2.25, uStart: 1.5, uWidth: 1, vkCodes: [81] },
+    { id: "w", label: "W", bubble: "W", row: 2, rowY: 2.25, uStart: 2.5, uWidth: 1, accent: "orange", vkCodes: [87] },
+    { id: "e", label: "E", bubble: "E", row: 2, rowY: 2.25, uStart: 3.5, uWidth: 1, vkCodes: [69] },
+    { id: "r", label: "R", bubble: "R", row: 2, rowY: 2.25, uStart: 4.5, uWidth: 1, vkCodes: [82] },
+    { id: "t", label: "T", bubble: "T", row: 2, rowY: 2.25, uStart: 5.5, uWidth: 1, vkCodes: [84] },
+    { id: "y", label: "Y", bubble: "Y", row: 2, rowY: 2.25, uStart: 6.5, uWidth: 1, vkCodes: [89] },
+    { id: "u", label: "U", bubble: "U", row: 2, rowY: 2.25, uStart: 7.5, uWidth: 1, vkCodes: [85] },
+    { id: "i", label: "I", bubble: "I", row: 2, rowY: 2.25, uStart: 8.5, uWidth: 1, vkCodes: [73] },
+    { id: "o", label: "O", bubble: "O", row: 2, rowY: 2.25, uStart: 9.5, uWidth: 1, vkCodes: [79] },
+    { id: "p", label: "P", bubble: "P", row: 2, rowY: 2.25, uStart: 10.5, uWidth: 1, vkCodes: [80] },
+    { id: "lb", label: "[", bubble: "[", row: 2, rowY: 2.25, uStart: 11.5, uWidth: 1, vkCodes: [219] },
+    { id: "rb", label: "]", bubble: "]", row: 2, rowY: 2.25, uStart: 12.5, uWidth: 1, vkCodes: [221] },
+    { id: "bslash", label: "\\", bubble: "\\", row: 2, rowY: 2.25, uStart: 13.5, uWidth: 1.5, accent: "mod", vkCodes: [220] },
+    { id: "del", label: "Del", bubble: "Del", row: 2, rowY: 2.25, uStart: NAV_X, uWidth: 1, accent: "mod", vkCodes: [46] },
+    { id: "end", label: "End", bubble: "End", row: 2, rowY: 2.25, uStart: NAV_X + 1, uWidth: 1, accent: "mod", vkCodes: [35] },
+    { id: "pgdn", label: "PD", bubble: "PgDn", row: 2, rowY: 2.25, uStart: NAV_X + 2, uWidth: 1, accent: "mod", vkCodes: [34] },
+    { id: "np_7", label: "7", bubble: "Num7", row: 2, rowY: 2.25, uStart: NUM_X, uWidth: 1, vkCodes: [103] },
+    { id: "np_8", label: "8", bubble: "Num8", row: 2, rowY: 2.25, uStart: NUM_X + 1, uWidth: 1, vkCodes: [104] },
+    { id: "np_9", label: "9", bubble: "Num9", row: 2, rowY: 2.25, uStart: NUM_X + 2, uWidth: 1, vkCodes: [105] },
+    { id: "np_add", label: "+", bubble: "Num+", row: 2, rowY: 2.25, rowSpan: 2, uStart: NUM_X + 3, uWidth: 1, accent: "mod", vkCodes: [107] },
+    // Row 3 (rowY=3.25): Caps A..L ; ' Enter | (nav gap) | 4 5 6 (16 keys)
+    { id: "caps", label: "\u21EA", bubble: "Caps", row: 3, rowY: 3.25, uStart: 0, uWidth: 1.75, accent: "mod", vkCodes: [20] },
+    { id: "a", label: "A", bubble: "A", row: 3, rowY: 3.25, uStart: 1.75, uWidth: 1, accent: "orange", vkCodes: [65] },
+    { id: "s", label: "S", bubble: "S", row: 3, rowY: 3.25, uStart: 2.75, uWidth: 1, accent: "orange", vkCodes: [83] },
+    { id: "d", label: "D", bubble: "D", row: 3, rowY: 3.25, uStart: 3.75, uWidth: 1, accent: "orange", vkCodes: [68] },
+    { id: "f", label: "F", bubble: "F", row: 3, rowY: 3.25, uStart: 4.75, uWidth: 1, vkCodes: [70] },
+    { id: "g", label: "G", bubble: "G", row: 3, rowY: 3.25, uStart: 5.75, uWidth: 1, vkCodes: [71] },
+    { id: "h", label: "H", bubble: "H", row: 3, rowY: 3.25, uStart: 6.75, uWidth: 1, vkCodes: [72] },
+    { id: "j", label: "J", bubble: "J", row: 3, rowY: 3.25, uStart: 7.75, uWidth: 1, vkCodes: [74] },
+    { id: "k", label: "K", bubble: "K", row: 3, rowY: 3.25, uStart: 8.75, uWidth: 1, vkCodes: [75] },
+    { id: "l", label: "L", bubble: "L", row: 3, rowY: 3.25, uStart: 9.75, uWidth: 1, vkCodes: [76] },
+    { id: "semi", label: ";", bubble: ";", row: 3, rowY: 3.25, uStart: 10.75, uWidth: 1, vkCodes: [186] },
+    { id: "quote", label: "'", bubble: "'", row: 3, rowY: 3.25, uStart: 11.75, uWidth: 1, vkCodes: [222] },
+    { id: "enter", label: "\u21B5", bubble: "\u21B5", row: 3, rowY: 3.25, uStart: 12.75, uWidth: 2.25, accent: "orange", vkCodes: [13] },
+    { id: "np_4", label: "4", bubble: "Num4", row: 3, rowY: 3.25, uStart: NUM_X, uWidth: 1, vkCodes: [100] },
+    { id: "np_5", label: "5", bubble: "Num5", row: 3, rowY: 3.25, uStart: NUM_X + 1, uWidth: 1, vkCodes: [101] },
+    { id: "np_6", label: "6", bubble: "Num6", row: 3, rowY: 3.25, uStart: NUM_X + 2, uWidth: 1, vkCodes: [102] },
+    // Row 4 (rowY=4.25): LShift Z..M , . / RShift(orange) | Up | 1 2 3 NumEnter(2U tall, orange!) (17 keys)
+    { id: "lshift", label: "\u21E7", bubble: "\u21E7", row: 4, rowY: 4.25, uStart: 0, uWidth: 2.25, accent: "mod", vkCodes: [160, 16] },
+    { id: "z", label: "Z", bubble: "Z", row: 4, rowY: 4.25, uStart: 2.25, uWidth: 1, vkCodes: [90] },
+    { id: "x", label: "X", bubble: "X", row: 4, rowY: 4.25, uStart: 3.25, uWidth: 1, vkCodes: [88] },
+    { id: "c", label: "C", bubble: "C", row: 4, rowY: 4.25, uStart: 4.25, uWidth: 1, vkCodes: [67] },
+    { id: "v", label: "V", bubble: "V", row: 4, rowY: 4.25, uStart: 5.25, uWidth: 1, vkCodes: [86] },
+    { id: "b", label: "B", bubble: "B", row: 4, rowY: 4.25, uStart: 6.25, uWidth: 1, vkCodes: [66] },
+    { id: "n", label: "N", bubble: "N", row: 4, rowY: 4.25, uStart: 7.25, uWidth: 1, vkCodes: [78] },
+    { id: "m", label: "M", bubble: "M", row: 4, rowY: 4.25, uStart: 8.25, uWidth: 1, vkCodes: [77] },
+    { id: "comma", label: ",", bubble: ",", row: 4, rowY: 4.25, uStart: 9.25, uWidth: 1, vkCodes: [188] },
+    { id: "dot", label: ".", bubble: ".", row: 4, rowY: 4.25, uStart: 10.25, uWidth: 1, vkCodes: [190] },
+    { id: "slash", label: "/", bubble: "/", row: 4, rowY: 4.25, uStart: 11.25, uWidth: 1, vkCodes: [191] },
+    { id: "rshift", label: "\u21E7", bubble: "\u21E7", row: 4, rowY: 4.25, uStart: 12.25, uWidth: 2.75, accent: "mod", vkCodes: [161] },
+    { id: "up", label: "\u2191", bubble: "\u2191", row: 4, rowY: 4.25, uStart: NAV_X + 1, uWidth: 1, accent: "mod", vkCodes: [38] },
+    { id: "np_1", label: "1", bubble: "Num1", row: 4, rowY: 4.25, uStart: NUM_X, uWidth: 1, vkCodes: [97] },
+    { id: "np_2", label: "2", bubble: "Num2", row: 4, rowY: 4.25, uStart: NUM_X + 1, uWidth: 1, vkCodes: [98] },
+    { id: "np_3", label: "3", bubble: "Num3", row: 4, rowY: 4.25, uStart: NUM_X + 2, uWidth: 1, vkCodes: [99] },
+    { id: "np_ent", label: "\u21B5", bubble: "Num\u21B5", row: 4, rowY: 4.25, rowSpan: 2, uStart: NUM_X + 3, uWidth: 1, accent: "mod", vkCodes: [VK_NUMPAD_ENTER] },
+    // Row 5 (rowY=5.25): space-row modifiers (per platform) | Left Down Right | 0(2U) . (13 keys)
+    ...IS_MAC ? SPACE_ROW_108_MAC : SPACE_ROW_108_WIN,
+    { id: "left", label: "\u2190", bubble: "\u2190", row: 5, rowY: 5.25, uStart: NAV_X, uWidth: 1, accent: "mod", vkCodes: [37] },
+    { id: "down", label: "\u2193", bubble: "\u2193", row: 5, rowY: 5.25, uStart: NAV_X + 1, uWidth: 1, accent: "mod", vkCodes: [40] },
+    { id: "right", label: "\u2192", bubble: "\u2192", row: 5, rowY: 5.25, uStart: NAV_X + 2, uWidth: 1, accent: "mod", vkCodes: [39] },
+    { id: "np_0", label: "0", bubble: "Num0", row: 5, rowY: 5.25, uStart: NUM_X, uWidth: 2, vkCodes: [96] },
+    { id: "np_dot", label: ".", bubble: "Num.", row: 5, rowY: 5.25, uStart: NUM_X + 2, uWidth: 1, vkCodes: [110] }
+  ];
+  var NUM98_X = 15.5;
+  var SPACE_ROW_98_WIN = [
+    { id: "lctrl", label: "Ctrl", bubble: "Ctrl", row: 5, rowY: 5.25, uStart: 0, uWidth: 1.25, accent: "mod", vkCodes: [162, 17] },
+    { id: "lwin", label: "Win", bubble: "Win", row: 5, rowY: 5.25, uStart: 1.25, uWidth: 1.25, accent: "mod", vkCodes: [91] },
+    { id: "lalt", label: "Alt", bubble: "Alt", row: 5, rowY: 5.25, uStart: 2.5, uWidth: 1.25, accent: "mod", vkCodes: [164, 18] },
+    { id: "space", label: "\u2423", bubble: "\u2423", row: 5, rowY: 5.25, uStart: 3.75, uWidth: 6.25, vkCodes: [32] },
+    { id: "ralt", label: "Alt", bubble: "Alt", row: 5, rowY: 5.25, uStart: 10, uWidth: 1, accent: "mod", vkCodes: [165] },
+    { id: "fn", label: "Fn", bubble: "Fn", row: 5, rowY: 5.25, uStart: 11, uWidth: 1, accent: "mod", vkCodes: [92, 93] },
+    { id: "rctrl", label: "Ctrl", bubble: "Ctrl", row: 5, rowY: 5.25, uStart: 12, uWidth: 1, accent: "mod", vkCodes: [163] }
+  ];
+  var SPACE_ROW_98_MAC = [
+    { id: "lctrl", label: "\u2303", bubble: "\u2303", row: 5, rowY: 5.25, uStart: 0, uWidth: 1.25, accent: "mod", vkCodes: [162, 17] },
+    { id: "lalt", label: "\u2325", bubble: "\u2325", row: 5, rowY: 5.25, uStart: 1.25, uWidth: 1.25, accent: "mod", vkCodes: [164, 18] },
+    { id: "lwin", label: "\u2318", bubble: "\u2318", row: 5, rowY: 5.25, uStart: 2.5, uWidth: 1.25, accent: "mod", vkCodes: [91] },
+    { id: "space", label: "\u2423", bubble: "\u2423", row: 5, rowY: 5.25, uStart: 3.75, uWidth: 6.25, vkCodes: [32] },
+    { id: "rwin", label: "\u2318", bubble: "\u2318", row: 5, rowY: 5.25, uStart: 10, uWidth: 1, accent: "mod", vkCodes: [92, 93] },
+    { id: "ralt", label: "\u2325", bubble: "\u2325", row: 5, rowY: 5.25, uStart: 11, uWidth: 1, accent: "mod", vkCodes: [165] },
+    { id: "rctrl", label: "\u2303", bubble: "\u2303", row: 5, rowY: 5.25, uStart: 12, uWidth: 1, accent: "mod", vkCodes: [163] }
+  ];
+  var KEYBOARD_KEYS_98 = [
+    // Row 0 (rowY=0): Esc + F1..F12 + Ins Del PgUp PgDn above Numpad (17 keys)
+    { id: "esc", label: "Esc", bubble: "Esc", row: 0, rowY: 0, uStart: 0, uWidth: 1, accent: "mod", vkCodes: [27] },
+    { id: "f1", label: "F1", bubble: "F1", row: 0, rowY: 0, uStart: 2, uWidth: 1, vkCodes: [112] },
+    { id: "f2", label: "F2", bubble: "F2", row: 0, rowY: 0, uStart: 3, uWidth: 1, vkCodes: [113] },
+    { id: "f3", label: "F3", bubble: "F3", row: 0, rowY: 0, uStart: 4, uWidth: 1, vkCodes: [114] },
+    { id: "f4", label: "F4", bubble: "F4", row: 0, rowY: 0, uStart: 5, uWidth: 1, vkCodes: [115] },
+    { id: "f5", label: "F5", bubble: "F5", row: 0, rowY: 0, uStart: 6.5, uWidth: 1, accent: "mod", vkCodes: [116] },
+    { id: "f6", label: "F6", bubble: "F6", row: 0, rowY: 0, uStart: 7.5, uWidth: 1, accent: "mod", vkCodes: [117] },
+    { id: "f7", label: "F7", bubble: "F7", row: 0, rowY: 0, uStart: 8.5, uWidth: 1, accent: "mod", vkCodes: [118] },
+    { id: "f8", label: "F8", bubble: "F8", row: 0, rowY: 0, uStart: 9.5, uWidth: 1, accent: "mod", vkCodes: [119] },
+    { id: "f9", label: "F9", bubble: "F9", row: 0, rowY: 0, uStart: 11, uWidth: 1, vkCodes: [120] },
+    { id: "f10", label: "F10", bubble: "F10", row: 0, rowY: 0, uStart: 12, uWidth: 1, vkCodes: [121] },
+    { id: "f11", label: "F11", bubble: "F11", row: 0, rowY: 0, uStart: 13, uWidth: 1, vkCodes: [122] },
+    { id: "f12", label: "F12", bubble: "F12", row: 0, rowY: 0, uStart: 14, uWidth: 1, vkCodes: [123] },
+    { id: "ins", label: "Ins", bubble: "Ins", row: 0, rowY: 0, uStart: NUM98_X, uWidth: 1, accent: "mod", vkCodes: [45] },
+    { id: "del", label: "Del", bubble: "Del", row: 0, rowY: 0, uStart: NUM98_X + 1, uWidth: 1, accent: "mod", vkCodes: [46] },
+    { id: "pgup", label: "PU", bubble: "PgUp", row: 0, rowY: 0, uStart: NUM98_X + 2, uWidth: 1, accent: "mod", vkCodes: [33] },
+    { id: "pgdn", label: "PD", bubble: "PgDn", row: 0, rowY: 0, uStart: NUM98_X + 3, uWidth: 1, accent: "mod", vkCodes: [34] },
+    // Row 1 (rowY=1.25): ` 1..0 - = Backspace | Num / * - (18 keys)
+    { id: "grave", label: "`", bubble: "`", row: 1, rowY: 1.25, uStart: 0, uWidth: 1, vkCodes: [192] },
+    { id: "1", label: "1", bubble: "1", row: 1, rowY: 1.25, uStart: 1, uWidth: 1, vkCodes: [49] },
+    { id: "2", label: "2", bubble: "2", row: 1, rowY: 1.25, uStart: 2, uWidth: 1, vkCodes: [50] },
+    { id: "3", label: "3", bubble: "3", row: 1, rowY: 1.25, uStart: 3, uWidth: 1, vkCodes: [51] },
+    { id: "4", label: "4", bubble: "4", row: 1, rowY: 1.25, uStart: 4, uWidth: 1, vkCodes: [52] },
+    { id: "5", label: "5", bubble: "5", row: 1, rowY: 1.25, uStart: 5, uWidth: 1, vkCodes: [53] },
+    { id: "6", label: "6", bubble: "6", row: 1, rowY: 1.25, uStart: 6, uWidth: 1, vkCodes: [54] },
+    { id: "7", label: "7", bubble: "7", row: 1, rowY: 1.25, uStart: 7, uWidth: 1, vkCodes: [55] },
+    { id: "8", label: "8", bubble: "8", row: 1, rowY: 1.25, uStart: 8, uWidth: 1, vkCodes: [56] },
+    { id: "9", label: "9", bubble: "9", row: 1, rowY: 1.25, uStart: 9, uWidth: 1, vkCodes: [57] },
+    { id: "0", label: "0", bubble: "0", row: 1, rowY: 1.25, uStart: 10, uWidth: 1, vkCodes: [48] },
+    { id: "minus", label: "-", bubble: "-", row: 1, rowY: 1.25, uStart: 11, uWidth: 1, vkCodes: [189] },
+    { id: "equal", label: "=", bubble: "=", row: 1, rowY: 1.25, uStart: 12, uWidth: 1, vkCodes: [187] },
+    { id: "bs", label: "\u232B", bubble: "\u232B", row: 1, rowY: 1.25, uStart: 13, uWidth: 2, accent: "mod", vkCodes: [8] },
+    { id: "numlk", label: "Num", bubble: "Num", row: 1, rowY: 1.25, uStart: NUM98_X, uWidth: 1, accent: "mod", vkCodes: [144] },
+    { id: "np_div", label: "/", bubble: "Num/", row: 1, rowY: 1.25, uStart: NUM98_X + 1, uWidth: 1, accent: "mod", vkCodes: [111] },
+    { id: "np_mul", label: "*", bubble: "Num*", row: 1, rowY: 1.25, uStart: NUM98_X + 2, uWidth: 1, accent: "mod", vkCodes: [106] },
+    { id: "np_sub", label: "-", bubble: "Num-", row: 1, rowY: 1.25, uStart: NUM98_X + 3, uWidth: 1, accent: "mod", vkCodes: [109] },
+    // Row 2 (rowY=2.25): Tab Q..P [ ] \ | 7 8 9 +(2U tall) (18 keys)
+    { id: "tab", label: "\u21B9", bubble: "Tab", row: 2, rowY: 2.25, uStart: 0, uWidth: 1.5, accent: "mod", vkCodes: [9] },
+    { id: "q", label: "Q", bubble: "Q", row: 2, rowY: 2.25, uStart: 1.5, uWidth: 1, vkCodes: [81] },
+    { id: "w", label: "W", bubble: "W", row: 2, rowY: 2.25, uStart: 2.5, uWidth: 1, accent: "orange", vkCodes: [87] },
+    { id: "e", label: "E", bubble: "E", row: 2, rowY: 2.25, uStart: 3.5, uWidth: 1, vkCodes: [69] },
+    { id: "r", label: "R", bubble: "R", row: 2, rowY: 2.25, uStart: 4.5, uWidth: 1, vkCodes: [82] },
+    { id: "t", label: "T", bubble: "T", row: 2, rowY: 2.25, uStart: 5.5, uWidth: 1, vkCodes: [84] },
+    { id: "y", label: "Y", bubble: "Y", row: 2, rowY: 2.25, uStart: 6.5, uWidth: 1, vkCodes: [89] },
+    { id: "u", label: "U", bubble: "U", row: 2, rowY: 2.25, uStart: 7.5, uWidth: 1, vkCodes: [85] },
+    { id: "i", label: "I", bubble: "I", row: 2, rowY: 2.25, uStart: 8.5, uWidth: 1, vkCodes: [73] },
+    { id: "o", label: "O", bubble: "O", row: 2, rowY: 2.25, uStart: 9.5, uWidth: 1, vkCodes: [79] },
+    { id: "p", label: "P", bubble: "P", row: 2, rowY: 2.25, uStart: 10.5, uWidth: 1, vkCodes: [80] },
+    { id: "lb", label: "[", bubble: "[", row: 2, rowY: 2.25, uStart: 11.5, uWidth: 1, vkCodes: [219] },
+    { id: "rb", label: "]", bubble: "]", row: 2, rowY: 2.25, uStart: 12.5, uWidth: 1, vkCodes: [221] },
+    { id: "bslash", label: "\\", bubble: "\\", row: 2, rowY: 2.25, uStart: 13.5, uWidth: 1.5, accent: "mod", vkCodes: [220] },
+    { id: "np_7", label: "7", bubble: "Num7", row: 2, rowY: 2.25, uStart: NUM98_X, uWidth: 1, vkCodes: [103, 36] },
+    { id: "np_8", label: "8", bubble: "Num8", row: 2, rowY: 2.25, uStart: NUM98_X + 1, uWidth: 1, vkCodes: [104] },
+    { id: "np_9", label: "9", bubble: "Num9", row: 2, rowY: 2.25, uStart: NUM98_X + 2, uWidth: 1, vkCodes: [105] },
+    { id: "np_add", label: "+", bubble: "Num+", row: 2, rowY: 2.25, rowSpan: 2, uStart: NUM98_X + 3, uWidth: 1, accent: "mod", vkCodes: [107] },
+    // Row 3 (rowY=3.25): Caps A..L ; ' Enter | 4 5 6 (16 keys)
+    { id: "caps", label: "\u21EA", bubble: "Caps", row: 3, rowY: 3.25, uStart: 0, uWidth: 1.75, accent: "mod", vkCodes: [20] },
+    { id: "a", label: "A", bubble: "A", row: 3, rowY: 3.25, uStart: 1.75, uWidth: 1, accent: "orange", vkCodes: [65] },
+    { id: "s", label: "S", bubble: "S", row: 3, rowY: 3.25, uStart: 2.75, uWidth: 1, accent: "orange", vkCodes: [83] },
+    { id: "d", label: "D", bubble: "D", row: 3, rowY: 3.25, uStart: 3.75, uWidth: 1, accent: "orange", vkCodes: [68] },
+    { id: "f", label: "F", bubble: "F", row: 3, rowY: 3.25, uStart: 4.75, uWidth: 1, vkCodes: [70] },
+    { id: "g", label: "G", bubble: "G", row: 3, rowY: 3.25, uStart: 5.75, uWidth: 1, vkCodes: [71] },
+    { id: "h", label: "H", bubble: "H", row: 3, rowY: 3.25, uStart: 6.75, uWidth: 1, vkCodes: [72] },
+    { id: "j", label: "J", bubble: "J", row: 3, rowY: 3.25, uStart: 7.75, uWidth: 1, vkCodes: [74] },
+    { id: "k", label: "K", bubble: "K", row: 3, rowY: 3.25, uStart: 8.75, uWidth: 1, vkCodes: [75] },
+    { id: "l", label: "L", bubble: "L", row: 3, rowY: 3.25, uStart: 9.75, uWidth: 1, vkCodes: [76] },
+    { id: "semi", label: ";", bubble: ";", row: 3, rowY: 3.25, uStart: 10.75, uWidth: 1, vkCodes: [186] },
+    { id: "quote", label: "'", bubble: "'", row: 3, rowY: 3.25, uStart: 11.75, uWidth: 1, vkCodes: [222] },
+    { id: "enter", label: "\u21B5", bubble: "\u21B5", row: 3, rowY: 3.25, uStart: 12.75, uWidth: 2.25, accent: "orange", vkCodes: [13] },
+    { id: "np_4", label: "4", bubble: "Num4", row: 3, rowY: 3.25, uStart: NUM98_X, uWidth: 1, vkCodes: [100] },
+    { id: "np_5", label: "5", bubble: "Num5", row: 3, rowY: 3.25, uStart: NUM98_X + 1, uWidth: 1, vkCodes: [101] },
+    { id: "np_6", label: "6", bubble: "Num6", row: 3, rowY: 3.25, uStart: NUM98_X + 2, uWidth: 1, vkCodes: [102] },
+    // Row 4 (rowY=4.25): LShift Z..M , . / RShift(1.75U orange) | Up | 1 2 3 NumEnter(2U tall, orange) (17 keys)
+    { id: "lshift", label: "\u21E7", bubble: "\u21E7", row: 4, rowY: 4.25, uStart: 0, uWidth: 2.25, accent: "mod", vkCodes: [160, 16] },
+    { id: "z", label: "Z", bubble: "Z", row: 4, rowY: 4.25, uStart: 2.25, uWidth: 1, vkCodes: [90] },
+    { id: "x", label: "X", bubble: "X", row: 4, rowY: 4.25, uStart: 3.25, uWidth: 1, vkCodes: [88] },
+    { id: "c", label: "C", bubble: "C", row: 4, rowY: 4.25, uStart: 4.25, uWidth: 1, vkCodes: [67] },
+    { id: "v", label: "V", bubble: "V", row: 4, rowY: 4.25, uStart: 5.25, uWidth: 1, vkCodes: [86] },
+    { id: "b", label: "B", bubble: "B", row: 4, rowY: 4.25, uStart: 6.25, uWidth: 1, vkCodes: [66] },
+    { id: "n", label: "N", bubble: "N", row: 4, rowY: 4.25, uStart: 7.25, uWidth: 1, vkCodes: [78] },
+    { id: "m", label: "M", bubble: "M", row: 4, rowY: 4.25, uStart: 8.25, uWidth: 1, vkCodes: [77] },
+    { id: "comma", label: ",", bubble: ",", row: 4, rowY: 4.25, uStart: 9.25, uWidth: 1, vkCodes: [188] },
+    { id: "dot", label: ".", bubble: ".", row: 4, rowY: 4.25, uStart: 10.25, uWidth: 1, vkCodes: [190] },
+    { id: "slash", label: "/", bubble: "/", row: 4, rowY: 4.25, uStart: 11.25, uWidth: 1, vkCodes: [191] },
+    { id: "rshift", label: "\u21E7", bubble: "\u21E7", row: 4, rowY: 4.25, uStart: 12.25, uWidth: 1.75, accent: "mod", vkCodes: [161] },
+    { id: "up", label: "\u2191", bubble: "\u2191", row: 4, rowY: 4.25, uStart: 14.25, uWidth: 1, accent: "mod", vkCodes: [38] },
+    { id: "np_1", label: "1", bubble: "Num1", row: 4, rowY: 4.25, uStart: NUM98_X, uWidth: 1, vkCodes: [97, 35] },
+    { id: "np_2", label: "2", bubble: "Num2", row: 4, rowY: 4.25, uStart: NUM98_X + 1, uWidth: 1, vkCodes: [98] },
+    { id: "np_3", label: "3", bubble: "Num3", row: 4, rowY: 4.25, uStart: NUM98_X + 2, uWidth: 1, vkCodes: [99] },
+    { id: "np_ent", label: "\u21B5", bubble: "Num\u21B5", row: 4, rowY: 4.25, rowSpan: 2, uStart: NUM98_X + 3, uWidth: 1, accent: "mod", vkCodes: [VK_NUMPAD_ENTER] },
+    // Row 5 (rowY=5.25): space-row modifiers (per platform) | Left Down Right | 0(1U) . (12 keys)
+    ...IS_MAC ? SPACE_ROW_98_MAC : SPACE_ROW_98_WIN,
+    { id: "left", label: "\u2190", bubble: "\u2190", row: 5, rowY: 5.25, uStart: 13.25, uWidth: 1, accent: "mod", vkCodes: [37] },
+    { id: "down", label: "\u2193", bubble: "\u2193", row: 5, rowY: 5.25, uStart: 14.25, uWidth: 1, accent: "mod", vkCodes: [40] },
+    { id: "right", label: "\u2192", bubble: "\u2192", row: 5, rowY: 5.25, uStart: 15.25, uWidth: 1, accent: "mod", vkCodes: [39] },
+    { id: "np_0", label: "0", bubble: "Num0", row: 5, rowY: 5.25, uStart: NUM98_X + 1, uWidth: 1, vkCodes: [96] },
+    { id: "np_dot", label: ".", bubble: "Num.", row: 5, rowY: 5.25, uStart: NUM98_X + 2, uWidth: 1, vkCodes: [110] }
+  ];
+  var KEYBOARD_LAYOUTS = {
+    "65": {
+      id: "65",
+      totalUnits: 15,
+      totalRows: 5,
+      keys: KEYBOARD_KEYS_65
+    },
+    "98": {
+      id: "98",
+      totalUnits: 19.5,
+      totalRows: 6.25,
+      keys: KEYBOARD_KEYS_98
+    },
+    "108": {
+      id: "108",
+      totalUnits: 22.7,
+      totalRows: 6.25,
+      keys: KEYBOARD_KEYS_108
+    },
+    macbook: MACBOOK_LAYOUT
+  };
+  var vkLookups = {
+    "65": /* @__PURE__ */ new Map(),
+    "98": /* @__PURE__ */ new Map(),
+    "108": /* @__PURE__ */ new Map(),
+    macbook: /* @__PURE__ */ new Map()
+  };
+  for (const layoutId of ["65", "98", "108", "macbook"]) {
+    for (const key of KEYBOARD_LAYOUTS[layoutId].keys) {
+      for (const vk of key.vkCodes) {
+        vkLookups[layoutId].set(vk, key);
+      }
+    }
+  }
+  function getKeyboardLayout(layoutId) {
+    return KEYBOARD_LAYOUTS[layoutId] ?? KEYBOARD_LAYOUTS["65"];
+  }
+  function resolveKeyByVk(vk, layoutId = "65") {
+    const direct = vkLookups[layoutId].get(vk);
+    if (direct) return direct;
+    if (layoutId === "65" && vk >= 112 && vk <= 135) {
+      const idx = Math.min(12, Math.max(1, vk - 111));
+      return KEYBOARD_KEYS_65[idx] ?? KEYBOARD_KEYS_65[0];
+    }
+    return null;
+  }
+  function formatBubbleForVk(vk, fallbackSpec) {
+    if (fallbackSpec?.bubble) return fallbackSpec.bubble;
+    if (vk >= 112 && vk <= 123) {
+      return `F${vk - 111}`;
+    }
+    if (vk === VK_NUMPAD_ENTER) return "Num\u21B5";
+    if (vk === 192) return "`";
+    if (vk === 46) return "Del";
+    if (vk === 36) return "Home";
+    if (vk === 35) return "End";
+    if (vk === 33) return "PgUp";
+    if (vk === 34) return "PgDn";
+    return "";
+  }
+
+  // src/renderer/kurocat/macbookFinish.ts
+  var macbookFinishes = {
+    black: {
+      top: "#27282c",
+      side: "#141519",
+      ink: "#f1f1f3",
+      plate: "#35363b",
+      shell: "#a5a8b0",
+      base: "#737781",
+      bezel: "#b2b5bd"
+    },
+    white: {
+      top: "#f7f7f5",
+      side: "#c2c5c8",
+      ink: "#2b3036",
+      plate: "#9a9ea4",
+      shell: "#d5d8da",
+      base: "#a7adb1",
+      bezel: "#e0e2e3"
+    }
+  };
+
+  // src/renderer/kurocat/macbookLegend.ts
+  var sun = "M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z";
+  var speaker = "M3 9h4l5-4v14l-5-4H3Z";
+  var icons = {
+    f1: sun,
+    f2: sun,
+    f3: "M2 4h12v8H2ZM16 5h6v6h-6ZM8 14h13v7H8Z",
+    f4: "M16 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm-1 5 6 6",
+    f5: "M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM6 11v1a6 6 0 0 0 12 0v-1m-6 7v4m-4 0h8",
+    f6: "M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12Z",
+    f7: "M11 6 3 12l8 6Zm10 0-8 6 8 6Z",
+    f8: "M4 5v14l9-7ZM16 5v14m4-14v14",
+    f9: "M3 6v12l8-6Zm10 0v12l8-6Z",
+    f10: speaker + "M16 9l6 6m0-6-6 6",
+    f11: speaker + "M16 9q3 3 0 6",
+    f12: speaker + "M15 9q3 3 0 6m3-9q6 6 0 12",
+    fn: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-10 10 0 20 10-10 0-20Z"
+  };
+  var paths = /* @__PURE__ */ new Map();
+  var symbols = { control: "\u2303", option: "\u2325", command: "\u2318" };
+  var shifted = {
+    grave: "~",
+    "1": "!",
+    "2": "@",
+    "3": "#",
+    "4": "$",
+    "5": "%",
+    "6": "^",
+    "7": "&",
+    "8": "*",
+    "9": "(",
+    "0": ")",
+    minus: "_",
+    equal: "+",
+    lb: "{",
+    rb: "}",
+    bslash: "|",
+    semi: ":",
+    quote: '"',
+    comma: "<",
+    dot: ">",
+    slash: "?"
+  };
+  function paintMacBookLegend(ctx, key, width, height, rotated, ink = "#f1f1f3") {
+    ctx.save();
+    if (rotated) ctx.rotate(Math.PI);
+    ctx.strokeStyle = ctx.fillStyle = ink;
+    ctx.lineCap = ctx.lineJoin = "round";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const unit2 = Math.min(width / key.uWidth, height / (key.rowSpan ?? 1));
+    const text = (value, size, y) => {
+      ctx.font = `500 ${size}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+      ctx.fillText(value, 0, y, width * 0.89);
+    };
+    if (key.id === "touchid") {
+      ctx.lineWidth = unit2 * 0.055;
+      ctx.strokeStyle = "#696a70";
+      ctx.beginPath();
+      ctx.arc(0, 0, unit2 * 0.32, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (icons[key.id]) {
+      const size = unit2 * (key.id === "f1" ? 0.37 : 0.48);
+      let path = paths.get(key.id);
+      if (!path) {
+        path = new Path2D(icons[key.id]);
+        paths.set(key.id, path);
+      }
+      ctx.save();
+      ctx.translate(-size / 2, -height * 0.16 - size / 2);
+      ctx.scale(size / 24, size / 24);
+      ctx.lineWidth = 1.9;
+      ctx.stroke(path);
+      ctx.restore();
+      text(key.label, unit2 * 0.24, height * 0.29);
+    } else if (symbols[key.label] || shifted[key.id]) {
+      text(symbols[key.label] || shifted[key.id], unit2 * 0.39, -height * 0.19);
+      text(key.label, unit2 * (key.label.length > 1 ? 0.23 : 0.34), height * 0.26);
+    } else if (key.label) {
+      const size = key.rowSpan === 0.5 ? height * 0.78 : unit2 * (key.label.length > 1 ? 0.32 : 0.54);
+      text(key.label, size, 0);
+    }
+    ctx.restore();
+  }
+
+  // src/renderer/kurocat/trackpad.ts
+  var PAD_DEPTH_RATIO = 114.9 / 160;
+  function padCenterDepth(keyboardDepth, padDepth) {
+    return (padDepth - keyboardDepth) / 2;
+  }
+  var PAD_USABLE = 0.9;
+  var PRESS_MS = 220;
+  var MARK_MS = 800;
+  var NATIVE_CONTACT_GRACE_MS = 450;
+  var HOLD_LAST_TOUCH_MS = 900;
+  var POINTER_FALLBACK_TTL_MS = 4e3;
+  var WHEEL_GLIDE_TTL_MS = 1400;
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+  function contactCentroid(points) {
+    if (points.length === 0) return void 0;
+    if (points.length === 1) return points[0];
+    let sx = 0;
+    let sy = 0;
+    for (let i = 0; i < points.length; i++) {
+      sx += points[i].x;
+      sy += points[i].y;
+    }
+    return {
+      id: points[0].id,
+      x: sx / points.length,
+      y: sy / points.length
+    };
+  }
+  function drawClickMark(ctx, radius) {
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.77, 0, Math.PI * 2);
+    ctx.lineWidth = radius * 0.39;
+    ctx.strokeStyle = "#fff";
+    ctx.stroke();
+    ctx.lineWidth = radius * 0.22;
+    ctx.strokeStyle = "#1555bd";
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.24, 0, Math.PI * 2);
+    ctx.fillStyle = "#103878";
+    ctx.fill();
+    ctx.lineWidth = radius * 0.12;
+    ctx.strokeStyle = "#fff";
+    ctx.stroke();
+  }
+  var Trackpad = class {
+    enabled = false;
+    points = [];
+    clickPoint;
+    clickedAt = -Infinity;
+    lastNativePoint;
+    lastNativeAt = -Infinity;
+    fallbackPoint;
+    fallbackAt = -Infinity;
+    wheelOffsetY = 0;
+    lastWheelAt = -Infinity;
+    setEnabled(enabled) {
+      if (this.enabled === enabled) return;
+      this.enabled = enabled;
+      this.points = [];
+      this.clickedAt = -Infinity;
+      this.clickPoint = void 0;
+      this.lastNativePoint = void 0;
+      this.lastNativeAt = -Infinity;
+      this.fallbackPoint = void 0;
+      this.fallbackAt = -Infinity;
+      this.wheelOffsetY = 0;
+      this.lastWheelAt = -Infinity;
+    }
+    setContacts(points, now = performance.now()) {
+      this.points = points;
+      const centroid = contactCentroid(points);
+      if (centroid) {
+        this.lastNativePoint = centroid;
+        this.lastNativeAt = now;
+        this.wheelOffsetY = 0;
+      }
+    }
+    onPointerMove(nx, ny, now = performance.now()) {
+      if (!this.enabled) return;
+      this.fallbackPoint = {
+        id: -1,
+        x: clamp(nx, 0.06, 0.94),
+        y: clamp(ny, 0.06, 0.94)
+      };
+      this.fallbackAt = now;
+      this.wheelOffsetY = 0;
+    }
+    onScroll(delta, now = performance.now()) {
+      if (!this.enabled || !Number.isFinite(delta) || delta === 0) return;
+      if (this.points.length > 0 || now - this.lastNativeAt < NATIVE_CONTACT_GRACE_MS) {
+        return;
+      }
+      const prevElapsed = Math.max(0, now - this.lastWheelAt);
+      const decayed = prevElapsed < WHEEL_GLIDE_TTL_MS ? this.wheelOffsetY * Math.exp(-prevElapsed / 260) : 0;
+      const step = Math.tanh(delta / 24) * 0.14;
+      this.wheelOffsetY = clamp(decayed + step, -0.36, 0.36);
+      this.lastWheelAt = now;
+      if (!this.fallbackPoint) {
+        this.fallbackPoint = { id: -1, x: 0.5, y: 0.5 };
+      }
+    }
+    press(point, now = performance.now()) {
+      this.clickPoint = point ?? contactCentroid(this.points) ?? this.getTarget(now);
+      this.clickedAt = now;
+    }
+    get pressed() {
+      return performance.now() - this.clickedAt < PRESS_MS;
+    }
+    clickMark(now = performance.now()) {
+      const progress = (now - this.clickedAt) / MARK_MS;
+      if (!this.enabled || !this.clickPoint || progress < 0 || progress >= 1) return;
+      return {
+        point: this.clickPoint,
+        scale: 1 + 0.32 * progress,
+        opacity: Math.min(1, (1 - progress) * 3)
+      };
+    }
+    getTarget(now = performance.now()) {
+      const live = contactCentroid(this.points);
+      if (live) return live;
+      if (now - this.clickedAt < PRESS_MS && this.clickPoint && this.clickedAt >= this.lastNativeAt) {
+        return this.clickPoint;
+      }
+      const nativeAge = now - this.lastNativeAt;
+      if (this.lastNativePoint && nativeAge < NATIVE_CONTACT_GRACE_MS) {
+        return this.lastNativePoint;
+      }
+      const wheelAge = now - this.lastWheelAt;
+      const hasRecentWheel = wheelAge < WHEEL_GLIDE_TTL_MS;
+      const hasRecentPointer = now - this.fallbackAt < POINTER_FALLBACK_TTL_MS;
+      if (this.fallbackPoint && (hasRecentPointer || hasRecentWheel)) {
+        const wy = hasRecentWheel ? this.wheelOffsetY * Math.exp(-Math.max(0, wheelAge) / 260) : 0;
+        return {
+          id: -1,
+          x: clamp(this.fallbackPoint.x, 0.06, 0.94),
+          y: clamp(this.fallbackPoint.y + wy, 0.08, 0.92)
+        };
+      }
+      if (this.lastNativePoint && nativeAge < HOLD_LAST_TOUCH_MS) {
+        return this.lastNativePoint;
+      }
+      return void 0;
+    }
+    get target() {
+      return this.getTarget();
+    }
+  };
+  function padPosition(point, catFacing, width, depth) {
+    const direction = catFacing ? -1 : 1;
+    return {
+      x: ((point?.x ?? 0.5) - 0.5) * width * direction,
+      y: ((point?.y ?? 0.5) - 0.5) * depth * direction
+    };
+  }
+
+  // src/renderer/kurocat/audio.ts
+  var catAudio = {
+    playBoopSneeze() {
+    },
+    playDizzy() {
+    },
+    playSoftLand() {
+    },
+    playTailFlick(_yowl, _onEnded) {
+    },
+    playTreatFinish() {
+    },
+    playTreatLick() {
+    },
+    playTreatSwat() {
+    },
+    setPurrIntensity(_intensity, _tone) {
+    }
+  };
+  function sampleTailYowlMouth(_now) {
+    return { open: 0, width: 0 };
+  }
+
+  // src/renderer/kurocat/i18n.ts
+  function t(key, fallback) {
+    if (key.includes("privacy")) return "\u9690\u79C1\u4FDD\u62A4";
+    return fallback ?? key;
+  }
+
+  // src/renderer/kurocat/catSkins.ts
+  function clampNum(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function resolveCatContour(raw) {
+    const fsRaw = (raw?.faceShape || "round").toLowerCase();
+    const faceShape = fsRaw === "square" || fsRaw === "wide" || fsRaw === "fox" || fsRaw === "oval" ? fsRaw : "round";
+    const esRaw = (raw?.earShape || "cat").toLowerCase();
+    const earShape = esRaw === "round" || esRaw === "tall" || esRaw === "small" || esRaw === "wide" || esRaw === "folded" || esRaw === "floppy" ? esRaw : "cat";
+    const psRaw = (raw?.pupilShape || "oval").toLowerCase();
+    const pupilShape = psRaw === "round" || psRaw === "slit" || psRaw === "dot" || psRaw === "star" ? psRaw : "oval";
+    const nsRaw = (raw?.noseShape || "cat").toLowerCase();
+    const noseShape = nsRaw === "round" || nsRaw === "wide" || nsRaw === "small" || nsRaw === "none" ? nsRaw : "cat";
+    const msRaw = (raw?.mouthShape || "w").toLowerCase();
+    const mouthShape = msRaw === "smile" || msRaw === "flat" || msRaw === "open" || msRaw === "blep" || msRaw === "none" ? msRaw : "w";
+    const ebRaw = (raw?.eyebrowStyle || "none").toLowerCase();
+    const eyebrowStyle = ebRaw === "soft" || ebRaw === "thick" || ebRaw === "angry" || ebRaw === "worried" ? ebRaw : "none";
+    const numOr = (val, lo, hi, fallback) => typeof val === "number" && Number.isFinite(val) ? clampNum(val, lo, hi) : fallback;
+    const defaultHeadWidth = faceShape === "square" ? 1.14 : faceShape === "wide" ? 1.12 : faceShape === "fox" ? 0.98 : faceShape === "oval" ? 0.93 : 1;
+    const defaultJawSquareness = faceShape === "square" ? 0.88 : faceShape === "wide" ? 0.36 : 0;
+    return {
+      faceShape,
+      headWidth: numOr(raw?.headWidth, 0.78, 1.32, defaultHeadWidth),
+      jawSquareness: numOr(raw?.jawSquareness, 0, 1, defaultJawSquareness),
+      earShape,
+      earScale: numOr(raw?.earScale, 0.55, 1.55, 1),
+      earSpacing: numOr(raw?.earSpacing, 0.7, 1.35, 1),
+      earTilt: numOr(raw?.earTilt, -0.45, 0.65, 0),
+      eyeSquint: numOr(raw?.eyeSquint, 0, 0.75, 0),
+      eyeScale: numOr(raw?.eyeScale, 0.55, 1.45, 1),
+      eyeAspect: numOr(raw?.eyeAspect, 0.6, 1.4, 1),
+      eyeSpacing: numOr(raw?.eyeSpacing, 0.72, 1.35, 1),
+      eyeOffsetY: numOr(raw?.eyeOffsetY, -1, 1, 0),
+      eyeTilt: numOr(raw?.eyeTilt, -0.5, 0.5, 0),
+      pupilShape,
+      pupilScale: numOr(raw?.pupilScale, 0.4, 1.45, 1),
+      noseShape,
+      noseScale: numOr(raw?.noseScale, 0.5, 1.8, 1),
+      noseOffsetY: numOr(raw?.noseOffsetY, -1, 1, 0),
+      mouthShape,
+      mouthScale: numOr(raw?.mouthScale, 0.55, 1.7, 1),
+      mouthOffsetY: numOr(raw?.mouthOffsetY, -1, 1, 0),
+      whiskerLength: numOr(raw?.whiskerLength, 0, 1.6, 1),
+      eyebrowStyle,
+      blushAlways: Boolean(raw?.blushAlways),
+      blushScale: numOr(raw?.blushScale, 0.5, 1.6, 1),
+      bodyChubbiness: numOr(raw?.bodyChubbiness, 0.8, 1.25, 1)
+    };
+  }
+  function parseHexLuminance(hex) {
+    const m = hex.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (!m) return 0.5;
+    let h = m[1];
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    const r = parseInt(h.slice(0, 2), 16) / 255;
+    const g = parseInt(h.slice(2, 4), 16) / 255;
+    const b = parseInt(h.slice(4, 6), 16) / 255;
+    return 0.299 * r + 0.587 * g + 0.114 * b;
+  }
+  function isLightColor(hex) {
+    return parseHexLuminance(hex) > 0.48;
+  }
+  function resolveCustomSkin(raw) {
+    const fur = raw.furColor || "#f2a452";
+    const darkBase = !isLightColor(fur);
+    const pattern = raw.pattern || "solid";
+    const defaultOutline = darkBase ? null : "#524840";
+    const outlineColor = raw.outlineColor !== void 0 ? raw.outlineColor || null : defaultOutline;
+    const pawColor = raw.pawColor || (pattern === "tuxedo" ? "#faf9f5" : fur);
+    const armColor = raw.armColor || fur;
+    const pawIsLight = isLightColor(pawColor);
+    return {
+      id: raw.id,
+      name: raw.name || raw.id,
+      isDarkBase: darkBase,
+      furColor: fur,
+      furSecondaryColor: raw.furSecondaryColor || fur,
+      outlineColor,
+      legLineColor: raw.legLineColor || (darkBase ? "rgba(214, 218, 224, 0.62)" : "rgba(82, 72, 64, 0.62)"),
+      pattern,
+      maskColor: raw.maskColor || (pattern === "siamese" ? "#4a382c" : pattern === "bicolor" ? "#9e8e7f" : null),
+      foreheadBridgeColor: raw.foreheadBridgeColor || null,
+      flankColor: raw.flankColor || null,
+      bellyBibColor: raw.bellyBibColor || (pattern === "tuxedo" ? "#faf9f5" : null),
+      stripeColor: raw.stripeColor || (pattern === "tabby" ? "#9e5318" : null),
+      calicoPatchColor: raw.calicoPatchColor || (pattern === "calico" ? "#3a3533" : null),
+      earOuterColor: raw.earOuterColor || raw.maskColor || fur,
+      earTipColor: raw.earTipColor || null,
+      earInnerColor: raw.earInnerColor || (darkBase ? null : "#efc4c8"),
+      earTuftColor: raw.earTuftColor || null,
+      tailColor: raw.tailColor || raw.earOuterColor || raw.maskColor || fur,
+      tailTipColor: raw.tailTipColor || raw.earTipColor || raw.tailColor || fur,
+      tailFluffy: Boolean(raw.tailFluffy),
+      tailStripes: Boolean(raw.tailStripes || pattern === "tabby"),
+      eyeColorTop: raw.eyeColorTop || "#5a94d6",
+      eyeColorBottom: raw.eyeColorBottom || raw.eyeColorTop || "#a3d2f2",
+      rightEyeColorTop: raw.rightEyeColorTop || raw.eyeColorTop || "#5a94d6",
+      rightEyeColorBottom: raw.rightEyeColorBottom || raw.rightEyeColorTop || raw.eyeColorBottom || raw.eyeColorTop || "#a3d2f2",
+      pupilColor: raw.pupilColor || "#10141e",
+      eyeCatchlight: raw.eyeCatchlight ?? !darkBase,
+      eyeRimColor: raw.eyeRimColor || (darkBase ? null : "rgba(42, 46, 58, 0.78)"),
+      squintColor: raw.squintColor || (darkBase ? raw.eyeColorTop || "#d4f044" : "#2c2928"),
+      squintGlowColor: raw.squintGlowColor || null,
+      noseColor: raw.noseColor !== void 0 ? raw.noseColor || null : darkBase ? null : "#ee8e9e",
+      mouthColor: raw.mouthColor || (darkBase ? null : "rgba(72, 68, 76, 0.78)"),
+      blushColor: raw.blushColor || (darkBase ? null : "#f492a6"),
+      whiskerColor: raw.whiskerColor || (darkBase ? "rgba(210, 214, 220, 0.56)" : "rgba(84, 76, 70, 0.56)"),
+      eyebrowColor: raw.eyebrowColor || (darkBase ? "#e8e2d4" : outlineColor || "#4a3d35"),
+      armColor,
+      pawColor,
+      pawOutlineColor: raw.pawOutlineColor !== void 0 ? raw.pawOutlineColor || null : pawIsLight ? outlineColor || "#524840" : null,
+      armCreaseColor: raw.armCreaseColor !== void 0 ? raw.armCreaseColor || null : !pawIsLight ? "rgba(216, 218, 222, 0.62)" : null,
+      accentColor: raw.accentColor || "#d2f244",
+      accentSideColor: raw.accentSideColor || "#8cb014",
+      contour: resolveCatContour(raw),
+      spots: Array.isArray(raw.spots) ? raw.spots : []
+    };
+  }
+
+  // src/renderer/kurocat/dafeiyuRenderer.ts
+  var DaFeiYuRenderer = class {
+    releaseSprites() {
+    }
+    onPrivacyModeChanged(_active) {
+    }
+    onPrivacyTyping() {
+    }
+    resetLeftHandForMouse() {
+    }
+    onMouseAction(_now) {
+    }
+    getHandBusyState(_now) {
+      return { leftHeld: 0, rightHeld: 0, rightBusy: false };
+    }
+    triggerTailPreview(_pt, _layout) {
+    }
+    onKeyDown(..._args) {
+    }
+    onKeyUp(_vk) {
+    }
+    update(..._args) {
+    }
+    renderBody(..._args) {
+    }
+    renderForeground(..._args) {
+    }
+    renderEdgePeekHands(..._args) {
+    }
+  };
+
+  // src/renderer/kurocat/gamepadTypes.ts
+  var GAMEPAD_BTN = {
+    A: 1 << 0,
+    B: 1 << 1,
+    X: 1 << 2,
+    Y: 1 << 3,
+    LB: 1 << 4,
+    RB: 1 << 5,
+    UP: 1 << 6,
+    DOWN: 1 << 7,
+    LEFT: 1 << 8,
+    RIGHT: 1 << 9,
+    START: 1 << 10,
+    BACK: 1 << 11
+  };
+
+  // src/renderer/kurocat/treatTypes.ts
+  var TREAT_FLAVORS = {
+    tuna: {
+      id: "tuna",
+      name: "\u91D1\u67AA\u9C7C\u732B\u6761",
+      shortName: "\u91D1\u67AA\u9C7C",
+      labelEn: "MAGURO",
+      icon: "\u{1F41F}",
+      pouchBase: "#f5efe4",
+      tubePrimary: "#bf4c54",
+      tubeDark: "#872f37",
+      tubeLight: "#e39ca0",
+      stripeColor: "#d4b072",
+      pureeColor: "#dbb592",
+      pureeSpeck: "#be916c",
+      pureeHighlight: "#f4dfc9"
+    },
+    chicken: {
+      id: "chicken",
+      name: "\u9C9C\u9E21\u8089\u732B\u6761",
+      shortName: "\u9C9C\u9E21\u8089",
+      labelEn: "SASAMI",
+      icon: "\u{1F357}",
+      pouchBase: "#f7f2e7",
+      tubePrimary: "#cc853b",
+      tubeDark: "#91571e",
+      tubeLight: "#e9c08e",
+      stripeColor: "#d8b97c",
+      pureeColor: "#e6cca6",
+      pureeSpeck: "#c8aa7f",
+      pureeHighlight: "#faf0db"
+    },
+    salmon: {
+      id: "salmon",
+      name: "\u4E09\u6587\u9C7C\u732B\u6761",
+      shortName: "\u4E09\u6587\u9C7C",
+      labelEn: "SALMON",
+      icon: "\u{1F363}",
+      pouchBase: "#f6efe9",
+      tubePrimary: "#cf776e",
+      tubeDark: "#974a42",
+      tubeLight: "#ebbcb6",
+      stripeColor: "#dbb884",
+      pureeColor: "#e4b79a",
+      pureeSpeck: "#c79374",
+      pureeHighlight: "#f9e4d4"
+    },
+    bonito: {
+      id: "bonito",
+      name: "\u6D77\u76D0\u9CA3\u9C7C\u732B\u6761",
+      shortName: "\u6D77\u76D0\u9CA3\u9C7C",
+      labelEn: "KATSUO",
+      icon: "\u{1F30A}",
+      pouchBase: "#f1f2ee",
+      tubePrimary: "#4d7c9e",
+      tubeDark: "#2f5370",
+      tubeLight: "#97bad4",
+      stripeColor: "#c9b385",
+      pureeColor: "#d8bc9a",
+      pureeSpeck: "#b89874",
+      pureeHighlight: "#f2e4d1"
+    }
+  };
+  var TREAT_FLAVOR_LIST = [
+    TREAT_FLAVORS.tuna,
+    TREAT_FLAVORS.chicken,
+    TREAT_FLAVORS.salmon,
+    TREAT_FLAVORS.bonito
+  ];
+
+  // src/renderer/kurocat/tailKeyTypes.ts
+  var DEFAULT_TAIL_KEY_IDS = ["enter", "space", "bs", "esc"];
+
+  // src/renderer/kurocat/catNameTag.ts
+  var DEFAULT_CAT_NAME_TAG = {
+    enabled: false,
+    name: "Kuro",
+    material: "silver",
+    strap: "red",
+    withBell: true,
+    size: "standard",
+    fontStyle: "rounded",
+    showPawIcon: false
+  };
+  var NAME_TAG_MATERIALS = {
+    gold: {
+      id: "gold",
+      label: "\u9999\u69DF\u96FE\u91D1",
+      baseTop: "#fae8b2",
+      baseMid: "#e4c574",
+      baseBottom: "#c6a24b",
+      rimColor: "#b38e36",
+      rimHighlight: "#fff6d6",
+      borderColor: "rgba(104, 72, 18, 0.40)",
+      textColor: "#120a02",
+      textOutlineColor: "rgba(255, 248, 224, 0.68)",
+      pawColor: "rgba(54, 32, 6, 0.74)",
+      ringColor: "#dfb14a",
+      isDarkFace: false,
+      specStrength: 0.36,
+      rimStrength: 0.28,
+      specPower: 34,
+      grainKind: "brushed"
+    },
+    silver: {
+      id: "silver",
+      label: "\u62C9\u4E1D\u949B\u94A2\u94F6",
+      baseTop: "#f8fbff",
+      baseMid: "#dce4ef",
+      baseBottom: "#bcc6d6",
+      rimColor: "#919db0",
+      rimHighlight: "#ffffff",
+      borderColor: "rgba(38, 48, 64, 0.42)",
+      textColor: "#090d14",
+      textOutlineColor: "rgba(255, 255, 255, 0.84)",
+      pawColor: "rgba(24, 34, 50, 0.72)",
+      ringColor: "#cfd8e4",
+      isDarkFace: false,
+      specStrength: 0.36,
+      rimStrength: 0.28,
+      specPower: 36,
+      grainKind: "brushed"
+    },
+    rose: {
+      id: "rose",
+      label: "\u96FE\u9762\u73AB\u7470\u91D1",
+      baseTop: "#f4d8d2",
+      baseMid: "#ddb2a9",
+      baseBottom: "#bd8d83",
+      rimColor: "#a8776d",
+      rimHighlight: "#fff0ec",
+      borderColor: "rgba(98, 52, 44, 0.38)",
+      textColor: "#180907",
+      textOutlineColor: "rgba(255, 242, 238, 0.68)",
+      pawColor: "rgba(66, 30, 24, 0.74)",
+      ringColor: "#d9a499",
+      isDarkFace: false,
+      specStrength: 0.36,
+      rimStrength: 0.28,
+      specPower: 36,
+      grainKind: "brushed"
+    },
+    cobalt: {
+      id: "cobalt",
+      label: "\u7535\u9540\u5B9D\u77F3\u84DD",
+      baseTop: "#3e6ee8",
+      baseMid: "#2349ba",
+      baseBottom: "#15318a",
+      rimColor: "#2950bd",
+      rimHighlight: "#9ec0ff",
+      borderColor: "rgba(220, 234, 255, 0.48)",
+      textColor: "#ffffff",
+      textOutlineColor: "rgba(8, 20, 64, 0.85)",
+      pawColor: "rgba(232, 242, 255, 0.88)",
+      ringColor: "#cfd8e4",
+      isDarkFace: true,
+      specStrength: 0.4,
+      rimStrength: 0.3,
+      specPower: 42,
+      grainKind: "brushed"
+    },
+    obsidian: {
+      id: "obsidian",
+      label: "\u6218\u672F\u9ED1\u949B",
+      baseTop: "#2c313b",
+      baseMid: "#1b1f27",
+      baseBottom: "#101319",
+      rimColor: "#565f70",
+      rimHighlight: "#c6d0e0",
+      borderColor: "rgba(218, 226, 240, 0.56)",
+      textColor: "#f5f8ff",
+      textOutlineColor: "rgba(0, 0, 0, 0.90)",
+      pawColor: "rgba(226, 234, 248, 0.84)",
+      ringColor: "#8d98ab",
+      isDarkFace: true,
+      specStrength: 0.34,
+      rimStrength: 0.26,
+      specPower: 42,
+      grainKind: "brushed"
+    },
+    cream: {
+      id: "cream",
+      label: "\u5976\u6CB9\u6EF4\u80F6",
+      baseTop: "#ffffff",
+      baseMid: "#fcf7ec",
+      baseBottom: "#f2e8d4",
+      rimColor: "#d8af54",
+      rimHighlight: "#fff6d8",
+      borderColor: "rgba(196, 152, 62, 0.68)",
+      textColor: "#120e0b",
+      textOutlineColor: "rgba(255, 255, 255, 0.88)",
+      pawColor: "rgba(180, 114, 46, 0.85)",
+      ringColor: "#dfb44c",
+      isDarkFace: false,
+      specStrength: 0.36,
+      rimStrength: 0.24,
+      specPower: 52,
+      grainKind: "enamel"
+    },
+    crimson: {
+      id: "crimson",
+      label: "\u6731\u7802\u70E4\u6F06",
+      baseTop: "#d63e32",
+      baseMid: "#b5251c",
+      baseBottom: "#881611",
+      rimColor: "#e5bc5c",
+      rimHighlight: "#ffeeb8",
+      borderColor: "rgba(252, 222, 146, 0.76)",
+      textColor: "#fff8e2",
+      textOutlineColor: "rgba(64, 8, 6, 0.85)",
+      pawColor: "rgba(255, 234, 172, 0.88)",
+      ringColor: "#e2b858",
+      isDarkFace: true,
+      specStrength: 0.38,
+      rimStrength: 0.26,
+      specPower: 54,
+      grainKind: "enamel"
+    }
+  };
+  var NAME_TAG_STRAPS = {
+    red: { id: "red", label: "\u6731\u7802\u7EA2", color: "#c9382e", edgeColor: "#8d1f18" },
+    blue: { id: "blue", label: "\u96FE\u973E\u84DD", color: "#477cc0", edgeColor: "#2b548a" },
+    caramel: { id: "caramel", label: "\u7126\u7CD6\u5C0F\u76AE", color: "#b56a35", edgeColor: "#7a421b" },
+    pink: { id: "pink", label: "\u6A31\u82B1\u7C89", color: "#e47c99", edgeColor: "#b5506d" },
+    green: { id: "green", label: "\u677E\u53F6\u7EFF", color: "#458f5f", edgeColor: "#2a613d" },
+    black: { id: "black", label: "\u66DC\u77F3\u9ED1", color: "#242730", edgeColor: "#0f1116" },
+    steelchain: {
+      id: "steelchain",
+      label: "\u94F6\u8272\u94A2\u73E0\u94FE",
+      color: "#cfd8e4",
+      edgeColor: "#7c8799",
+      isChain: true,
+      chainColor: "#cfd8e4",
+      chainHighlight: "#ffffff"
+    },
+    chain: {
+      id: "chain",
+      label: "\u7EC6\u91D1\u73E0\u94FE",
+      color: "#e2b855",
+      edgeColor: "#a87f24",
+      isChain: true,
+      chainColor: "#e4bd5c",
+      chainHighlight: "#fff6d4"
+    }
+  };
+  var NAME_TAG_SIZE_SCALE = {
+    compact: 0.86,
+    standard: 1,
+    large: 1.18
+  };
+  function sanitizeTagName(raw) {
+    const trimmed = (raw || "").trim().replace(/\s+/g, " ");
+    return Array.from(trimmed).slice(0, 8).join("");
+  }
+  function getTagFontFamily(style) {
+    switch (style) {
+      case "pixel":
+        return '"Consolas", "JetBrains Mono", "Courier New", "Microsoft YaHei UI", monospace';
+      case "serif":
+        return '"Noto Serif SC", "Songti SC", "SimSun", Georgia, serif';
+      case "hand":
+        return '"YouYuan", "PingFang SC", "KaiTi", "Microsoft YaHei UI", sans-serif';
+      case "rounded":
+      default:
+        return '"PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB", "Segoe UI", system-ui, sans-serif';
+    }
+  }
+  function drawMiniPawVector(g, cx, cy, r, color) {
+    g.save();
+    g.fillStyle = color;
+    g.beginPath();
+    g.ellipse(cx, cy + r * 0.28, r * 0.62, r * 0.46, 0, 0, Math.PI * 2);
+    g.fill();
+    const toes = [
+      [-0.64, -0.22, 0.24, 0.3, -0.35],
+      [-0.22, -0.52, 0.24, 0.32, -0.1],
+      [0.22, -0.52, 0.24, 0.32, 0.1],
+      [0.64, -0.22, 0.24, 0.3, 0.35]
+    ];
+    for (const [tx, ty, rx, ry, rot] of toes) {
+      g.beginPath();
+      g.ellipse(cx + tx * r, cy + ty * r, rx * r, ry * r, rot, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.restore();
+  }
+  function drawEngravedTextFitted(g, text, cx, cy, maxWidth, maxFontPx, minFontPx, fontStyle, pal, weight = 700) {
+    const family = getTagFontFamily(fontStyle);
+    const display = text || "Kuro";
+    const isSmallCanvas = maxFontPx < 32;
+    const effectiveWeight = isSmallCanvas ? Math.min(weight, 700) : Math.min(weight, 800);
+    const fitStep = isSmallCanvas ? 0.5 : 2;
+    let fontPx = maxFontPx;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    while (fontPx > minFontPx) {
+      g.font = `${effectiveWeight} ${fontPx}px ${family}`;
+      if (g.measureText(display).width <= maxWidth) break;
+      fontPx = Math.max(minFontPx, fontPx - fitStep);
+    }
+    g.font = `${effectiveWeight} ${fontPx}px ${family}`;
+    g.lineJoin = "round";
+    g.lineCap = "round";
+    if (isSmallCanvas) {
+      g.strokeStyle = pal.textOutlineColor;
+      g.lineWidth = Math.max(0.55, Math.min(1.15, fontPx * 0.085));
+      g.strokeText(display, cx, cy + fontPx * 0.03, maxWidth);
+      g.fillStyle = pal.textColor;
+      g.fillText(display, cx, cy, maxWidth);
+      return fontPx;
+    }
+    g.strokeStyle = pal.textOutlineColor;
+    g.lineWidth = fontPx * 0.068;
+    g.strokeText(display, cx, cy + fontPx * 0.018, maxWidth);
+    const extraBoldRatio = fontStyle === "serif" || fontStyle === "hand" ? 0.032 : 0.012;
+    if (extraBoldRatio > 0) {
+      g.strokeStyle = pal.textColor;
+      g.lineWidth = fontPx * extraBoldRatio;
+      g.strokeText(display, cx, cy, maxWidth);
+    }
+    g.fillStyle = pal.textColor;
+    g.fillText(display, cx, cy, maxWidth);
+    return fontPx;
+  }
+
+  // src/renderer/kurocat/catNameTag2d.ts
+  function traceFishPath2D(ctx, w, h) {
+    const sx = w / 0.54;
+    const sy = -h / 0.304;
+    ctx.beginPath();
+    ctx.moveTo(-0.268 * sx, 0);
+    ctx.bezierCurveTo(-0.265 * sx, 0.112 * sy, -0.155 * sx, 0.15 * sy, -0.045 * sx, 0.15 * sy);
+    ctx.bezierCurveTo(0.055 * sx, 0.15 * sy, 0.12 * sx, 0.088 * sy, 0.15 * sx, 0.038 * sy);
+    ctx.bezierCurveTo(0.185 * sx, 0.082 * sy, 0.232 * sx, 0.125 * sy, 0.265 * sx, 0.118 * sy);
+    ctx.bezierCurveTo(0.275 * sx, 0.095 * sy, 0.245 * sx, 0.036 * sy, 0.214 * sx, 0);
+    ctx.bezierCurveTo(0.245 * sx, -0.036 * sy, 0.275 * sx, -0.095 * sy, 0.265 * sx, -0.118 * sy);
+    ctx.bezierCurveTo(0.232 * sx, -0.125 * sy, 0.185 * sx, -0.082 * sy, 0.15 * sx, -0.038 * sy);
+    ctx.bezierCurveTo(0.12 * sx, -0.088 * sy, 0.055 * sx, -0.15 * sy, -0.045 * sx, -0.15 * sy);
+    ctx.bezierCurveTo(-0.155 * sx, -0.15 * sy, -0.265 * sx, -0.112 * sy, -0.268 * sx, 0);
+    ctx.closePath();
+  }
+  var CatNameTag2D = class {
+    config = { ...DEFAULT_CAT_NAME_TAG };
+    swingAngle = 0;
+    swingVel = 0;
+    bellAngle = 0;
+    bellVel = 0;
+    prevNeckX = 0;
+    hasPrevNeck = false;
+    glint = -1.2;
+    glintActive = false;
+    lastCollarRect = null;
+    getConfig() {
+      return this.config;
+    }
+    setConfig(next) {
+      const prevName = this.config.name;
+      const prevEnabled = this.config.enabled;
+      this.config = { ...this.config, ...next };
+      if (this.config.enabled && (this.config.name !== prevName || !prevEnabled)) {
+        this.triggerGlint();
+        this.kick(0.6);
+      }
+    }
+    isCollarActive() {
+      return this.config.collarEnabled ?? this.config.enabled;
+    }
+    triggerGlint() {
+      this.glint = -0.6;
+      this.glintActive = true;
+    }
+    kick(strength = 1) {
+      const dir = Math.random() < 0.5 ? -1 : 1;
+      this.swingVel += dir * 2.7 * strength;
+      this.bellVel -= dir * 3.5 * strength;
+    }
+    onTypingImpulse(side) {
+      if (!this.config.enabled) return;
+      this.swingVel += side * 0.68;
+      this.bellVel += side * 1.05;
+    }
+    hitTestLogical(lx, ly) {
+      const r = this.lastCollarRect;
+      return this.config.enabled && r !== null && lx >= r.x && lx <= r.x + r.w && ly >= r.y && ly <= r.y + r.h;
+    }
+    step(dtRaw, neckX, scruffSwing, scruffAmt) {
+      const dt = Math.max(1e-3, Math.min(0.05, dtRaw));
+      if (this.glintActive) {
+        this.glint += dt * 2.2;
+        if (this.glint > 1.8) {
+          this.glintActive = false;
+          this.glint = -1.2;
+        }
+      }
+      const dx = this.hasPrevNeck ? (neckX - this.prevNeckX) / dt : 0;
+      this.prevNeckX = neckX;
+      this.hasPrevNeck = true;
+      const target = Math.max(-0.42, Math.min(0.42, -dx * 22e-4 + scruffSwing * scruffAmt * 0.34));
+      const w = 2 * Math.PI * 2.4;
+      const damp = 0.36;
+      this.swingVel += (w * w * (target - this.swingAngle) - 2 * damp * w * this.swingVel) * dt;
+      this.swingAngle += this.swingVel * dt;
+      const wb = 2 * Math.PI * 2.9;
+      this.bellVel += (wb * wb * (target * 1.15 - this.bellAngle) - 2 * 0.32 * wb * this.bellVel) * dt;
+      this.bellAngle += this.bellVel * dt;
+    }
+    drawCollarTag(ctx, neckX, neckY, neckHalfW, headTilt) {
+      this.lastCollarRect = null;
+      if (!this.isCollarActive()) return;
+      const pal = NAME_TAG_MATERIALS[this.config.material];
+      const strap = NAME_TAG_STRAPS[this.config.strap];
+      const scale = NAME_TAG_SIZE_SCALE[this.config.size];
+      const name = sanitizeTagName(this.config.name) || "Kuro";
+      ctx.save();
+      ctx.translate(neckX, neckY);
+      ctx.rotate(headTilt * 0.32);
+      const rx = neckHalfW * 0.96;
+      const dip = 10;
+      if (strap.isChain) {
+        const beads = 19;
+        for (let i = 0; i <= beads; i++) {
+          const u = i / beads;
+          const bx = (u * 2 - 1) * rx;
+          const by = (1 - (u * 2 - 1) * (u * 2 - 1)) * dip;
+          ctx.fillStyle = strap.chainColor || pal.ringColor;
+          ctx.beginPath();
+          ctx.arc(bx, by, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = strap.chainHighlight || "#ffffff";
+          ctx.beginPath();
+          ctx.arc(bx - 0.6, by - 0.6, 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(-rx, 1.4);
+        ctx.quadraticCurveTo(0, dip + 6, rx, 1.4);
+        ctx.strokeStyle = "rgba(0,0,0,0.26)";
+        ctx.lineWidth = 6.4;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-rx, 0);
+        ctx.quadraticCurveTo(0, dip + 4.8, rx, 0);
+        ctx.strokeStyle = strap.edgeColor;
+        ctx.lineWidth = 5.4;
+        ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-rx, -0.4);
+        ctx.quadraticCurveTo(0, dip + 4.1, rx, -0.4);
+        ctx.strokeStyle = strap.color;
+        ctx.lineWidth = 3.8;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+      if (this.config.withBell) {
+        ctx.save();
+        ctx.translate(15.2 * scale, dip + 2.8);
+        ctx.rotate(this.bellAngle - headTilt * 0.32);
+        ctx.fillStyle = "#e8b842";
+        ctx.strokeStyle = "#735012";
+        ctx.lineWidth = 0.95;
+        ctx.beginPath();
+        ctx.arc(0, 4.9, 3.8 * scale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#332208";
+        ctx.fillRect(-2.1 * scale, 5.7, 4.2 * scale, 1.05);
+        ctx.fillStyle = "#fff8dc";
+        ctx.beginPath();
+        ctx.arc(-1.2 * scale, 3.5, 1.05 * scale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      if (!this.config.enabled) {
+        ctx.restore();
+        return;
+      }
+      const w = 48 * scale;
+      const h = 26.5 * scale;
+      ctx.save();
+      ctx.translate(0, dip + 3.2);
+      ctx.rotate(this.swingAngle - headTilt * 0.32);
+      ctx.strokeStyle = strap.chainColor || pal.ringColor;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 2.5, 2.7, 0, Math.PI * 2);
+      ctx.stroke();
+      const tagCy = h * 0.5 + 4.1;
+      ctx.translate(0, tagCy);
+      ctx.save();
+      ctx.translate(0, 1.8);
+      traceFishPath2D(ctx, w, h);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+      ctx.fill();
+      ctx.restore();
+      traceFishPath2D(ctx, w, h);
+      const grad = ctx.createLinearGradient(-w * 0.35, -h * 0.5, w * 0.35, h * 0.5);
+      grad.addColorStop(0, pal.baseTop);
+      grad.addColorStop(0.55, pal.baseMid);
+      grad.addColorStop(1, pal.baseBottom);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = pal.rimColor;
+      ctx.stroke();
+      ctx.save();
+      traceFishPath2D(ctx, w, h);
+      ctx.clip();
+      ctx.fillStyle = pal.textColor;
+      ctx.beginPath();
+      ctx.arc(-w * 0.385, -h * 0.04, 1.2 * scale, 0, Math.PI * 2);
+      ctx.fill();
+      if (this.config.showPawIcon) {
+        drawMiniPawVector(ctx, -w * 0.05, -h * 0.26, 2.2 * scale, pal.pawColor);
+      }
+      drawEngravedTextFitted(
+        ctx,
+        name,
+        -w * 0.05,
+        this.config.showPawIcon ? h * 0.09 : 0.45,
+        w * 0.58,
+        11.8 * scale,
+        7.2 * scale,
+        this.config.fontStyle,
+        pal,
+        700
+      );
+      if (this.glintActive) {
+        const gx = (this.glint - 0.5) * w * 1.4;
+        const shimmer = ctx.createLinearGradient(gx - 14, -h * 0.5, gx + 14, h * 0.5);
+        shimmer.addColorStop(0, "rgba(255,250,225,0)");
+        shimmer.addColorStop(0.5, "rgba(255,250,225,0.62)");
+        shimmer.addColorStop(1, "rgba(255,250,225,0)");
+        ctx.fillStyle = shimmer;
+        ctx.fillRect(-w * 0.6, -h * 0.6, w * 1.2, h * 1.2);
+      }
+      ctx.restore();
+      ctx.restore();
+      ctx.restore();
+      this.lastCollarRect = {
+        x: neckX - w * 0.6,
+        y: neckY + dip + 4,
+        w: w * 1.2,
+        h: h + 14
+      };
+    }
+  };
+
+  // src/renderer/kurocat/cat2dMath.ts
+  function computeDesktop2DViewportTransform(params) {
+    const cw = params.canvasWidth;
+    const ch = params.canvasHeight;
+    const cssW = Math.max(1, params.stageCssWidth);
+    const dpr = cw / cssW;
+    const fitScale = Math.min(cw / params.logicalWidth, ch / params.logicalHeight);
+    const uniformScale = Math.min(fitScale, params.renderScale * dpr);
+    const drawW = params.logicalWidth * uniformScale;
+    const drawH = params.logicalHeight * uniformScale;
+    return {
+      offsetX: cw - drawW,
+      offsetY: ch - drawH,
+      uniformScale
+    };
+  }
+  function computeBodySpotTransform(params) {
+    const { spotX, spotY, spotRy, catHeight, purrShift, bellySwell, sampleSpine } = params;
+    const safeHeight = Math.max(1, catHeight);
+    const rawT = 0.7 + spotY * 65 / safeHeight;
+    const spotT = Math.max(0.38, Math.min(1, rawT));
+    const overflowY = (rawT - spotT) * safeHeight;
+    const sp = sampleSpine(spotT);
+    const swellWeight = Math.max(0, Math.min(1, (spotT - 0.38) / (0.47 - 0.38)));
+    const scaleX = 1 + (bellySwell - 1) * swellWeight;
+    const spanDt = Math.max(0.04, Math.min(0.12, Math.max(2, spotRy) / safeHeight));
+    const tUp = Math.max(0.32, spotT - spanDt);
+    const tDn = Math.min(1, spotT + spanDt);
+    const spUp = sampleSpine(tUp);
+    const spDn = sampleSpine(tDn);
+    const restSpanY = Math.max(1, (tDn - tUp) * safeHeight);
+    const liveSpanY = Math.max(1, spDn.y - spUp.y);
+    const shearX = (spDn.x - spUp.x) / restSpanY;
+    const scaleY = Math.max(0.55, Math.min(1.35, liveSpanY / restSpanY));
+    return {
+      cx: sp.x + purrShift + spotX * 65 * scaleX,
+      cy: sp.y + overflowY * scaleY,
+      scaleX,
+      shearX,
+      scaleY
+    };
+  }
+
+  // src/renderer/kurocat/catEngine.ts
+  var EDGE_PROTECTED_WASD_IDS = /* @__PURE__ */ new Set(["q", "w", "e", "a", "s", "d", "z", "x", "c", "space"]);
+  var Spring = class {
+    x;
+    v = 0;
+    hz;
+    damping;
+    constructor(initial = 0, hz = 2.4, damping = 0.72) {
+      this.x = initial;
+      this.hz = hz;
+      this.damping = damping;
+    }
+    step(target, dt) {
+      const w = 2 * Math.PI * this.hz;
+      const n = Math.max(1, Math.ceil(dt * 240));
+      const h = dt / n;
+      for (let i = 0; i < n; i++) {
+        this.v += (w * w * (target - this.x) - 2 * this.damping * w * this.v) * h;
+        this.x += this.v * h;
+      }
+      return this.x;
+    }
+    kick(dv) {
+      this.v += dv;
+    }
+    set(val) {
+      this.x = val;
+      this.v = 0;
+    }
+  };
+  function parseHexRgb(color) {
+    const c = color.trim();
+    const hex = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (hex) {
+      let h = hex[1];
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      return [
+        parseInt(h.slice(0, 2), 16),
+        parseInt(h.slice(2, 4), 16),
+        parseInt(h.slice(4, 6), 16)
+      ];
+    }
+    const rgb = c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);
+    if (rgb) {
+      return [parseFloat(rgb[1]), parseFloat(rgb[2]), parseFloat(rgb[3])];
+    }
+    return null;
+  }
+  function blendHex(colorA, colorB, t2) {
+    const a = parseHexRgb(colorA);
+    const b = parseHexRgb(colorB);
+    if (!a || !b) return colorA;
+    const u = Math.max(0, Math.min(1, t2));
+    const r = Math.round(a[0] + (b[0] - a[0]) * u);
+    const g = Math.round(a[1] + (b[1] - a[1]) * u);
+    const bl = Math.round(a[2] + (b[2] - a[2]) * u);
+    return `rgb(${r}, ${g}, ${bl})`;
+  }
+  function colorWithAlpha(color, alpha) {
+    const a = Math.max(0, Math.min(1, alpha));
+    const c = color.trim();
+    const hex = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (hex) {
+      let h = hex[1];
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      const r = parseInt(h.slice(0, 2), 16);
+      const g = parseInt(h.slice(2, 4), 16);
+      const b = parseInt(h.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+    }
+    const rgb = c.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
+    if (rgb) {
+      const baseA = rgb[4] !== void 0 ? parseFloat(rgb[4]) : 1;
+      return `rgba(${rgb[1]}, ${rgb[2]}, ${rgb[3]}, ${(baseA * a).toFixed(3)})`;
+    }
+    return c;
+  }
+  var BODY_SLICES = [
+    { t: 0.12, hw: 49 },
+    // forehead / ear base
+    { t: 0.21, hw: 56 },
+    // eye line
+    { t: 0.3, hw: 60 },
+    // chubby cheeks widest
+    { t: 0.38, hw: 52 },
+    // gentle neck indent
+    { t: 0.47, hw: 54 },
+    // upper chest
+    { t: 0.57, hw: 62 },
+    // mid chest
+    { t: 0.68, hw: 70 },
+    // plump belly
+    { t: 0.79, hw: 73 },
+    // widest soft thighs!
+    { t: 0.9, hw: 69 },
+    // lower thigh curve
+    { t: 0.97, hw: 58 },
+    // tapers softly inward at base!
+    { t: 1, hw: 46 }
+    // cozy bottom rest
+  ];
+  var ACTION_RENDER_AFTER_MS = 2200;
+  var AMBIENT_RENDER_AFTER_MS = 1800;
+  var AMBIENT_FRAME_MS = 44;
+  var IDLE_FRAME_MS = 66;
+  var DEEP_SLEEP_FRAME_MS = 100;
+  var KEYBOARD_HIT_HALF_WIDTH_RATIO = 0.54;
+  var KEYBOARD_HIT_HALF_HEIGHT_RATIO = 0.56;
+  var TAIL_PAT_WINDUP_GAP_MS = 260;
+  var TAIL_CROSS_BLEND_RATE = 9;
+  var KuroCatEngine = class {
+    canvas;
+    ctx;
+    rafId = null;
+    idleFrameTimer = null;
+    pacingTier = "action";
+    directRafPrevMs = 0;
+    lastRenderMs = 0;
+    lastRenderPerfMs = 0;
+    vsyncMs = 16.67;
+    vsyncSamples = 0;
+    highRefreshHits = 0;
+    gameActive = false;
+    kbCacheCanvas = null;
+    kbCacheKey = "";
+    lastActionAt = 0;
+    lastAmbientAt = 0;
+    lastTime = 0;
+    elapsed = 0;
+    showKeyBubbles = true;
+    privacyMode = false;
+    onAfterRender = null;
+    catBreed = "black";
+    customSkin = null;
+    whiteKeyboard = false;
+    hideCatForHandover = false;
+    pad = new Trackpad();
+    padWidth = 80;
+    get padDepth() {
+      const layout = getKeyboardLayout(this.keyboardLayout);
+      const unitWidth = this.kbWidth / layout.totalUnits;
+      const unitDepth = this.kbHeight / layout.totalRows;
+      return this.padWidth * PAD_DEPTH_RATIO * unitDepth / unitWidth;
+    }
+    deskWidthScale(y) {
+      return 0.995 + 0.08 * y / this.kbHeight;
+    }
+    get padCenterX() {
+      return -(this.kbWidth + this.padWidth) / 2 - 7;
+    }
+    get padCenterY() {
+      return padCenterDepth(this.kbHeight, this.padDepth);
+    }
+    get padShear() {
+      return this.padCenterX * 0.08 / this.kbHeight;
+    }
+    get padTravel() {
+      return this.pad.pressed || this.mouseLeftDown || this.mouseRightDown ? 0.8 : 0;
+    }
+    setTrackpad(enabled) {
+      if (this.pad.enabled === enabled) return;
+      this.pad.setEnabled(enabled);
+      this.syncLayoutPositions();
+      this.wakeAction();
+    }
+    onTrackpad(points) {
+      if (!this.pad.enabled) return;
+      const now = performance.now();
+      this.pad.setContacts(points, now);
+      if (points.length) {
+        this.wakeCat(now, "abrupt", false);
+        this.lastMouseMoveAt = now;
+        this.leftPaw.mode = "mouse";
+        this.leftPaw.lastActiveAt = now;
+      }
+      this.wakeAction();
+    }
+    padOffset(point = this.pad.target) {
+      const p = padPosition(
+        point,
+        this.keyboardOrientation === "cat",
+        this.padWidth * PAD_USABLE,
+        this.padDepth * PAD_USABLE
+      );
+      return {
+        x: p.x * this.deskWidthScale(this.padCenterY + p.y) + this.padShear * p.y,
+        y: p.y + this.padTravel
+      };
+    }
+    padWorldPoint(point = this.pad.target) {
+      const p = this.padOffset(point);
+      const c = Math.cos(this.kbTiltRad);
+      const s = Math.sin(this.kbTiltRad);
+      return {
+        x: this.mouseBaseX + p.x * c - p.y * s,
+        y: this.mouseBaseY + this.deskHopY + p.x * s + p.y * c
+      };
+    }
+    keyboardLayout = "65";
+    keyboardOrientation = "cat";
+    tailKeyMode = "smart";
+    tailKeyIdSet = new Set(DEFAULT_TAIL_KEY_IDS);
+    tailPickerActive = false;
+    tailPickerSelection = null;
+    tailPickerHoverId = null;
+    renderScale = 1;
+    chromaKeyBg = null;
+    embedded = false;
+    dafeiyu = new DaFeiYuRenderer();
+    nameTag2d = new CatNameTag2D();
+    catTail = {
+      heldVks: /* @__PURE__ */ new Set(),
+      targetX: 320,
+      targetY: 345,
+      tipX: 320,
+      tipY: 250,
+      reach: 0,
+      hover: 0,
+      tapAt: -1e4,
+      patAt: -1e4,
+      releaseAt: -1e4,
+      impactSquash: 0,
+      active: false
+    };
+    tailCrossLeft = 0;
+    privacyClose = 0;
+    privacyTypingAt = -1e4;
+    lastMouseNX = 0.5;
+    hasGlobalScreenCursor = false;
+    eyeGazeMode = "screen";
+    lastDt = 1 / 60;
+    onTreatUpdate = null;
+    treatActive = false;
+    treatFlavor = "tuna";
+    treatPhase = "idle";
+    treatAmount = 1;
+    treatFedCount = 0;
+    treatAutoDemo = false;
+    treatAutoStartMs = 0;
+    treatSqueezing = false;
+    treatHasPointer = false;
+    treatPointerClientX = 0;
+    treatPointerClientY = 0;
+    treatTipX = 310;
+    treatTipY = 148;
+    treatGoalX = 310;
+    treatGoalY = 148;
+    treatNearTime = 0;
+    treatSwatUntil = -1e4;
+    treatSwatSide = 1;
+    treatAfterglowUntil = -1e4;
+    treatLickAmt = 0;
+    treatBlissAmt = 0;
+    treatImpatientAmt = 0;
+    treatPopScale = 0;
+    treatLickPhase = 0;
+    treatPawBouncePhase = 0;
+    treatSniffPhase = 0;
+    treatLastLickCycle = 0;
+    treatNextHeartAt = 0;
+    treatLastEmitMs = 0;
+    syncPrivacyLabel() {
+      if (this.privacyMode || this.privacyClose > 0.01) {
+        this.wakeAction();
+      }
+    }
+    setPrivacyMode(active) {
+      this.wakeAction();
+      this.privacyMode = active;
+      this.dafeiyu.onPrivacyModeChanged(active);
+      if (active) {
+        this.dizzyUntil = -1e4;
+        this.dizzyAmount = 0;
+        this.tailYowlStartAt = -1e4;
+        this.tailYowlAmount = 0;
+        this.tailYowlWidth = 1;
+        this.resetScruffShakeDetector();
+        this.heldKeys.clear();
+        this.catTail.heldVks.clear();
+        this.catTailHeldAt.clear();
+        this.catTail.active = false;
+        this.bubbles.length = 0;
+        for (const anim of this.keyAnims.values()) {
+          anim.pressed = false;
+          anim.pressAmount = 0;
+        }
+      }
+    }
+    onPrivacyTyping() {
+      this.privacyTypingAt = performance.now();
+      this.wakeAction(this.privacyTypingAt);
+      const peekCalm = 1 - Math.max(0, Math.min(1, this.peekAmount));
+      if (this.catBreed === "dafeiyu") {
+        if (peekCalm > 0.2) this.dafeiyu.onPrivacyTyping();
+      } else if (peekCalm > 0.2) {
+        this.squashSpring.kick(0.65 * peekCalm);
+      }
+    }
+    setRenderScale(scale) {
+      this.renderScale = Math.max(0.2, Math.min(1.5, scale));
+      this.wakeAction();
+    }
+    setChromaKeyBg(hex) {
+      const next = typeof hex === "string" && hex.trim() ? hex.trim() : null;
+      if (this.chromaKeyBg === next) return;
+      this.chromaKeyBg = next;
+      this.kbCacheKey = "";
+      this.wakeAction();
+    }
+    // ---- Interactive "喂猫条" (Churu Cat Treat) Public API & 2D Engine ----
+    startTreatMode(flavor) {
+      if (this.catBreed === "dafeiyu") return;
+      if (flavor) {
+        this.treatFlavor = flavor;
+      }
+      const now = performance.now();
+      this.wakeAction(now);
+      this.lastInputAt = now;
+      this.asleep = false;
+      this.isCross = false;
+      this.annoy = 0;
+      this.idleAct = null;
+      this.treatActive = true;
+      this.treatAmount = 1;
+      this.treatPhase = "tracking";
+      this.treatNearTime = 0;
+      this.treatSwatUntil = -1e4;
+      this.treatAfterglowUntil = -1e4;
+      this.treatLastLickCycle = Math.floor(this.treatLickPhase / (Math.PI * 2));
+      this.treatNextHeartAt = now + 260;
+      const mouth = this.getTreatMouth2D();
+      this.treatGoalX = mouth.x + 88;
+      this.treatGoalY = mouth.y - 12;
+      if (this.treatPopScale < 0.05) {
+        this.treatTipX = this.treatGoalX;
+        this.treatTipY = this.treatGoalY;
+      }
+      this.emitTreatStatus(true);
+    }
+    stopTreatMode() {
+      const wasActive = this.treatActive || this.treatPhase !== "idle" || this.treatAutoDemo;
+      this.treatActive = false;
+      this.treatAutoDemo = false;
+      this.treatSqueezing = false;
+      this.treatHasPointer = false;
+      this.treatPhase = "idle";
+      this.treatNearTime = 0;
+      this.treatSwatUntil = -1e4;
+      this.treatAfterglowUntil = -1e4;
+      if (wasActive) {
+        this.wakeAction();
+        this.emitTreatStatus(true);
+      }
+    }
+    setTreatFlavor(flavor) {
+      this.treatFlavor = flavor;
+      this.wakeAction();
+      this.emitTreatStatus(true);
+    }
+    setTreatPointer(clientX, clientY, squeezing) {
+      this.treatPointerClientX = clientX;
+      this.treatPointerClientY = clientY;
+      this.treatHasPointer = true;
+      this.treatSqueezing = Boolean(squeezing);
+      if (this.treatActive) {
+        this.lastInputAt = performance.now();
+        this.wakeAction();
+      }
+    }
+    setTreatAutoDemo(enabled) {
+      const next = Boolean(enabled);
+      this.treatAutoDemo = next;
+      this.treatAutoStartMs = performance.now();
+      if (next && (!this.treatActive || this.treatPhase === "idle" || this.treatPhase === "afterglow")) {
+        this.startTreatMode(this.treatFlavor);
+      }
+      this.wakeAction();
+      this.emitTreatStatus(true);
+    }
+    getTreatStatus() {
+      return {
+        active: this.treatActive,
+        phase: this.treatPhase,
+        amount: Math.max(0, Math.min(1, this.treatAmount)),
+        flavor: this.treatFlavor,
+        fedCount: this.treatFedCount,
+        autoDemo: this.treatAutoDemo
+      };
+    }
+    emitTreatStatus(force = false) {
+      if (!this.onTreatUpdate) return;
+      const nowMs = performance.now();
+      if (!force && nowMs - this.treatLastEmitMs < 65) return;
+      this.treatLastEmitMs = nowMs;
+      this.onTreatUpdate(this.getTreatStatus());
+    }
+    getTreatMouth2D() {
+      if (this.catBreed === "dafeiyu") {
+        return { x: this.catCenterX, y: this.catTopY + this.catHeight * 0.44 };
+      }
+      const headPt = this.spinePoint(0.24, Math.sin(this.breathPhase));
+      return {
+        x: headPt.x + this.faceTurnX * 0.72,
+        y: headPt.y + 19
+      };
+    }
+    updateTreatState2D(dt, now) {
+      const rate = (k) => 1 - Math.exp(-k * dt);
+      if (!this.treatActive) {
+        this.treatPopScale += (0 - this.treatPopScale) * rate(14);
+        if (this.treatPopScale < 5e-3) this.treatPopScale = 0;
+        this.treatLickAmt += (0 - this.treatLickAmt) * rate(14);
+        this.treatBlissAmt += (0 - this.treatBlissAmt) * rate(9);
+        this.treatImpatientAmt += (0 - this.treatImpatientAmt) * rate(12);
+        return;
+      }
+      if (this.privacyMode || this.peekEdge !== "none") {
+        this.stopTreatMode();
+        return;
+      }
+      this.lastInputAt = now;
+      const mouth = this.getTreatMouth2D();
+      let squeezingNow = this.treatSqueezing;
+      if (this.treatAutoDemo) {
+        const autoSec = (now - this.treatAutoStartMs) / 1e3;
+        if (this.treatPhase === "afterglow") {
+          squeezingNow = false;
+        } else if (autoSec < 0.85) {
+          const u = autoSec / 0.85;
+          this.treatGoalX = mouth.x + 92 + Math.sin(u * Math.PI * 2) * 18;
+          this.treatGoalY = mouth.y - 12 + Math.cos(u * Math.PI * 2) * 14;
+          squeezingNow = false;
+        } else if (autoSec < 1.25) {
+          const u = Math.max(0, Math.min(1, (autoSec - 0.85) / 0.4));
+          const su = u * u * (3 - 2 * u);
+          this.treatGoalX = mouth.x + 92 * (1 - su) + 4 * su;
+          this.treatGoalY = mouth.y + 2 * (1 - su) + 4 * su;
+          squeezingNow = false;
+        } else {
+          this.treatGoalX = mouth.x + 3 + Math.sin(this.treatLickPhase * 0.25) * 3;
+          this.treatGoalY = mouth.y + 4;
+          squeezingNow = true;
+        }
+      } else if (this.treatHasPointer) {
+        const rect = this.canvas.getBoundingClientRect();
+        if (rect.width > 4 && rect.height > 4) {
+          const { offsetX, offsetY, uniformScale } = this.getViewportTransform();
+          if (uniformScale > 1e-3) {
+            const pxCanvas = (this.treatPointerClientX - rect.left) / rect.width * this.canvas.width;
+            const pyCanvas = (this.treatPointerClientY - rect.top) / rect.height * this.canvas.height;
+            const lx = (pxCanvas - offsetX) / uniformScale;
+            const ly = (pyCanvas - offsetY) / uniformScale;
+            this.treatGoalX = Math.max(24, Math.min(this.logicalW - 24, lx));
+            this.treatGoalY = Math.max(24, Math.min(this.logicalH - 54, ly));
+          }
+        }
+      }
+      const prevPhase = this.treatPhase;
+      const dist = Math.hypot(this.treatGoalX - mouth.x, this.treatGoalY - mouth.y);
+      const nearMouth = dist < 82;
+      if (this.treatPhase === "afterglow") {
+        if (now >= this.treatAfterglowUntil) {
+          if (this.treatAutoDemo) {
+            this.treatAmount = 1;
+            this.treatPhase = "tracking";
+            this.treatAutoStartMs = now;
+            this.treatNearTime = 0;
+          } else {
+            this.stopTreatMode();
+            return;
+          }
+        }
+      } else if (nearMouth && squeezingNow && this.treatAmount > 1e-3) {
+        this.treatPhase = "licking";
+        this.treatNearTime = 0;
+        this.treatSwatUntil = -1e4;
+        this.treatGoalX = this.treatGoalX * 0.42 + (mouth.x + 4) * 0.58;
+        this.treatGoalY = this.treatGoalY * 0.42 + (mouth.y + 6) * 0.58;
+        this.treatAmount = Math.max(0, this.treatAmount - dt * 0.235);
+        this.treatLickPhase = (this.treatLickPhase + dt * 15.8) % (Math.PI * 200);
+        const lickCycle = Math.floor(this.treatLickPhase / (Math.PI * 2));
+        if (lickCycle !== this.treatLastLickCycle) {
+          this.treatLastLickCycle = lickCycle;
+          catAudio.playTreatLick();
+          this.squashSpring.kick(0.35);
+        }
+        if (now >= this.treatNextHeartAt) {
+          this.treatNextHeartAt = now + 360 + Math.random() * 200;
+          const side = Math.random() < 0.5 ? -1 : 1;
+          this.fxParticles.push({
+            kind: "heart",
+            x: mouth.x + side * (36 + Math.random() * 14),
+            y: mouth.y - 16 + Math.random() * 10,
+            vx: side * 10,
+            vy: -36 - Math.random() * 12,
+            size: 13 + Math.random() * 3,
+            createdAt: now,
+            lifetime: 1350
+          });
+        }
+        if (this.treatAmount <= 1e-3) {
+          this.treatAmount = 0;
+          this.treatPhase = "afterglow";
+          this.treatAfterglowUntil = now + 2550;
+          this.treatFedCount += 1;
+          catAudio.playTreatFinish();
+          this.squashSpring.kick(-0.85);
+          for (const side of [-1, 0, 1]) {
+            this.fxParticles.push({
+              kind: side === 0 ? "sparkle" : "heart",
+              x: mouth.x + side * 38,
+              y: mouth.y - 24 - (side === 0 ? 14 : 0),
+              vx: side * 24,
+              vy: -44,
+              size: side === 0 ? 13 : 14,
+              createdAt: now,
+              lifetime: 1450
+            });
+          }
+          this.emitTreatStatus(true);
+        }
+      } else if (nearMouth) {
+        this.treatNearTime += dt;
+        if (this.treatNearTime > 3 && now > this.treatSwatUntil + 1400) {
+          this.treatSwatUntil = now + 950;
+          this.treatSwatSide = this.treatGoalX < mouth.x ? -1 : 1;
+          this.treatNearTime = 1.2;
+          catAudio.playTreatSwat();
+          this.squashSpring.kick(0.55);
+          this.fxParticles.push({
+            kind: "sparkle",
+            x: this.treatTipX,
+            y: this.treatTipY - 12,
+            vx: this.treatSwatSide * 18,
+            vy: -22,
+            size: 11,
+            createdAt: now,
+            lifetime: 550
+          });
+        }
+        this.treatPhase = now < this.treatSwatUntil ? "impatient" : "approach";
+      } else {
+        this.treatNearTime = Math.max(0, this.treatNearTime - dt * 1.4);
+        this.treatPhase = now < this.treatSwatUntil ? "impatient" : "tracking";
+      }
+      if (this.treatPhase === "afterglow") {
+        this.treatLickPhase = (this.treatLickPhase + dt * 7.8) % (Math.PI * 200);
+      } else if (this.treatPhase !== "licking") {
+        this.treatPawBouncePhase = (this.treatPawBouncePhase + dt * (this.treatPhase === "approach" ? 9.5 : 6.4)) % (Math.PI * 2);
+        this.treatSniffPhase = (this.treatSniffPhase + dt * 13) % (Math.PI * 2);
+      }
+      const isLicking = this.treatPhase === "licking";
+      const isAfterglow = this.treatPhase === "afterglow";
+      const isImpatient = this.treatPhase === "impatient";
+      this.treatLickAmt += ((isLicking ? 1 : 0) - this.treatLickAmt) * rate(isLicking ? 18 : 12);
+      this.treatBlissAmt += ((isLicking || isAfterglow ? 1 : 0) - this.treatBlissAmt) * rate(12);
+      this.treatImpatientAmt += ((isImpatient ? 1 : 0) - this.treatImpatientAmt) * rate(16);
+      const wantPop = isAfterglow ? 0 : 1;
+      this.treatPopScale += (wantPop - this.treatPopScale) * rate(wantPop ? 18 : 14);
+      const follow = rate(isLicking ? 24 : 20);
+      this.treatTipX += (this.treatGoalX - this.treatTipX) * follow;
+      this.treatTipY += (this.treatGoalY - this.treatTipY) * follow;
+      if (isImpatient) {
+        const swatWave = Math.sin(Math.max(0, Math.min(1, (this.treatSwatUntil - now) / 950)) * Math.PI);
+        this.treatTipX += this.treatSwatSide * swatWave * 4.5;
+      }
+      if (prevPhase !== this.treatPhase || isLicking) {
+        this.emitTreatStatus(prevPhase !== this.treatPhase);
+      }
+    }
+    drawTreatStick2D(ctx) {
+      if (this.treatPopScale <= 0.01) return;
+      const spec = TREAT_FLAVORS[this.treatFlavor];
+      const mouth = this.getTreatMouth2D();
+      const onLeft = this.treatTipX < mouth.x - 20;
+      const angle = onLeft ? Math.PI - 0.56 : 0.56;
+      const rem = Math.max(0.08, Math.min(1, this.treatAmount));
+      const bodyLen = 28 + rem * 68;
+      const isLicking = this.treatPhase === "licking";
+      const lickBite = isLicking ? 0.5 + 0.5 * Math.sin(this.treatLickPhase) : 0;
+      ctx.save();
+      ctx.translate(this.treatTipX, this.treatTipY);
+      ctx.scale(this.treatPopScale, this.treatPopScale);
+      ctx.rotate(angle);
+      if (this.treatAmount > 0.01) {
+        const ps = isLicking ? 1.02 + 0.2 * (1 - lickBite) : this.treatSqueezing ? 1.14 : 0.86;
+        ctx.save();
+        ctx.scale(ps, ps);
+        ctx.fillStyle = spec.pureeColor;
+        ctx.strokeStyle = "#8d6d4f";
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.ellipse(-1.5, 0.4, 7.8, 5.4, -0.06, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = spec.pureeSpeck;
+        ctx.globalAlpha = 0.42;
+        ctx.beginPath();
+        ctx.arc(-3.5, 1.6, 1.1, 0, Math.PI * 2);
+        ctx.arc(0.8, -1.2, 0.9, 0, Math.PI * 2);
+        ctx.arc(-0.8, 2.2, 0.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = spec.pureeHighlight;
+        ctx.beginPath();
+        ctx.ellipse(-3.6, -1.8, 2.8, 1.4, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      const foilGrad = ctx.createLinearGradient(4, -9, 4, 9);
+      foilGrad.addColorStop(0, "#eef2f6");
+      foilGrad.addColorStop(0.5, "#cfd6df");
+      foilGrad.addColorStop(1, "#adb6c2");
+      ctx.fillStyle = foilGrad;
+      ctx.strokeStyle = "#5b6472";
+      ctx.lineWidth = 1.35;
+      ctx.beginPath();
+      ctx.moveTo(4, -4.8);
+      ctx.lineTo(13, -9.2);
+      ctx.lineTo(13, 9.2);
+      ctx.lineTo(4, 4.8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      const tracePouch = () => {
+        ctx.beginPath();
+        ctx.moveTo(13, -10.2);
+        ctx.lineTo(13 + bodyLen, -12);
+        ctx.lineTo(13 + bodyLen, 12);
+        ctx.lineTo(13, 10.2);
+        ctx.closePath();
+      };
+      ctx.save();
+      tracePouch();
+      ctx.clip();
+      ctx.fillStyle = spec.pouchBase;
+      ctx.fillRect(12, -14, bodyLen + 4, 28);
+      ctx.fillStyle = spec.tubePrimary;
+      ctx.fillRect(12, -13, 8, 26);
+      const splitX = 13 + bodyLen * 0.46;
+      const flavorGrad = ctx.createLinearGradient(splitX, -12, splitX, 12);
+      flavorGrad.addColorStop(0, spec.tubeLight);
+      flavorGrad.addColorStop(0.36, spec.tubePrimary);
+      flavorGrad.addColorStop(1, spec.tubeDark);
+      ctx.fillStyle = flavorGrad;
+      ctx.fillRect(splitX, -14, bodyLen, 28);
+      ctx.fillStyle = spec.stripeColor;
+      ctx.fillRect(splitX - 2.2, -14, 2.6, 28);
+      ctx.fillRect(19.5, -14, 1.8, 28);
+      if (bodyLen > 42) {
+        const pillCx = (21 + splitX - 2) * 0.5;
+        ctx.fillStyle = spec.tubePrimary;
+        this.roundRect(ctx, pillCx - 11, -5.2, 22, 10.4, 5);
+        ctx.fill();
+        ctx.fillStyle = "#fffaf2";
+        ctx.font = '700 6.4px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(spec.shortName.slice(0, 2), pillCx, 0.3);
+      }
+      ctx.fillStyle = "rgba(255, 255, 255, 0.34)";
+      ctx.fillRect(13, -7.8, bodyLen, 3);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.10)";
+      ctx.fillRect(13, 6.2, bodyLen, 5.8);
+      ctx.restore();
+      tracePouch();
+      ctx.strokeStyle = "#3d3938";
+      ctx.lineWidth = 1.45;
+      ctx.stroke();
+      const rollW = 7.5 + (1 - rem) * 5.2;
+      const crimpGrad = ctx.createLinearGradient(12 + bodyLen, -13, 12 + bodyLen, 13);
+      crimpGrad.addColorStop(0, "#e8ecf2");
+      crimpGrad.addColorStop(0.5, "#cbd2dc");
+      crimpGrad.addColorStop(1, "#9fa8b6");
+      ctx.fillStyle = crimpGrad;
+      ctx.strokeStyle = "#4f5765";
+      ctx.lineWidth = 1.35;
+      this.roundRect(ctx, 12.5 + bodyLen, -13.2, rollW, 26.4, 3.2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(72, 80, 94, 0.35)";
+      ctx.lineWidth = 0.9;
+      for (let gy = -9; gy <= 9; gy += 3.6) {
+        ctx.beginPath();
+        ctx.moveTo(14 + bodyLen, gy);
+        ctx.lineTo(11 + bodyLen + rollW, gy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    getLogicalSize() {
+      return { w: this.logicalW, h: this.logicalH };
+    }
+    setTailKeyConfig(mode, keyIds) {
+      const valid = mode === "custom" || mode === "edge" || mode === "off" ? mode : "smart";
+      this.tailKeyMode = valid;
+      this.tailKeyIdSet = new Set(
+        (Array.isArray(keyIds) ? keyIds : []).map((id) => String(id).trim().toLowerCase()).filter(Boolean)
+      );
+      if (this.tailKeyMode === "off") {
+        this.catTail.active = false;
+        this.catTail.heldVks.clear();
+        this.catTailHeldAt.clear();
+      }
+      this.wakeAction();
+    }
+    setTailPickerActive(active, selection) {
+      this.tailPickerActive = Boolean(active);
+      this.tailPickerSelection = this.tailPickerActive ? selection ?? null : null;
+      if (!this.tailPickerActive) {
+        this.tailPickerHoverId = null;
+      }
+      this.wakeAction();
+    }
+    setTailPickerHover(specId) {
+      if (this.tailPickerHoverId !== specId) {
+        this.tailPickerHoverId = specId;
+        this.wakeAction();
+      }
+    }
+    getTailTargetPoint(spec) {
+      if (spec.id === "space") {
+        const isCatFacing = this.keyboardOrientation === "cat";
+        const spaceU = isCatFacing ? spec.uStart + spec.uWidth * 0.24 : spec.uStart + spec.uWidth * 0.76;
+        const rY = spec.rowY ?? spec.row;
+        return this.clampToKeyboardSurface(this.projectKeyboardPoint(spaceU, rY + 0.5));
+      }
+      return this.clampToKeyboardSurface(this.getKeyWorldCenter(spec));
+    }
+    previewTailTap(specId) {
+      const layout = getKeyboardLayout(this.keyboardLayout);
+      const spec = layout.keys.find((k) => k.id === specId);
+      if (!spec) return;
+      const now = performance.now();
+      this.wakeCat(now);
+      const anim = this.keyAnims.get(spec.id);
+      if (anim) {
+        anim.pressAmount = 1;
+        anim.lastHitAt = now;
+      }
+      const targetPt = this.getTailTargetPoint(spec);
+      if (this.catBreed === "dafeiyu") {
+        this.dafeiyu.triggerTailPreview(targetPt, this.buildDaFeiYuLayout());
+        return;
+      }
+      if (!this.catTail.active && this.catTail.reach < 0.08) {
+        const hipRight = this.spinePoint(0.84, 0);
+        this.catTail.tipX = hipRight.x + 126;
+        this.catTail.tipY = hipRight.y - 37;
+      }
+      this.catTail.active = true;
+      this.catTail.targetX = targetPt.x;
+      this.catTail.targetY = targetPt.y;
+      this.catTail.tapAt = now;
+      this.catTail.patAt = now;
+      this.catTail.releaseAt = now + 220;
+      this.catTail.impactSquash = 1;
+      this.kbBounce = Math.min(1, this.kbBounce + 0.35);
+      this.squashSpring.kick(0.9);
+    }
+    getViewportTransform() {
+      const cw = this.canvas.width;
+      const ch = this.canvas.height;
+      if (this.embedded) {
+        const baseFit = Math.min(cw * 0.86 / this.logicalW, ch * 0.86 / this.logicalH);
+        const effectiveMul = this.renderScale <= 1 ? this.renderScale : 1 + (this.renderScale - 1) * 0.3;
+        const uniformScale = baseFit * effectiveMul;
+        const drawW = this.logicalW * uniformScale;
+        const drawH = this.logicalH * uniformScale;
+        return {
+          offsetX: (cw - drawW) * 0.5,
+          offsetY: (ch - drawH) * 0.52,
+          uniformScale
+        };
+      }
+      const parent = this.canvas.parentElement;
+      const stageCssW = Math.max(
+        1,
+        parent?.clientWidth || this.canvas.clientWidth || window.innerWidth
+      );
+      return computeDesktop2DViewportTransform({
+        canvasWidth: cw,
+        canvasHeight: ch,
+        stageCssWidth: stageCssW,
+        logicalWidth: this.logicalW,
+        logicalHeight: this.logicalH,
+        renderScale: this.renderScale
+      });
+    }
+    getKeyboardClientBounds() {
+      const rect = this.canvas.getBoundingClientRect();
+      const { offsetX, offsetY, uniformScale } = this.getViewportTransform();
+      const scaleX = rect.width / this.canvas.width;
+      const scaleY = rect.height / this.canvas.height;
+      const sin = Math.abs(Math.sin(this.kbTiltRad));
+      const cos = Math.abs(Math.cos(this.kbTiltRad));
+      const halfWidth = this.kbWidth * KEYBOARD_HIT_HALF_WIDTH_RATIO;
+      const halfHeight = this.kbHeight * KEYBOARD_HIT_HALF_HEIGHT_RATIO;
+      const boundX = (halfWidth * cos + halfHeight * sin) * uniformScale;
+      const boundY = (halfWidth * sin + halfHeight * cos) * uniformScale;
+      const centerX = offsetX + this.kbCenterX * uniformScale;
+      const centerY = offsetY + this.kbCenterY * uniformScale;
+      return new DOMRect(
+        rect.left + (centerX - boundX) * scaleX,
+        rect.top + (centerY - boundY) * scaleY,
+        2 * boundX * scaleX,
+        2 * boundY * scaleY
+      );
+    }
+    hitTestKeyAtClientPoint(clientX, clientY) {
+      if (!this.tailPickerActive && (this.privacyMode || this.gamepadActive || this.peekAmount > 0.35 || this.isDragging)) {
+        return null;
+      }
+      const rect = this.canvas.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return null;
+      const scaleX = this.canvas.width / rect.width;
+      const scaleY = this.canvas.height / rect.height;
+      const canvasX = (clientX - rect.left) * scaleX;
+      const canvasY = (clientY - rect.top) * scaleY;
+      const { offsetX, offsetY, uniformScale } = this.getViewportTransform();
+      if (uniformScale <= 1e-3) return null;
+      const lx = (canvasX - offsetX) / uniformScale;
+      const ly = (canvasY - offsetY) / uniformScale;
+      const dx = lx - this.kbCenterX;
+      const dy = ly - (this.kbCenterY + this.kbBounce * 1.1 + this.deskHopY);
+      const cos = Math.cos(-this.kbTiltRad);
+      const sin = Math.sin(-this.kbTiltRad);
+      const kx = dx * cos - dy * sin;
+      const ky = dx * sin + dy * cos;
+      const padX = 7;
+      const padY = 6;
+      const innerW = this.kbWidth - padX * 2;
+      const innerH = this.kbHeight - padY * 2;
+      if (Math.abs(kx) > this.kbWidth * KEYBOARD_HIT_HALF_WIDTH_RATIO || Math.abs(ky) > this.kbHeight * KEYBOARD_HIT_HALF_HEIGHT_RATIO) {
+        return null;
+      }
+      const layout = getKeyboardLayout(this.keyboardLayout);
+      const isCatFacing = this.keyboardOrientation === "cat";
+      const isCompactWide = this.keyboardLayout === "108" || this.keyboardLayout === "98";
+      const rowH = innerH / layout.totalRows;
+      const unitW = innerW / layout.totalUnits;
+      const gap = isCompactWide ? 0.85 : 0.9;
+      const hitPad = 0.75;
+      for (const key of layout.keys) {
+        const rY = key.rowY ?? key.row;
+        const rSpan = key.rowSpan ?? 1;
+        const screenRowTop = isCatFacing ? layout.totalRows - (rY + rSpan) : rY;
+        const screenUStart = isCatFacing ? layout.totalUnits - (key.uStart + key.uWidth) : key.uStart;
+        const rowCenterFrac = (screenRowTop + rSpan * 0.5) / layout.totalRows;
+        const depthScale = 0.94 + rowCenterFrac * 0.09;
+        const rawX = -innerW / 2 + screenUStart * unitW + gap * 0.5;
+        const rawW = key.uWidth * unitW - gap;
+        const x = rawX * depthScale;
+        const w = rawW * depthScale;
+        const y = -innerH / 2 + screenRowTop * rowH + gap * 0.5;
+        const h = rSpan * rowH - gap - 0.8;
+        if (kx >= x - hitPad && kx <= x + w + hitPad && ky >= y - hitPad && ky <= y + h + hitPad) {
+          return key;
+        }
+      }
+      return null;
+    }
+    clientToLogical(clientX, clientY) {
+      const rect = this.canvas.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return null;
+      const scaleX = this.canvas.width / rect.width;
+      const scaleY = this.canvas.height / rect.height;
+      const canvasX = (clientX - rect.left) * scaleX;
+      const canvasY = (clientY - rect.top) * scaleY;
+      const { offsetX, offsetY, uniformScale } = this.getViewportTransform();
+      if (uniformScale <= 1e-3) return null;
+      const rawX = (canvasX - offsetX) / uniformScale;
+      const rawY = (canvasY - offsetY) / uniformScale;
+      if (this.peekAmount > 0.01) {
+        const { tx, ty, rot, pivotX, pivotY } = this.peekTransform;
+        const dx = rawX - (pivotX + tx);
+        const dy = rawY - (pivotY + ty);
+        const cos = Math.cos(-rot);
+        const sin = Math.sin(-rot);
+        return {
+          x: pivotX + dx * cos - dy * sin,
+          y: pivotY + dx * sin + dy * cos
+        };
+      }
+      return { x: rawX, y: rawY };
+    }
+    setPeekEdge(edge) {
+      const next = edge === "left" || edge === "right" ? edge : "none";
+      const hadPreview = this.peekPreviewEdge !== "none";
+      this.peekPreviewEdge = "none";
+      if (next !== this.peekEdge) {
+        this.peekEdge = next;
+        if (next !== "none") {
+          this.peekVisualEdge = next;
+          this.isCross = false;
+          this.annoy = 0;
+          this.idleAct = null;
+          this.asleep = false;
+          this.peekSpring.kick(1.4);
+        } else {
+          this.squashSpring.kick(2.6);
+          catAudio.playSoftLand();
+        }
+        this.wakeAction();
+      } else if (hadPreview) {
+        this.wakeAction();
+      }
+    }
+    /** Live drag preview: cat preemptively tucks desk & peeks its head while still dragged at a screen edge (Option 2, no neon bar!). */
+    setPeekPreview(edge) {
+      const next = edge === "left" || edge === "right" ? edge : "none";
+      if (next !== this.peekPreviewEdge) {
+        this.peekPreviewEdge = next;
+        if (next !== "none") {
+          this.peekVisualEdge = next;
+          this.earPerkSpring.kick(1.6);
+        }
+        this.wakeAction();
+      }
+    }
+    getPeekEdge() {
+      return this.peekEdge;
+    }
+    getDafeiyuPivotX() {
+      return this.keyboardLayout === "108" ? 268 : this.keyboardLayout === "98" ? 232 : 192;
+    }
+    computePeekTransform2D() {
+      const p = Math.max(0, Math.min(1, this.peekAmount));
+      const isDafeiyu = this.catBreed === "dafeiyu";
+      const headY = this.catTopY + 0.24 * this.catHeight;
+      const pivotX = isDafeiyu ? this.getDafeiyuPivotX() : this.catCenterX;
+      const pivotY = isDafeiyu ? 176 : headY;
+      if (p <= 1e-3) {
+        return { tx: 0, ty: 0, rot: 0, pivotX, pivotY };
+      }
+      const { offsetX, offsetY, uniformScale } = this.getViewportTransform();
+      const s = Math.max(1e-3, uniformScale);
+      const leftEdge = -offsetX / s;
+      const rightEdge = (this.canvas.width - offsetX) / s;
+      const topEdge = -offsetY / s;
+      const bottomEdge = (this.canvas.height - offsetY) / s;
+      const midY = (topEdge + bottomEdge) * 0.5;
+      const extraPop = this.peekHover * 14;
+      const edgeInset = isDafeiyu ? 64 : 44;
+      const tiltRad = isDafeiyu ? 1.18 : 1.28;
+      let goalTx = 0;
+      let goalTy = 0;
+      let goalRot = 0;
+      if (this.peekVisualEdge === "left") {
+        goalTx = leftEdge + edgeInset + extraPop - pivotX;
+        goalTy = midY - pivotY;
+        goalRot = tiltRad;
+      } else {
+        goalTx = rightEdge - edgeInset - extraPop - pivotX;
+        goalTy = midY - pivotY;
+        goalRot = -tiltRad;
+      }
+      return {
+        tx: goalTx * p,
+        ty: goalTy * p,
+        rot: goalRot * p,
+        pivotX,
+        pivotY
+      };
+    }
+    /** Transform a cat-local logical point into visible viewport CSS pixels (accounts for peek edge transform). */
+    logicalToCssPoint(lx, ly) {
+      const rect = this.canvas.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return null;
+      let vx = lx;
+      let vy = ly;
+      if (this.peekAmount > 0.01) {
+        const { tx, ty, rot, pivotX, pivotY } = this.peekTransform;
+        const dx = lx - pivotX;
+        const dy = ly - pivotY;
+        const cos = Math.cos(rot);
+        const sin = Math.sin(rot);
+        vx = pivotX + tx + dx * cos - dy * sin;
+        vy = pivotY + ty + dx * sin + dy * cos;
+      }
+      const { offsetX, offsetY, uniformScale } = this.getViewportTransform();
+      const cx = offsetX + vx * uniformScale;
+      const cy = offsetY + vy * uniformScale;
+      return {
+        x: cx / Math.max(1, this.canvas.width) * rect.width,
+        y: cy / Math.max(1, this.canvas.height) * rect.height
+      };
+    }
+    getCatHitZonesLogical() {
+      if (this.catBreed === "dafeiyu") {
+        const pivotX = this.getDafeiyuPivotX();
+        return {
+          nose: { x: pivotX, y: 204, rx: 18, ry: 15 },
+          chin: { x: pivotX, y: 232, rx: 32, ry: 18 },
+          head: { x: pivotX, y: 176, rx: 94, ry: 104 },
+          body: { x: pivotX, y: 288, rx: 74, ry: 60 },
+          tailPts: []
+        };
+      }
+      const breath = Math.sin(this.breathPhase) * (1 + this.sleepAmount * 0.65);
+      const headPt = this.spinePoint(0.24, breath);
+      const wShift = this.faceTurnX * 0.72;
+      const cos = Math.cos(this.headTilt);
+      const sin = Math.sin(this.headTilt);
+      const rotHead = (lx, ly) => ({
+        x: headPt.x + lx * cos - ly * sin,
+        y: headPt.y + lx * sin + ly * cos
+      });
+      const noseC = rotHead(wShift, 11);
+      const chinC = rotHead(wShift * 0.75, 41);
+      const headC = rotHead(0, -14);
+      const torsoC = this.spinePoint(0.72, breath);
+      return {
+        nose: { x: noseC.x, y: noseC.y, rx: 34, ry: 28 },
+        chin: { x: chinC.x, y: chinC.y, rx: 35, ry: 19 },
+        head: { x: headC.x, y: headC.y, rx: 58, ry: 38 },
+        body: { x: torsoC.x, y: torsoC.y, rx: 68, ry: 56 },
+        tailPts: this.liveTailCurvePts
+      };
+    }
+    hitTestCatZoneLogical(lx, ly) {
+      if (this.catBreed === "dafeiyu") {
+        if (this.peekAmount > 0.35) {
+          const pivotX = this.getDafeiyuPivotX();
+          const pivotY = 176;
+          const dx = (lx - pivotX) / 94;
+          const dy = (ly - pivotY) / 104;
+          if (dx * dx + dy * dy <= 1) {
+            return "head";
+          }
+        }
+        return null;
+      }
+      const z = this.getCatHitZonesLogical();
+      const inEllipse = (c) => {
+        const dx = (lx - c.x) / c.rx;
+        const dy = (ly - c.y) / c.ry;
+        return dx * dx + dy * dy <= 1;
+      };
+      if (inEllipse(z.nose)) return "nose";
+      if (this.peekAmount < 0.55 && z.tailPts.length > 0) {
+        const hitPts = (pts, rad) => {
+          for (let i = 0; i < pts.length; i++) {
+            const pt = pts[i];
+            if (Math.hypot(lx - pt.x, ly - pt.y) <= rad) return true;
+            if (i > 0) {
+              const prev = pts[i - 1];
+              const dx = pt.x - prev.x;
+              const dy = pt.y - prev.y;
+              const lenSq = dx * dx + dy * dy;
+              const proj = lenSq > 1e-4 ? Math.max(0, Math.min(1, ((lx - prev.x) * dx + (ly - prev.y) * dy) / lenSq)) : 0;
+              if (Math.hypot(lx - (prev.x + dx * proj), ly - (prev.y + dy * proj)) <= rad) return true;
+            }
+          }
+          return false;
+        };
+        if (hitPts(z.tailPts, 36) || this.tailLastPokePts.length > 0 && performance.now() - this.tailLastPokeAt < 3e3 && hitPts(this.tailLastPokePts, 42)) {
+          return "tail";
+        }
+      }
+      if (inEllipse(z.chin)) return "chin";
+      if (inEllipse(z.head)) return "head";
+      if (inEllipse(z.body)) return "body";
+      return null;
+    }
+    hitTestCatZoneAtClientPoint(clientX, clientY) {
+      const pt = this.clientToLogical(clientX, clientY);
+      if (!pt) return null;
+      return this.hitTestCatZoneLogical(pt.x, pt.y);
+    }
+    setNameTag(config) {
+      this.nameTag2d.setConfig(config);
+      this.wakeAction();
+    }
+    getNameTagConfig() {
+      return this.nameTag2d.getConfig();
+    }
+    hitTestNameTagAtClientPoint(clientX, clientY) {
+      const pt = this.clientToLogical(clientX, clientY);
+      if (!pt) return false;
+      return this.nameTag2d.hitTestLogical(pt.x, pt.y);
+    }
+    callCatByName() {
+      if (this.privacyMode) return;
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.squashSpring.kick(2);
+      this.earTwitchLeft = 1;
+      this.earTwitchRight = 0.85;
+      this.curiousUntil = now + 2800;
+      this.nameTag2d.triggerGlint();
+      this.nameTag2d.kick(1.15);
+      const head = this.spinePoint(0.2, 0);
+      for (const s of [-1, 1]) {
+        this.fxParticles.push({
+          kind: "heart",
+          x: head.x + s * 42,
+          y: head.y - 34,
+          vx: s * 14,
+          vy: -42,
+          size: 13,
+          createdAt: now,
+          lifetime: 1050
+        });
+        this.fxParticles.push({
+          kind: "sparkle",
+          x: head.x - s * 54,
+          y: head.y - 16,
+          vx: -s * 8,
+          vy: -24,
+          size: 11,
+          createdAt: now,
+          lifetime: 780
+        });
+      }
+      this.wakeAction();
+    }
+    onCatTapAtClientPoint(clientX, clientY) {
+      const zone = this.hitTestCatZoneAtClientPoint(clientX, clientY);
+      if (!zone || this.privacyMode) return zone;
+      this.applyRemoteTap(zone);
+      return zone;
+    }
+    applyRemoteTap(zone) {
+      if (!zone || this.privacyMode) return;
+      if (zone === "tail") {
+        this.triggerTailPokeDemo();
+      } else if (zone === "nose" || zone === "head" || zone === "chin") {
+        if (this.catBreed === "dafeiyu") {
+          this.wakeCat(performance.now(), "gentle");
+          this.petEnergy = Math.max(this.petEnergy, 0.72);
+          this.squashSpring.kick(1.2);
+          this.wakeAction();
+        } else {
+          this.triggerBoopDemo();
+        }
+      } else if (zone === "body") {
+        this.wakeCat(performance.now(), "gentle");
+        this.squashSpring.kick(1.8);
+        if (Math.random() < 0.5) this.earTwitchLeft = 1;
+        else this.earTwitchRight = 1;
+        this.wakeAction();
+      }
+    }
+    applyRemotePet(zone, _petX = 0) {
+      if (this.privacyMode) return;
+      const now = performance.now();
+      if (zone === "chin" && this.catBreed !== "dafeiyu") {
+        this.chinScratchEnergy = Math.min(1.4, Math.max(this.chinScratchEnergy + 0.42, 0.92));
+        this.nextHeartAt = Math.min(this.nextHeartAt, now + 140);
+      } else {
+        this.petEnergy = Math.min(1, Math.max(this.petEnergy + 0.34, 0.72));
+        if (this.petEnergy > 0.55) {
+          this.hadHeartyPet = true;
+        }
+      }
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.isCross = false;
+      this.annoy = 0;
+      this.wakeAction(now);
+    }
+    setDragging(dragging, velX = 0) {
+      const now = performance.now();
+      const wasActive = this.isDragging || now < this.scruffDemoUntil;
+      this.isDragging = Boolean(dragging);
+      if (dragging) {
+        this.scruffDemoUntil = -1e4;
+        this.wakeCat(now, "gentle");
+        this.wakeAt = -1e4;
+        this.isCross = false;
+        this.annoy = 0;
+        this.idleAct = null;
+        this.curiousUntil = -1e4;
+        this.tailYowlStartAt = -1e4;
+        this.tailYowlAmount = 0;
+        this.tailYowlWidth = 1;
+        this.scruffDragVelX = Math.max(-2.8, Math.min(2.8, velX));
+        if (!wasActive) {
+          this.resetScruffShakeDetector();
+          this.scruffSpring.kick(2.6);
+          this.scruffSwingSpring.kick((Math.random() < 0.5 ? -1 : 1) * 1.9);
+        }
+        this.wakeAction(now);
+      } else {
+        this.scruffDemoUntil = -1e4;
+        this.scruffDragVelX = 0;
+        this.resetScruffShakeDetector();
+        if (wasActive && this.scruffAmount > 0.22) {
+          this.onScruffLand(now);
+        }
+        this.wakeAction(now);
+      }
+    }
+    updateDragVelocity(velX, velY = 0) {
+      if (!this.isDragging) return;
+      const clampedX = Math.max(-2.8, Math.min(2.8, velX));
+      const clampedY = Math.max(-2.8, Math.min(2.8, velY));
+      this.scruffDragVelX = this.scruffDragVelX * 0.4 + clampedX * 0.6;
+      this.scruffSwingSpring.kick(-clampedX * 2.1);
+      if (this.catBreed !== "dafeiyu" && !this.privacyMode) {
+        this.recordScruffShake(clampedX, clampedY, performance.now());
+      }
+      this.wakeAction();
+    }
+    resetScruffShakeDetector() {
+      this.scruffShakeXDir = 0;
+      this.scruffShakeXOpp = 0;
+      this.scruffShakeXTimes = [];
+      this.scruffShakeYDir = 0;
+      this.scruffShakeYOpp = 0;
+      this.scruffShakeYTimes = [];
+      this.scruffShakeLastAt = -1e4;
+    }
+    recordScruffShake(velX, velY, now) {
+      if (now - this.scruffShakeLastAt > 700) {
+        this.scruffShakeXDir = 0;
+        this.scruffShakeXOpp = 0;
+        this.scruffShakeYDir = 0;
+        this.scruffShakeYOpp = 0;
+      }
+      this.scruffShakeLastAt = now;
+      const checkAxis = (vel, dir, opp, times) => {
+        const mag = Math.abs(vel);
+        if (mag < 0.08) return { dir, opp, times, triggered: false };
+        const sign = vel > 0 ? 1 : -1;
+        if (dir === 0) {
+          const nextOpp2 = opp + mag;
+          if (nextOpp2 >= 0.8) return { dir: sign, opp: 0, times, triggered: false };
+          return { dir: 0, opp: nextOpp2, times, triggered: false };
+        }
+        if (sign === dir) {
+          return { dir, opp: Math.max(0, opp - mag * 0.5), times, triggered: false };
+        }
+        const nextOpp = opp + mag;
+        if (nextOpp >= 1.15) {
+          const lastTs = times.length > 0 ? times[times.length - 1] : -1e4;
+          const recent = times.filter((ts) => now - ts <= 2400);
+          if (now - lastTs >= 90) {
+            recent.push(now);
+          }
+          const triggered = recent.length >= 3;
+          return {
+            dir: sign,
+            opp: 0,
+            times: triggered ? recent.slice(-2) : recent,
+            triggered
+          };
+        }
+        return { dir, opp: nextOpp, times, triggered: false };
+      };
+      const rx = checkAxis(velX, this.scruffShakeXDir, this.scruffShakeXOpp, this.scruffShakeXTimes);
+      this.scruffShakeXDir = rx.dir;
+      this.scruffShakeXOpp = rx.opp;
+      this.scruffShakeXTimes = rx.times;
+      const ry = checkAxis(velY, this.scruffShakeYDir, this.scruffShakeYOpp, this.scruffShakeYTimes);
+      this.scruffShakeYDir = ry.dir;
+      this.scruffShakeYOpp = ry.opp;
+      this.scruffShakeYTimes = ry.times;
+      if (rx.triggered || ry.triggered) {
+        this.triggerDizzyDemo(3800);
+        this.onInteractionSync?.({ kind: "emotion", emotion: "dizzy", source: "desktop" });
+      }
+    }
+    onScruffLand(now) {
+      this.wakeAction(now);
+      if (now < this.dizzyUntil) {
+        this.dizzyUntil = Math.max(this.dizzyUntil, now + 2800);
+      }
+      this.squashSpring.kick(4.6);
+      this.deskHopSpring.kick(-16);
+      catAudio.playSoftLand();
+      const basePt = this.spinePoint(1, 0);
+      for (const s of [-1, 1]) {
+        this.fxParticles.push({
+          kind: "dust",
+          x: basePt.x + s * 44,
+          y: basePt.y - 2,
+          vx: s * 42,
+          vy: -16 - Math.random() * 10,
+          size: 6.2,
+          createdAt: now,
+          lifetime: 440
+        });
+      }
+    }
+    getStateSummary() {
+      const now = performance.now();
+      const previewActive = this.peekPreviewEdge !== "none";
+      const scruffActive = !previewActive && (this.isDragging || now < this.scruffDemoUntil || this.scruffAmount > 0.35);
+      let mood = "\u5E73\u9759\u5F85\u673A \u{1F43E}";
+      if (this.privacyMode) mood = "\u9690\u79C1\u9632\u5077\u7AA5 \u{1F648}";
+      else if (previewActive) {
+        mood = this.peekVisualEdge === "left" ? "\u677E\u624B\u8D34\u5DE6\u8FB9\u5077\u770B \u{1F440}" : "\u677E\u624B\u8D34\u53F3\u8FB9\u5077\u770B \u{1F440}";
+      } else if (this.dizzyAmount > 0.15) mood = "\u88AB\u6643\u6655\u5566 \u{1F635}\u200D\u{1F4AB}";
+      else if (scruffActive) mood = "\u88AB\u62CE\u8D77\u540E\u9888\u76AE \u{1FAF3}";
+      else if (this.peekAmount > 0.45) {
+        mood = this.peekVisualEdge === "left" ? "\u5DE6\u4FA7\u8D34\u8FB9\u5077\u770B \u{1F440}" : "\u53F3\u4FA7\u8D34\u8FB9\u5077\u770B \u{1F440}";
+      } else if (this.boopAmount > 0.15) mood = "\u6233\u9F3B\u5934\u6597\u9E21\u773C \u{1F927}";
+      else if (this.isCross) mood = "\u751F\u6C14\u98DE\u673A\u8033 \u{1F4A2}";
+      else if (this.tailGlanceAmount > 0.25) mood = "\u88AB\u6233\u5C3E\u5DF4\u8B66\u60D5 \u26A1";
+      else if (this.chinAmount > 0.25) mood = "\u6320\u4E0B\u5DF4\u8D85\u4EAB\u53D7 \u{1F49B}";
+      else if (this.sleepAmount > 0.5) mood = "\u6253\u778C\u7761 Zzz";
+      else if (this.idleAct?.kind === "doze") mood = "\u70B9\u5934\u9493\u9C7C\u72AF\u56F0 \u{1F635}\u200D\u{1F4AB}";
+      else if (this.idleAct?.kind === "yawn") mood = "\u6253\u54C8\u6B20 \u{1F971}";
+      else if (this.idleAct?.kind === "stretch") mood = "\u4F38\u5927\u61D2\u8170 \u{1F431}";
+      else if (this.idleAct?.kind === "groom") mood = "\u8214\u722A\u6D17\u8138 \u{1F43E}";
+      else if (this.idleAct?.kind === "knead") mood = "\u952E\u76D8\u8E29\u5976 \u{1F35E}";
+      else if (now < this.curiousUntil) mood = "\u597D\u5947\u5927\u5706\u77B3 \u2728";
+      else if (this.squintAmount > 0.35) mood = "\u6478\u5934\u547C\u565C\u4E2D \u{1F49B}";
+      return { mood, activeIdle: this.idleAct?.kind ?? null, peekEdge: this.peekEdge };
+    }
+    shouldUseTailForKey(spec, targetPoint, activelyMousing, prevAnyKeyAt, now) {
+      if (this.tailKeyMode === "off") return false;
+      if (this.tailKeyMode === "custom") {
+        return this.tailKeyIdSet.has(spec.id);
+      }
+      if (this.tailKeyMode === "edge") {
+        if (EDGE_PROTECTED_WASD_IDS.has(spec.id)) return false;
+        const edgeThresholdX = this.keyboardLayout === "108" ? this.kbCenterX + this.kbWidth * 0.22 : this.keyboardLayout === "98" ? this.kbCenterX + this.kbWidth * 0.26 : this.kbCenterX + this.kbWidth * 0.34;
+        return targetPoint.x >= edgeThresholdX;
+      }
+      let leftHeld = 0;
+      let rightHeld = 0;
+      let rightBusy = false;
+      if (this.catBreed === "dafeiyu") {
+        const busy = this.dafeiyu.getHandBusyState(now);
+        leftHeld = busy.leftHeld;
+        rightHeld = busy.rightHeld;
+        rightBusy = busy.rightBusy;
+      } else {
+        for (const h of this.heldKeys.values()) {
+          if (h.side === "left") leftHeld += 1;
+          else rightHeld += 1;
+        }
+        rightBusy = rightHeld > 0 || this.rightPaw.mode === "poke" && now - this.rightPaw.lastActiveAt < 135;
+      }
+      const thirdHandBusy = activelyMousing && rightBusy || leftHeld > 0 && rightHeld > 0 || leftHeld + rightHeld >= 2;
+      if (thirdHandBusy) return true;
+      if ((spec.id === "enter" || spec.id === "np_ent") && (this.typingEnergy > 0.24 || now - prevAnyKeyAt < 450 && this.recentKeyTimes.length >= 2)) {
+        return true;
+      }
+      return false;
+    }
+    syncLayoutPositions() {
+      const isBigFish = this.catBreed === "dafeiyu";
+      if (this.keyboardLayout === "108") {
+        this.logicalW = 540;
+        this.logicalH = 456;
+        this.catCenterX = 278;
+        this.catTopY = 66;
+        this.catBaseY = 292;
+        this.kbCenterX = 290;
+        this.kbCenterY = 356;
+        this.kbWidth = 398;
+        this.kbHeight = 96;
+        this.kbTiltRad = 2.4 * Math.PI / 180;
+        this.mouseBaseX = isBigFish ? 54 : 46;
+        this.mouseBaseY = isBigFish ? 332 : 342;
+      } else if (this.keyboardLayout === "98") {
+        this.logicalW = 480;
+        this.logicalH = 450;
+        this.catCenterX = 238;
+        this.catTopY = 74;
+        this.catBaseY = 300;
+        this.kbCenterX = isBigFish ? 264 : 254;
+        this.kbCenterY = 355;
+        this.kbWidth = 342;
+        this.kbHeight = 96;
+        this.kbTiltRad = 2.8 * Math.PI / 180;
+        this.mouseBaseX = isBigFish ? 62 : 50;
+        this.mouseBaseY = isBigFish ? 328 : 338;
+      } else {
+        this.logicalW = 420;
+        this.logicalH = 440;
+        this.catCenterX = 196;
+        this.catTopY = 82;
+        this.catBaseY = 308;
+        this.kbCenterX = isBigFish ? 234 : 214;
+        this.kbCenterY = 353;
+        this.kbWidth = 266;
+        this.kbHeight = this.keyboardLayout === "macbook" ? 88 : 74;
+        this.kbTiltRad = 3.4 * Math.PI / 180;
+        this.mouseBaseX = isBigFish ? 72 : 54;
+        this.mouseBaseY = isBigFish ? 322 : 334;
+      }
+      if (!this.mouseVisible && !this.tabletActive) {
+        this.kbCenterX = this.logicalW * 0.5;
+        this.catCenterX = isBigFish ? this.logicalW * 0.5 : this.logicalW * 0.5 - 6;
+      } else if (this.pad.enabled && !this.tabletActive) {
+        this.kbCenterX += 24;
+        const x = this.padCenterX * this.deskWidthScale(this.padCenterY);
+        const y = this.padCenterY;
+        const c = Math.cos(this.kbTiltRad);
+        const s = Math.sin(this.kbTiltRad);
+        this.mouseBaseX = this.kbCenterX + c * x - s * y;
+        this.mouseBaseY = this.kbCenterY + s * x + c * y;
+      }
+      this.peekTransform = this.computePeekTransform2D();
+    }
+    resolveAppearance(breedId, skin) {
+      if (breedId === "dafeiyu") {
+        return { breed: "dafeiyu", customSkin: null, species: "other" };
+      }
+      if ((breedId === "black" || breedId === "ragdoll") && (!skin || skin.builtin)) {
+        return { breed: breedId, customSkin: null, species: "cat" };
+      }
+      if (skin) {
+        const resolved = resolveCustomSkin(skin);
+        return { breed: "black", customSkin: resolved, species: "cat" };
+      }
+      return { breed: "black", customSkin: null, species: "cat" };
+    }
+    setHideCatForHandover(hide) {
+      this.hideCatForHandover = hide;
+    }
+    setCatAppearance(breedId, skin) {
+      if (breedId !== "dafeiyu" && this.catBreed === "dafeiyu") {
+        this.dafeiyu.releaseSprites();
+      }
+      const resolved = this.resolveAppearance(breedId, skin);
+      this.catBreed = resolved.breed;
+      this.customSkin = resolved.customSkin;
+      if (resolved.breed === "dafeiyu") {
+        catAudio.setPurrIntensity(0);
+        if (this.treatActive) {
+          this.stopTreatMode();
+        }
+      }
+      this.syncLayoutPositions();
+      this.wakeAction();
+    }
+    setHeadphones(active) {
+      const next = Boolean(active);
+      if (next !== this.headphonesOn) {
+        this.headphonesOn = next;
+        if (next) {
+          this.headsetSpring.v += 2.2;
+        }
+        this.wakeAction();
+      }
+    }
+    setTabletActive(active) {
+      const next = Boolean(active);
+      if (next !== this.tabletActive) {
+        this.tabletActive = next;
+        if (!next) {
+          this.tabletStrokes.length = 0;
+          this.tabletWasDrawing = false;
+        }
+        this.wakeAction();
+      }
+    }
+    setMouseVisible(visible) {
+      const next = Boolean(visible);
+      if (this.mouseVisible === next) return;
+      this.mouseVisible = next;
+      if (!next) {
+        this.mouseLeftDown = false;
+        this.mouseRightDown = false;
+        this.mouseMiddleDown = false;
+        this.mouseLeftPress = 0;
+        this.mouseRightPress = 0;
+        this.mouseMiddlePress = 0;
+        this.mouseScrollFlash = 0;
+        this.lastMouseMoveAt = -1e4;
+        this.lastMouseClickAt = -1e4;
+        this.mouseBadges.length = 0;
+        if (this.leftPaw.mode === "mouse") {
+          this.leftPaw.mode = "idle";
+        }
+      }
+      this.syncLayoutPositions();
+      this.wakeAction();
+    }
+    setGamepadActive(active) {
+      const next = Boolean(active);
+      if (next !== this.gamepadActive) {
+        this.gamepadActive = next;
+        if (!next) {
+          this.gpTarget = { lx: 0, ly: 0, rx: 0, ry: 0, lt: 0, rt: 0, buttons: 0 };
+          this.gpInputLive = false;
+          this.gpLastButtons = 0;
+          this.gpLastLtActive = false;
+          this.gpLastRtActive = false;
+          this.gpBounce = 0;
+          this.gpTapL = 0;
+          this.gpTapR = 0;
+          this.gpTailWasActive = false;
+          if (this.catTail.heldVks.size === 0) {
+            this.catTail.active = false;
+          }
+        } else {
+          this.squashSpring.kick(1.2);
+        }
+        this.wakeAction();
+      }
+    }
+    onGamepadState(state) {
+      const lx = Math.max(-1, Math.min(1, Number(state.lx) || 0));
+      const ly = Math.max(-1, Math.min(1, Number(state.ly) || 0));
+      const rx = Math.max(-1, Math.min(1, Number(state.rx) || 0));
+      const ry = Math.max(-1, Math.min(1, Number(state.ry) || 0));
+      const lt = Math.max(0, Math.min(1, Number(state.lt) || 0));
+      const rt = Math.max(0, Math.min(1, Number(state.rt) || 0));
+      const buttons = (Number(state.buttons) || 0) & 65535;
+      this.gpTarget = { active: state.active, lx, ly, rx, ry, lt, rt, buttons };
+      const hasInput = buttons !== 0 || Math.abs(lx) >= 0.04 || Math.abs(ly) >= 0.04 || Math.abs(rx) >= 0.04 || Math.abs(ry) >= 0.04 || lt >= 0.04 || rt >= 0.04;
+      this.gpInputLive = hasInput;
+      const newlyPressed = buttons & ~this.gpLastButtons;
+      const ltNow = lt > 0.18;
+      const rtNow = rt > 0.18;
+      const ltNew = ltNow && !this.gpLastLtActive;
+      const rtNew = rtNow && !this.gpLastRtActive;
+      this.gpLastButtons = buttons;
+      this.gpLastLtActive = ltNow;
+      this.gpLastRtActive = rtNow;
+      if ((newlyPressed & (GAMEPAD_BTN.A | GAMEPAD_BTN.B | GAMEPAD_BTN.X | GAMEPAD_BTN.Y | GAMEPAD_BTN.RB)) !== 0 || rtNew) {
+        this.gpTapL = 1;
+        this.gpBounce = Math.min(1, this.gpBounce + 0.55);
+        this.leftPaw.impactSquash = Math.max(this.leftPaw.impactSquash, 0.72);
+      }
+      if ((newlyPressed & (GAMEPAD_BTN.UP | GAMEPAD_BTN.DOWN | GAMEPAD_BTN.LEFT | GAMEPAD_BTN.RIGHT | GAMEPAD_BTN.LB)) !== 0 || ltNew) {
+        this.gpTapR = 1;
+        this.gpBounce = Math.min(1, this.gpBounce + 0.55);
+        this.rightPaw.impactSquash = Math.max(this.rightPaw.impactSquash, 0.72);
+      }
+      if (hasInput) {
+        const now = performance.now();
+        this.gpLastInputAt = now;
+        this.wakeCat(now, "gentle");
+        if (newlyPressed !== 0 || ltNew || rtNew) {
+          this.squashSpring.kick(0.75);
+        }
+        this.wakeAction(now);
+      }
+    }
+    setKeyboardConfig(layout, orientation, white = false) {
+      this.whiteKeyboard = white && layout === "macbook";
+      const nextLayout = normalizeKeyboardLayout(layout);
+      const nextOrientation = orientation === "viewer" ? "viewer" : "cat";
+      const layoutChanged = this.keyboardLayout !== nextLayout;
+      this.keyboardLayout = nextLayout;
+      this.keyboardOrientation = nextOrientation;
+      this.syncLayoutPositions();
+      if (layoutChanged) {
+        for (const anim of this.keyAnims.values()) {
+          anim.pressed = false;
+          anim.pressAmount = 0;
+        }
+        this.heldKeys.clear();
+        this.catTail.heldVks.clear();
+        this.catTailHeldAt.clear();
+        this.leftPaw.pos = { x: this.catCenterX - 18, y: this.catBaseY };
+        this.leftPaw.target = { x: this.catCenterX - 18, y: this.catBaseY };
+        this.rightPaw.pos = { x: this.catCenterX + 18, y: this.catBaseY };
+        this.rightPaw.target = { x: this.catCenterX + 18, y: this.catBaseY };
+      }
+      this.wakeAction();
+    }
+    buildDaFeiYuLayout() {
+      const mx = this.mouseBaseX + this.mouseOffsetX;
+      const my = this.mouseBaseY + this.mouseOffsetY;
+      const localBtnX = this.mouseLeftDown ? -6.5 : this.mouseRightDown ? 6.5 : 0;
+      const localBtnY = -10.5;
+      const ang = this.kbTiltRad + Math.PI;
+      const c = Math.cos(ang);
+      const s = Math.sin(ang);
+      const padPoint = this.padWorldPoint();
+      let cursorPt = null;
+      if (this.hasPointerPosition) {
+        const rawX = this.cursorRelX * this.logicalW;
+        const rawY = this.cursorRelY * this.logicalH;
+        if (this.peekAmount > 0.01) {
+          const { tx, ty, rot, pivotX, pivotY } = this.peekTransform;
+          const dx = rawX - (pivotX + tx);
+          const dy = rawY - (pivotY + ty);
+          const cos = Math.cos(-rot);
+          const sin = Math.sin(-rot);
+          cursorPt = {
+            x: pivotX + dx * cos - dy * sin,
+            y: pivotY + dx * sin + dy * cos
+          };
+        } else {
+          cursorPt = { x: rawX, y: rawY };
+        }
+      }
+      return {
+        logicalW: this.logicalW,
+        kbCenterX: this.kbCenterX,
+        kbCenterY: this.kbCenterY,
+        kbWidth: this.kbWidth,
+        kbHeight: this.kbHeight,
+        kbTiltRad: this.kbTiltRad,
+        mouseBtnX: this.pad.enabled && !this.tabletActive ? padPoint.x : mx + localBtnX * c - localBtnY * s,
+        mouseBtnY: this.pad.enabled && !this.tabletActive ? padPoint.y : my + localBtnX * s + localBtnY * c,
+        cursor: cursorPt,
+        mouseNX: this.lastMouseNX,
+        mouseLeft: this.mouseVisible ? this.mouseLeftDown : false,
+        mouseRight: this.mouseVisible ? this.mouseRightDown : false,
+        mouseActiveAt: this.mouseVisible ? this.lastMouseMoveAt : -1e4,
+        mouseClickAt: this.mouseVisible ? this.lastMouseClickAt : -1e4,
+        petEnergy: this.petEnergy,
+        privacyMode: this.privacyMode,
+        privacyTypingAt: this.privacyTypingAt,
+        is108: this.keyboardLayout === "108",
+        keyboardLayout: this.keyboardLayout,
+        peekAmount: Math.max(0, Math.min(1, this.peekAmount))
+      };
+    }
+    // Dynamic logical proportions (65% compact = 420x440; 108-key full-size = 540x456)
+    logicalW = 420;
+    logicalH = 440;
+    catCenterX = 196;
+    catTopY = 82;
+    catBaseY = 308;
+    catHeight = 226;
+    // Mechanical keyboard deck below the sitting cat
+    kbCenterX = 214;
+    kbCenterY = 353;
+    kbWidth = 266;
+    kbHeight = 74;
+    kbTiltRad = 3.4 * Math.PI / 180;
+    // True-scale white oval mouse / optional drawing tablet to the left of keyboard + optional 2D Pro Gamepad
+    mouseVisible = true;
+    tabletActive = false;
+    gamepadActive = false;
+    gpTarget = { lx: 0, ly: 0, rx: 0, ry: 0, lt: 0, rt: 0, buttons: 0 };
+    gpSmLx = 0;
+    gpSmLy = 0;
+    gpSmRx = 0;
+    gpSmRy = 0;
+    gpSmLt = 0;
+    gpSmRt = 0;
+    gpBtnAnim = new Float32Array(12);
+    gpLastButtons = 0;
+    gpLastLtActive = false;
+    gpLastRtActive = false;
+    gpLastInputAt = -1e4;
+    gpInputLive = false;
+    gpBounce = 0;
+    gpTapL = 0;
+    gpTapR = 0;
+    gpTailWasActive = false;
+    gpTailLastTargetKey = "";
+    gpClock = 0;
+    tabletPenX = 0;
+    tabletPenY = 0;
+    tabletTargetPenX = 0;
+    tabletTargetPenY = 0;
+    tabletStrokes = [];
+    tabletWasDrawing = false;
+    mouseBaseX = 54;
+    mouseBaseY = 334;
+    mouseOffsetX = 0;
+    mouseOffsetY = 0;
+    mouseTargetOffsetX = 0;
+    mouseTargetOffsetY = 0;
+    mouseLeftDown = false;
+    mouseRightDown = false;
+    mouseMiddleDown = false;
+    mouseDownAt = {
+      left: 0,
+      right: 0,
+      middle: 0
+    };
+    mouseLeftPress = 0;
+    mouseRightPress = 0;
+    mouseMiddlePress = 0;
+    lastMouseClickAt = -1e4;
+    mouseScrollFlash = 0;
+    lastMouseMoveAt = -1e4;
+    lastMouseNY = 0.5;
+    lastCursorEyeAt = -1e4;
+    mouseBadges = [];
+    // Cursor & 100% live eye tracking + 2.5D head turn
+    cursorRelX = 0.5;
+    cursorRelY = 0.5;
+    hasPointerPosition = false;
+    cursorOverCat = false;
+    eyeLookX = 0;
+    eyeLookY = 0;
+    faceTurnX = 0;
+    // Staggered 240Hz spring hierarchy: eyes fastest (9.5Hz near-critically damped -> liquid silky!) -> ears (5.2Hz) -> head (2.6Hz) -> spine (1.9Hz)
+    eyeXSpring = new Spring(0, 9.5, 0.96);
+    eyeYSpring = new Spring(0, 9.5, 0.96);
+    earPerkSpring = new Spring(0, 5.2, 0.36);
+    headTiltSpring = new Spring(0, 2.6, 0.62);
+    faceTurnSpring = new Spring(0, 2.9, 0.74);
+    spineLeanSpring = new Spring(0, 1.9, 0.72);
+    hunchSpring = new Spring(0, 2, 0.68);
+    squashSpring = new Spring(0, 2.6, 0.54);
+    curiousSpring = new Spring(0, 3.8, 0.72);
+    crossSpring = new Spring(0, 1.9, 0.86);
+    deskHopSpring = new Spring(0, 9.2, 0.34);
+    headsetSpring = new Spring(0, 5.4, 0.7);
+    scruffSpring = new Spring(0, 5, 0.72);
+    scruffSwingSpring = new Spring(0, 2.9, 0.24);
+    tailRecoilSpring = new Spring(0, 7.6, 0.42);
+    peekSpring = new Spring(0, 4.4, 0.72);
+    peekHoverSpring = new Spring(0, 5.8, 0.74);
+    headphonesOn = false;
+    // Alive cat emotional state machine: curious (laser-pointer eyes), sleepy loaf (Zzz), idle fidgets, cross (airplane ears + tail desk-thump!)
+    lastInputAt = performance.now();
+    asleep = false;
+    sleepAmount = 0;
+    breathPhase = 0;
+    tailDriftPhase = 0;
+    wakeAt = -1e4;
+    nextZAt = 0;
+    pointerSamples = [];
+    lastPointerSampleX = null;
+    lastPointerSampleY = null;
+    lastPointerSampleAt = -1e4;
+    curiousUntil = -1e4;
+    curiousAmount = 0;
+    annoy = 0;
+    lastPokeAt = -1e4;
+    isCross = false;
+    crossSince = -1e4;
+    crossAmount = 0;
+    crossHuffDir = -1;
+    thumpPhase = 0;
+    thumpLift = 0;
+    thumpLash = 0;
+    lastSlamAt = -1e4;
+    deskHopY = 0;
+    idleAct = null;
+    nextIdleActAt = performance.now() + 4500;
+    fxParticles = [];
+    // New rich idle vignettes (doze nod-off, yawn, stretch, groom face-wash, biscuit knead)
+    dozeLidClose = 0;
+    dozeNod = 0;
+    dozeJoltFired = false;
+    yawnAmount = 0;
+    stretchAmount = 0;
+    groomAmount = 0;
+    groomLickAmount = 0;
+    groomEarPressLeft = 0;
+    groomEarPressRight = 0;
+    groomSparkleSpawned = false;
+    kneadAmount = 0;
+    kneadPhase = 0;
+    hadHeartyPet = false;
+    petEndedAt = -1e4;
+    yawnDoneThisIdle = false;
+    dozeDoneThisIdle = false;
+    // New interactive states: scruffed drag + body-zone boop / chin scratch / tail poke
+    isDragging = false;
+    scruffDemoUntil = -1e4;
+    scruffAmount = 0;
+    scruffSwing = 0;
+    scruffDragVelX = 0;
+    dizzyUntil = -1e4;
+    dizzyAmount = 0;
+    dizzyPhase = 0;
+    dizzyWobblePhase = 0;
+    dizzyStarPhase = 0;
+    lastDizzySfxAt = -1e4;
+    scruffShakeXDir = 0;
+    scruffShakeXOpp = 0;
+    scruffShakeXTimes = [];
+    scruffShakeYDir = 0;
+    scruffShakeYOpp = 0;
+    scruffShakeYTimes = [];
+    scruffShakeLastAt = -1e4;
+    boopStartAt = -1e4;
+    boopUntil = -1e4;
+    boopAmount = 0;
+    boopCrossEye = 0;
+    boopSneezeFired = false;
+    boopShake = 0;
+    chinScratchEnergy = 0;
+    chinAmount = 0;
+    nextHeartAt = 0;
+    tailRecoil = 0;
+    tailGlanceUntil = -1e4;
+    tailGlanceAmount = 0;
+    tailPokeTimes = [];
+    tailLastPokePts = [];
+    tailLastPokeAt = -1e4;
+    tailYowlStartAt = -1e4;
+    tailYowlAmount = 0;
+    tailYowlWidth = 1;
+    liveTailCurvePts = [];
+    // Screen-edge peek mode (cat hides keyboard & torso off-edge, peeking ONLY its head & gripping paws!)
+    peekEdge = "none";
+    peekPreviewEdge = "none";
+    peekVisualEdge = "left";
+    peekAmount = 0;
+    peekHover = 0;
+    peekTransform = { tx: 0, ty: 0, rot: 0, pivotX: 196, pivotY: 136 };
+    // Spine-shear deformation state (exact measured flexible cat spine + playful typing body/head sway!)
+    spineLean = 0;
+    // -1 (mouse lean: head shifts -46px left while hips stay anchored!) .. +1
+    headTilt = 0;
+    typingHunch = 0;
+    // 0..1 lowers head & rounds posture slightly when typing
+    typingSway = 0;
+    // -1..+1 lively left-right torso & head sway while typing!
+    typingSwayVel = 0;
+    typingGroovePhase = 0;
+    lastKeyBias = 0;
+    strikeRock = 0;
+    strikeRockVel = 0;
+    bodyBob = 0;
+    kbBounce = 0;
+    // Blinking, petting, ear micro-twitch, typing rhythm
+    nextBlinkAt = 2.8;
+    blinkProgress = 0;
+    isBlinking = false;
+    lastPetCursorX = null;
+    lastPetCursorY = null;
+    petAnchorX = null;
+    petAnchorY = null;
+    petStrokeDirX = 0;
+    petStrokeDirY = 0;
+    petStrokeTravel = 0;
+    petReverseTravel = 0;
+    petStrokeCount = 0;
+    lastPetMoveAt = -1e4;
+    petEnergy = 0;
+    squintAmount = 0;
+    earTwitchLeft = 0;
+    earTwitchRight = 0;
+    recentKeyTimes = [];
+    typingEnergy = 0;
+    lastAnyKeyAt = -1e4;
+    // Paws & continuous held-key tracking (Fixes #3)
+    leftPaw;
+    rightPaw;
+    lastSpacePaw = "left";
+    heldKeys = /* @__PURE__ */ new Map();
+    catTailHeldAt = /* @__PURE__ */ new Map();
+    // Keys & bubbles
+    keyAnims = /* @__PURE__ */ new Map();
+    bubbles = [];
+    nextBubbleId = 1;
+    fpsCap = 0;
+    sleepTrimSent = false;
+    onDeepSleep = null;
+    onInteractionSync = null;
+    setFpsCap(cap) {
+      this.fpsCap = cap === 30 ? 30 : cap === 60 ? 60 : 0;
+    }
+    setEyeGazeMode(mode) {
+      this.eyeGazeMode = mode === "window" ? "window" : "screen";
+    }
+    constructor(canvas, options) {
+      this.canvas = canvas;
+      this.embedded = Boolean(options?.embedded);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Could not initialize 2D canvas context");
+      this.ctx = ctx;
+      for (const layout of Object.values(KEYBOARD_LAYOUTS)) {
+        for (const k of layout.keys) {
+          if (!this.keyAnims.has(k.id)) {
+            this.keyAnims.set(k.id, { pressed: false, pressAmount: 0, lastHitAt: -1e4 });
+          }
+        }
+      }
+      this.leftPaw = {
+        side: "left",
+        shoulderNormY: 0.65,
+        shoulderHalfX: -43,
+        pos: { x: this.catCenterX - 18, y: this.catBaseY },
+        vel: { x: 0, y: 0 },
+        target: { x: this.catCenterX - 18, y: this.catBaseY },
+        mode: "idle",
+        idleWeight: 1,
+        curlWeight: 0,
+        pokeTime: 1,
+        impactSquash: 0,
+        lastActiveAt: -1e4,
+        smears: []
+      };
+      this.rightPaw = {
+        side: "right",
+        shoulderNormY: 0.65,
+        shoulderHalfX: 43,
+        pos: { x: this.catCenterX + 18, y: this.catBaseY },
+        vel: { x: 0, y: 0 },
+        target: { x: this.catCenterX + 18, y: this.catBaseY },
+        mode: "idle",
+        idleWeight: 1,
+        curlWeight: 0,
+        pokeTime: 1,
+        impactSquash: 0,
+        lastActiveAt: -1e4,
+        smears: []
+      };
+      this.resize();
+      window.addEventListener("resize", () => this.resize());
+    }
+    resize() {
+      const dpr = Math.min(2, Math.max(window.devicePixelRatio || 1, 1));
+      const parent = this.canvas.parentElement;
+      const cssW = Math.max(
+        1,
+        this.embedded ? this.canvas.clientWidth || 420 : parent?.clientWidth || this.canvas.clientWidth || window.innerWidth
+      );
+      const cssH = Math.max(
+        1,
+        this.embedded ? this.canvas.clientHeight || 440 : parent?.clientHeight || this.canvas.clientHeight || window.innerHeight
+      );
+      const nextW = Math.round(cssW * dpr);
+      const nextH = Math.round(cssH * dpr);
+      if (this.canvas.width !== nextW || this.canvas.height !== nextH) {
+        this.canvas.width = nextW;
+        this.canvas.height = nextH;
+      }
+      this.wakeAction();
+    }
+    start() {
+      if (this.rafId !== null || this.idleFrameTimer !== null) return;
+      const now = performance.now();
+      this.lastTime = now;
+      this.lastActionAt = now;
+      this.lastAmbientAt = now;
+      this.lastRenderMs = 0;
+      this.lastRenderPerfMs = 0;
+      this.directRafPrevMs = 0;
+      this.pacingTier = "action";
+      this.rafId = requestAnimationFrame(this.renderFrame);
+    }
+    stop() {
+      if (this.rafId !== null) cancelAnimationFrame(this.rafId);
+      if (this.idleFrameTimer !== null) window.clearTimeout(this.idleFrameTimer);
+      this.rafId = null;
+      this.idleFrameTimer = null;
+      this.pacingTier = "action";
+      this.directRafPrevMs = 0;
+      this.lastRenderMs = 0;
+      this.lastRenderPerfMs = 0;
+    }
+    releaseCachedResources() {
+      this.dafeiyu.releaseSprites();
+      if (this.kbCacheCanvas) {
+        this.kbCacheCanvas.width = 0;
+        this.kbCacheCanvas.height = 0;
+        this.kbCacheCanvas = null;
+        this.kbCacheKey = "";
+      }
+      this.canvas.width = 0;
+      this.canvas.height = 0;
+    }
+    setGameActive(active) {
+      const next = Boolean(active);
+      if (this.gameActive === next) return;
+      this.gameActive = next;
+      if (!next && this.idleFrameTimer !== null && this.pacingTier === "action") {
+        window.clearTimeout(this.idleFrameTimer);
+        this.idleFrameTimer = null;
+        this.rafId = requestAnimationFrame(this.renderFrame);
+      }
+    }
+    computePacingTier(now) {
+      const wakeElapsed = now - this.wakeAt;
+      const peekTransitioning = this.peekPreviewEdge !== "none" ? Math.abs(this.peekAmount - 0.9) > 0.02 || Math.abs(this.peekSpring.v) > 0.02 : this.peekAmount > 0.01 && this.peekAmount < 0.99 || Math.abs(this.peekSpring.v) > 0.02;
+      const pawAnimating = this.leftPaw.idleWeight > 0.01 && this.leftPaw.idleWeight < 0.99 || this.rightPaw.idleWeight > 0.01 && this.rightPaw.idleWeight < 0.99 || this.leftPaw.curlWeight > 0.01 && this.leftPaw.curlWeight < 0.99 || this.rightPaw.curlWeight > 0.01 && this.rightPaw.curlWeight < 0.99 || this.leftPaw.smears.length > 0 || this.rightPaw.smears.length > 0 || Math.hypot(this.leftPaw.pos.x - this.leftPaw.target.x, this.leftPaw.pos.y - this.leftPaw.target.y) > 1.5 || Math.hypot(this.rightPaw.pos.x - this.rightPaw.target.x, this.rightPaw.pos.y - this.rightPaw.target.y) > 1.5;
+      const hasActiveAction = now - this.lastActionAt < ACTION_RENDER_AFTER_MS || pawAnimating || this.heldKeys.size > 0 || this.catTail.heldVks.size > 0 || this.catTail.reach > 0.02 || this.mouseLeftDown || this.mouseRightDown || this.mouseMiddleDown || this.tabletStrokes.length > 0 || this.gamepadActive && (this.gpInputLive || now - this.gpLastInputAt < 1200) || this.bubbles.length > 0 || this.mouseBadges.length > 0 || this.petEnergy > 0.12 || this.isCross || this.crossAmount > 0.03 || now < this.curiousUntil || this.curiousAmount > 0.02 || this.isDragging || now < this.scruffDemoUntil || this.scruffAmount > 0.02 || this.dizzyAmount > 0.02 || this.boopAmount > 0.02 || this.chinAmount > 0.02 || this.tailRecoil > 0.02 || this.tailGlanceAmount > 0.02 || this.tailYowlAmount > 0.02 || this.treatActive || this.treatPopScale > 0.01 || this.treatBlissAmt > 0.01 || peekTransitioning || this.sleepAmount > 0.02 && this.sleepAmount < 0.98 || this.privacyClose > 0.01 && this.privacyClose < 0.99 || this.privacyMode && now - this.privacyTypingAt < 450 || wakeElapsed >= 0 && wakeElapsed < 650 || Math.abs(this.deskHopY) > 0.15 || Math.abs(this.headsetSpring.v) > 0.02 || Math.abs(this.headsetSpring.x - (this.headphonesOn ? 1 : 0)) > 0.01 || this.fxParticles.some((fx) => fx.kind !== "z");
+      if (hasActiveAction) return "action";
+      if (this.sleepAmount > 0.95) return "sleep";
+      const hasAmbientMotion = now - this.lastAmbientAt < AMBIENT_RENDER_AFTER_MS || this.idleAct !== null || this.yawnAmount > 0.02 || this.stretchAmount > 0.02 || this.groomAmount > 0.02 || this.kneadAmount > 0.02 || Math.abs(this.dozeNod) > 0.02 || this.peekHover > 0.01 && this.peekHover < 0.99 || Math.abs(this.peekHoverSpring.v) > 0.02 || this.catBreed === "dafeiyu" && this.peekAmount > 0.01 && this.peekAmount < 0.99 || this.isBlinking || Math.abs(this.eyeXSpring.v) > 0.02 || Math.abs(this.eyeYSpring.v) > 0.02 || Math.abs(this.faceTurnSpring.v) > 0.05;
+      if (hasAmbientMotion) return "ambient";
+      return "idle";
+    }
+    getTargetIntervalMs(tier, eco30) {
+      switch (tier) {
+        case "action":
+          return eco30 ? 33.33 : 16.67;
+        case "ambient":
+          return AMBIENT_FRAME_MS;
+        case "idle":
+          return IDLE_FRAME_MS;
+        case "sleep":
+          return DEEP_SLEEP_FRAME_MS;
+      }
+    }
+    scheduleNextFrame(tier, sleepMs) {
+      this.rafId = null;
+      this.pacingTier = tier;
+      if (this.idleFrameTimer !== null) {
+        window.clearTimeout(this.idleFrameTimer);
+      }
+      this.idleFrameTimer = window.setTimeout(() => {
+        this.idleFrameTimer = null;
+        this.rafId = requestAnimationFrame(this.renderFrame);
+      }, sleepMs);
+    }
+    renderFrame = (now) => {
+      const frameId = this.rafId;
+      const workStart = performance.now();
+      if (this.directRafPrevMs > 0) {
+        const gap = now - this.directRafPrevMs;
+        if (gap >= 3.2 && gap <= 25) {
+          if (gap < 13.5) {
+            this.highRefreshHits = Math.min(4, this.highRefreshHits + 1);
+            if (this.highRefreshHits >= 2) {
+              this.vsyncMs = Math.min(this.vsyncMs, gap);
+            }
+          } else {
+            this.highRefreshHits = Math.max(0, this.highRefreshHits - 1);
+            if (this.highRefreshHits === 0) {
+              this.vsyncMs = this.vsyncSamples === 0 ? gap : this.vsyncMs * 0.75 + gap * 0.25;
+            }
+          }
+          if (this.vsyncSamples < 8) {
+            this.vsyncSamples += 1;
+          }
+        }
+      }
+      const gameEcoActive = this.gameActive && this.fpsCap !== 60;
+      const eco30 = gameEcoActive || this.fpsCap === 30;
+      const preTier = this.computePacingTier(now);
+      const minIntervalMs = preTier === "action" ? eco30 ? Math.max(20, 33.33 - this.vsyncMs * 0.45) : this.vsyncMs < 13.5 ? Math.max(10, 16.67 - this.vsyncMs * 0.45) : 0 : preTier === "ambient" ? 36 : preTier === "idle" ? 56 : 85;
+      if (this.lastRenderMs > 0 && minIntervalMs > 0) {
+        const sinceLast = now - this.lastRenderMs;
+        if (sinceLast >= 0 && sinceLast < minIntervalMs) {
+          if (preTier === "action" && !gameEcoActive) {
+            this.pacingTier = "action";
+            this.directRafPrevMs = now;
+            this.rafId = requestAnimationFrame(this.renderFrame);
+          } else {
+            const preTargetMs = preTier === "action" && gameEcoActive ? 42 : this.getTargetIntervalMs(preTier, eco30);
+            const remainingMs = preTargetMs - sinceLast;
+            this.directRafPrevMs = 0;
+            this.scheduleNextFrame(
+              preTier,
+              Math.max(4, Math.round(remainingMs - this.vsyncMs * 0.35))
+            );
+          }
+          return;
+        }
+      }
+      const dt = Math.min(0.05, Math.max(1e-3, (now - this.lastTime) / 1e3));
+      this.lastTime = now;
+      this.lastRenderMs = now;
+      this.lastRenderPerfMs = workStart;
+      this.update(dt, now);
+      this.render();
+      this.onAfterRender?.();
+      if (this.rafId !== frameId) return;
+      if (this.sleepAmount > 0.96) {
+        if (!this.sleepTrimSent) {
+          this.sleepTrimSent = true;
+          this.onDeepSleep?.();
+        }
+      } else if (this.sleepAmount < 0.2) {
+        this.sleepTrimSent = false;
+      }
+      const tier = this.computePacingTier(now);
+      if (tier === "action" && !gameEcoActive) {
+        this.pacingTier = "action";
+        this.directRafPrevMs = now;
+        this.rafId = requestAnimationFrame(this.renderFrame);
+        return;
+      }
+      this.directRafPrevMs = 0;
+      const workMs = performance.now() - workStart;
+      const targetMs = tier === "action" && gameEcoActive ? 42 : this.getTargetIntervalMs(tier, eco30);
+      const sleepMs = Math.max(
+        tier === "action" && gameEcoActive ? 8 : 4,
+        Math.round(targetMs - workMs - this.vsyncMs * 0.35)
+      );
+      this.scheduleNextFrame(tier, sleepMs);
+    };
+    wakeAction(now = performance.now()) {
+      this.lastActionAt = Math.max(this.lastActionAt, now);
+      this.lastAmbientAt = Math.max(this.lastAmbientAt, now);
+      if (this.idleFrameTimer === null || this.pacingTier === "action") return;
+      window.clearTimeout(this.idleFrameTimer);
+      this.idleFrameTimer = null;
+      this.pacingTier = "action";
+      this.rafId = requestAnimationFrame(this.renderFrame);
+    }
+    wakeAmbient(now = performance.now()) {
+      this.lastAmbientAt = Math.max(this.lastAmbientAt, now);
+      if (this.idleFrameTimer === null || this.pacingTier === "action" || this.pacingTier === "ambient") {
+        return;
+      }
+      if (now - this.lastRenderPerfMs < AMBIENT_FRAME_MS - 6) return;
+      window.clearTimeout(this.idleFrameTimer);
+      this.idleFrameTimer = null;
+      this.pacingTier = "ambient";
+      this.rafId = requestAnimationFrame(this.renderFrame);
+    }
+    pokeAnnoy(amount, now) {
+      if (this.catBreed === "dafeiyu" || this.privacyMode) return;
+      this.annoy = Math.max(0, Math.min(1, this.annoy + amount));
+      this.lastPokeAt = now;
+    }
+    wakeCat(now = performance.now(), mode = "gentle", highActivity = true) {
+      const wasAsleep = this.asleep;
+      const recentlyWoken = wasAsleep || this.sleepAmount >= 0.45 || now - this.wakeAt < 1200;
+      if (highActivity || recentlyWoken) {
+        this.wakeAction(now);
+      } else {
+        this.wakeAmbient(now);
+      }
+      if (wasAsleep) {
+        this.wakeAt = now;
+      }
+      this.asleep = false;
+      this.lastInputAt = now;
+      this.idleAct = null;
+      this.scruffDemoUntil = -1e4;
+      this.yawnDoneThisIdle = false;
+      this.dozeDoneThisIdle = false;
+      this.nextIdleActAt = now + 4200 + Math.random() * 4200;
+      if (mode === "abrupt" && recentlyWoken && this.catBreed !== "dafeiyu" && !this.privacyMode && this.petEnergy < 0.15 && !this.isCross) {
+        this.isCross = true;
+        this.crossSince = now;
+        this.crossHuffDir = this.cursorRelX >= 0.5 ? -1 : 1;
+        this.thumpPhase = 0;
+        this.curiousUntil = -1e4;
+        this.annoy = Math.max(this.annoy, 0.44);
+        this.lastPokeAt = now - 1200;
+        this.wakeAt = -1e4;
+      }
+    }
+    recordPointerSpeed(nx, ny, now) {
+      if (this.catBreed === "dafeiyu" || this.privacyMode) return;
+      const gapMs = now - this.lastPointerSampleAt;
+      if (this.lastPointerSampleX !== null && this.lastPointerSampleY !== null && gapMs > 0 && gapMs <= 140) {
+        const dist = Math.hypot(nx - this.lastPointerSampleX, ny - this.lastPointerSampleY);
+        if (dist > 15e-4 && dist < 0.45) {
+          this.pointerSamples.push({ t: now, dist });
+        }
+      }
+      this.lastPointerSampleX = nx;
+      this.lastPointerSampleY = ny;
+      this.lastPointerSampleAt = now;
+    }
+    /** Dedicated pointer-speed feed (e.g., full-window CSS-pixel/1440 space on web preview) for laser-pointer Curious mode. */
+    onPointerSpeedSample(sx, sy) {
+      const now = performance.now();
+      this.recordPointerSpeed(sx, sy, now);
+    }
+    /** Interactive demo trigger: immediately shows laser-pointer curious big round pupils & perked ears! */
+    triggerCuriousDemo(durationMs = 3500) {
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.isCross = false;
+      this.annoy = 0;
+      this.curiousUntil = now + durationMs;
+      this.curiousSpring.kick(2.4);
+      this.earPerkSpring.kick(2.2);
+    }
+    /** Interactive demo trigger: immediately shows airplane ears + 3-beat grumpy tail desk-thump! */
+    triggerCrossDemo() {
+      const now = performance.now();
+      if (this.catBreed === "dafeiyu") {
+        this.wakeCat(now, "gentle");
+        this.petEnergy = 0;
+        this.squashSpring.kick(-1.5);
+        this.dafeiyu.onPrivacyTyping();
+        this.wakeAction(now);
+        return;
+      }
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.curiousUntil = -1e4;
+      this.idleAct = null;
+      this.boopUntil = -1e4;
+      this.boopAmount = 0;
+      this.boopCrossEye = 0;
+      this.dizzyUntil = -1e4;
+      this.dizzyAmount = 0;
+      this.petEnergy = 0;
+      this.squintAmount = 0;
+      this.chinScratchEnergy = 0;
+      this.chinAmount = 0;
+      this.resetPetStrokes();
+      this.annoy = 1;
+      this.lastPokeAt = now;
+      this.isCross = true;
+      this.crossSince = now;
+      this.crossHuffDir = this.cursorRelX >= 0.5 ? -1 : 1;
+      this.thumpPhase = 0;
+      this.crossSpring.kick(2.6);
+      this.earPerkSpring.kick(-1.8);
+      this.wakeAction(now);
+    }
+    /** Interactive demo trigger: immediately curls into sleepy loaf with floating Zzz! */
+    triggerSleepDemo() {
+      const now = performance.now();
+      this.wakeAction(now);
+      this.isCross = false;
+      this.annoy = 0;
+      this.curiousUntil = -1e4;
+      this.idleAct = null;
+      this.asleep = true;
+      this.lastInputAt = now - 9e4;
+      this.nextZAt = now + 400;
+    }
+    /** AI Companion trigger: cozy happy squint + soft blush celebration (without requiring cursor hover). */
+    triggerHappyDemo(durationMs = 2600) {
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.isCross = false;
+      this.annoy = 0;
+      this.curiousUntil = -1e4;
+      this.petEnergy = Math.max(this.petEnergy, Math.min(3.5, 0.8 + durationMs / 1e3));
+    }
+    /** AI Companion trigger: gently wakes up the cat from sleep and clears transient expressions. */
+    triggerWakeDemo() {
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.isCross = false;
+      this.annoy = 0;
+      this.curiousUntil = -1e4;
+      this.idleAct = null;
+      this.boopUntil = -1e4;
+      this.boopAmount = 0;
+      this.boopCrossEye = 0;
+      this.dizzyUntil = -1e4;
+      this.dizzyAmount = 0;
+      this.petEnergy = 0;
+      this.squintAmount = 0;
+      this.chinScratchEnergy = 0;
+      this.chinAmount = 0;
+      this.tailYowlStartAt = -1e4;
+      this.tailYowlAmount = 0;
+      this.tailYowlWidth = 1;
+      this.wakeAction(now);
+    }
+    /** AI Companion trigger: playful single tail pat on Enter/Space. */
+    triggerTailPatDemo() {
+      const vk = 13;
+      this.onKeyDown(vk, false);
+      window.setTimeout(() => this.onKeyUp(vk), 170);
+    }
+    startIdleVignette(kind, dur, side = Math.random() < 0.5 ? -1 : 1) {
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.isCross = false;
+      this.annoy = 0;
+      this.curiousUntil = -1e4;
+      this.boopUntil = -1e4;
+      this.chinScratchEnergy = 0;
+      this.dozeJoltFired = false;
+      this.groomSparkleSpawned = false;
+      this.kneadPhase = 0;
+      this.idleAct = { kind, t0: now, dur, side };
+      this.nextIdleActAt = now + dur + 3600 + Math.random() * 4e3;
+      this.wakeAction(now);
+    }
+    /** Interactive demo trigger: pre-sleep nodding off ("点头钓鱼") with sudden wake-up jolt! */
+    triggerDozeDemo() {
+      this.startIdleVignette("doze", 3500);
+    }
+    /** Interactive demo trigger: big cozy feline yawn ("打哈欠") with round pink mouth & tongue! */
+    triggerYawnDemo() {
+      this.startIdleVignette("yawn", 2500);
+    }
+    /** Interactive demo trigger: big satisfying keyboard stretch ("伸懒腰")! */
+    triggerStretchDemo() {
+      this.startIdleVignette("stretch", 2700);
+    }
+    /** Interactive demo trigger: lick paw + wipe face & press ear ("舔爪洗脸")! */
+    triggerGroomDemo() {
+      this.startIdleVignette("groom", 3400);
+    }
+    /** Interactive demo trigger: rhythmic alternating paw kneading ("键盘踩奶")! */
+    triggerKneadDemo() {
+      this.startIdleVignette("knead", 4e3);
+    }
+    /** Interactive demo trigger: lifted by the scruff with dangling swinging paws + bouncy landing! */
+    triggerScruffDemo(durationMs = 2600) {
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.isCross = false;
+      this.annoy = 0;
+      this.idleAct = null;
+      this.curiousUntil = -1e4;
+      this.scruffDemoUntil = now + durationMs;
+      this.scruffSpring.kick(2.8);
+      this.scruffSwingSpring.kick(4.2);
+      this.wakeAction(now);
+    }
+    /** Interactive dizzy trigger: spinning spiral eyes + orbiting golden stars + wobbly head! */
+    triggerDizzyDemo(durationMs = 3800) {
+      if (this.catBreed === "dafeiyu" || this.privacyMode) return;
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.isCross = false;
+      this.annoy = 0;
+      this.idleAct = null;
+      this.curiousUntil = -1e4;
+      this.boopUntil = -1e4;
+      this.boopAmount = 0;
+      this.boopCrossEye = 0;
+      this.petEnergy = 0;
+      this.squintAmount = 0;
+      this.chinScratchEnergy = 0;
+      this.chinAmount = 0;
+      this.yawnAmount = 0;
+      this.tailYowlStartAt = -1e4;
+      this.tailYowlAmount = 0;
+      this.tailYowlWidth = 1;
+      this.stretchAmount = 0;
+      this.groomAmount = 0;
+      this.kneadAmount = 0;
+      this.resetPetStrokes();
+      this.dizzyUntil = Math.max(this.dizzyUntil, now + durationMs);
+      this.headTiltSpring.kick((Math.random() < 0.5 ? -1 : 1) * 1.45);
+      this.earTwitchLeft = 1;
+      this.earTwitchRight = 1;
+      if (now - this.lastDizzySfxAt > 2400) {
+        this.lastDizzySfxAt = now;
+        catAudio.playDizzy();
+      }
+      this.wakeAction(now);
+    }
+    /** Interactive demo trigger: nose boop -> adorable cross-eyed stare + tiny kitten sneeze! */
+    triggerBoopDemo() {
+      if (this.privacyMode) return;
+      if (this.catBreed === "dafeiyu") {
+        this.triggerHappyDemo(1200);
+        this.squashSpring.kick(-1.3);
+        return;
+      }
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.isCross = false;
+      this.annoy = 0;
+      this.idleAct = null;
+      this.curiousUntil = -1e4;
+      this.petEnergy = 0;
+      this.squintAmount = 0;
+      this.chinScratchEnergy = 0;
+      this.chinAmount = 0;
+      this.dizzyUntil = -1e4;
+      this.dizzyAmount = 0;
+      this.yawnAmount = 0;
+      this.tailYowlStartAt = -1e4;
+      this.tailYowlAmount = 0;
+      this.tailYowlWidth = 1;
+      this.stretchAmount = 0;
+      this.groomAmount = 0;
+      this.kneadAmount = 0;
+      this.resetPetStrokes();
+      this.boopStartAt = now;
+      this.boopUntil = now + 1650;
+      this.boopSneezeFired = false;
+      this.squashSpring.kick(-1.5);
+      this.headTiltSpring.kick((Math.random() < 0.5 ? -1 : 1) * 1.15);
+      this.earTwitchLeft = 1;
+      this.earTwitchRight = 1;
+      catAudio.playBoopSneeze();
+      this.wakeAction(now);
+    }
+    /** Interactive demo trigger: blissful chin scratch with lifted chin, hearts & warm deeper purr! */
+    triggerChinScratchDemo(durationMs = 2800) {
+      if (this.privacyMode) return;
+      if (this.catBreed === "dafeiyu") {
+        this.triggerHappyDemo(durationMs);
+        return;
+      }
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.isCross = false;
+      this.annoy = 0;
+      this.idleAct = null;
+      this.curiousUntil = -1e4;
+      this.chinScratchEnergy = Math.max(this.chinScratchEnergy, Math.min(3.5, 0.9 + durationMs / 1100));
+      this.nextHeartAt = Math.min(this.nextHeartAt, now + 80);
+      this.wakeAction(now);
+    }
+    /** Interactive demo trigger: poke tail -> instant recoil tuck + suspicious side-eye (3x within 6s = grumpy!) */
+    triggerTailPokeDemo() {
+      if (this.catBreed === "dafeiyu" || this.privacyMode) return;
+      const now = performance.now();
+      this.wakeCat(now, "gentle");
+      this.wakeAt = -1e4;
+      this.idleAct = null;
+      this.curiousUntil = -1e4;
+      this.tailPokeTimes = this.tailPokeTimes.filter((t2) => now - t2 < 6e3);
+      if (this.tailPokeTimes.length === 0 || this.tailRecoilSpring.x < 0.25) {
+        this.tailLastPokePts = this.liveTailCurvePts.map((p) => ({ x: p.x, y: p.y }));
+      }
+      this.tailLastPokeAt = now;
+      this.tailPokeTimes.push(now);
+      this.tailRecoilSpring.kick(5.2);
+      this.tailGlanceUntil = now + 1550;
+      this.earTwitchRight = 1;
+      this.squashSpring.kick(-0.9);
+      const tip = this.liveTailCurvePts[this.liveTailCurvePts.length - 1] ?? {
+        x: this.catCenterX + 110,
+        y: this.catBaseY - 40
+      };
+      this.fxParticles.push({
+        kind: "sparkle",
+        x: tip.x,
+        y: tip.y - 8,
+        vx: 14,
+        vy: -26,
+        size: 10,
+        createdAt: now,
+        lifetime: 420
+      });
+      if (this.tailPokeTimes.length >= 3) {
+        this.tailPokeTimes = [];
+        this.tailYowlStartAt = now;
+        catAudio.playTailFlick(true, () => {
+          const ts = performance.now();
+          this.tailYowlStartAt = ts;
+          this.wakeAction(ts);
+        });
+        this.triggerCrossDemo();
+      } else {
+        catAudio.playTailFlick(false);
+      }
+      this.wakeAction(now);
+    }
+    // ---- Flexible spine coordinate system (exact match to measured 0.3s -> 2.2s shear!) ----
+    spinePoint(t2, breath) {
+      const u = Math.max(0, Math.min(1, 1 - t2));
+      const shearCurve = u * u * (3 - 2 * u);
+      const leanAmp = this.keyboardLayout === "108" ? 76 : this.keyboardLayout === "98" ? 62 : 46;
+      const scruffSwingX = this.scruffAmount * this.scruffSwing * 30 * Math.pow(Math.max(0, t2 - 0.14), 1.3);
+      const peekCalm = 1 - Math.max(0, Math.min(1, this.peekAmount));
+      const leanX = (this.spineLean * leanAmp + this.typingSway * 25 + this.strikeRock * 10) * shearCurve * peekCalm + scruffSwingX;
+      const swayDipY = Math.abs(this.typingSway) * 4 * shearCurve;
+      const sleepSinkY = this.sleepAmount * 16.5 * shearCurve;
+      const squashDipY = this.squashSpring.x * 6.5 * shearCurve;
+      const dozeDropY = this.dozeNod * 15.5 * shearCurve;
+      const yawnLiftY = -(this.yawnAmount * 6.5 + this.tailYowlAmount * 3.8) * shearCurve;
+      const chinLiftY = -this.chinAmount * 7.5 * shearCurve;
+      const stretchCurveY = this.stretchAmount * (-9.5 * shearCurve + 8.5 * Math.sin(t2 * Math.PI));
+      const scruffLiftY = Math.min(1, this.scruffAmount) * (-14 + (t2 - 0.18) * 16);
+      const hunchY = (this.typingHunch * 13 + this.bodyBob * 3.2 + breath) * shearCurve + swayDipY + sleepSinkY + squashDipY + dozeDropY + yawnLiftY + chinLiftY + stretchCurveY + scruffLiftY;
+      const leanDropY = Math.abs(this.spineLean) * 6 * shearCurve;
+      return {
+        x: this.catCenterX + leanX,
+        y: this.catTopY + t2 * this.catHeight + hunchY + leanDropY
+      };
+    }
+    getLiveShoulder(paw, breath) {
+      const sp = this.spinePoint(paw.shoulderNormY, breath);
+      return {
+        x: sp.x + paw.shoulderHalfX,
+        y: sp.y
+      };
+    }
+    getLiveCurledPawPos(paw, breath) {
+      const sp = this.spinePoint(0.84, breath);
+      const bob = Math.sin(this.elapsed * 12 + (paw.side === "left" ? 0 : Math.PI)) * (1.5 + this.typingEnergy * 2);
+      const xOff = paw.side === "left" ? -24 : 24;
+      return {
+        x: sp.x + xOff,
+        y: sp.y + bob
+      };
+    }
+    // ---- Input event handlers ----
+    onKeyDown(vk, repeat, fromDirectClick = false) {
+      if (this.privacyMode) {
+        if (!repeat) this.onPrivacyTyping();
+        return;
+      }
+      const now = performance.now();
+      const spec = resolveKeyByVk(vk, this.keyboardLayout);
+      if (!spec) return;
+      if (fromDirectClick && !repeat) {
+        this.lastMouseMoveAt = -1e4;
+        this.mouseLeftDown = false;
+      }
+      this.wakeCat(now, repeat ? "gentle" : "abrupt");
+      const anim = this.keyAnims.get(spec.id);
+      if (anim) {
+        anim.pressed = true;
+        anim.pressAmount = 1;
+        anim.lastHitAt = now;
+      }
+      if (repeat) {
+        this.lastAnyKeyAt = now;
+        const held = this.heldKeys.get(vk);
+        if (held) held.at = now;
+        if (this.catTail.heldVks.has(vk)) {
+          this.catTailHeldAt.set(vk, now);
+        }
+        return;
+      }
+      const prevAnyKeyAt = this.lastAnyKeyAt;
+      this.lastAnyKeyAt = now;
+      this.recentKeyTimes.push(now);
+      if (this.recentKeyTimes.length > 26) this.recentKeyTimes.shift();
+      let burstCount = 0;
+      for (let i = this.recentKeyTimes.length - 1; i >= 0; i--) {
+        if (now - this.recentKeyTimes[i] <= 180) burstCount++;
+        else break;
+      }
+      if (burstCount >= 4) {
+        this.pokeAnnoy(0.32, now);
+      }
+      this.bodyBob = Math.min(1.15, this.bodyBob + 0.65);
+      this.kbBounce = Math.min(1, this.kbBounce + 0.45);
+      this.squashSpring.kick(1.85);
+      const activelyMousing = this.mouseLeftDown || this.mouseRightDown || now - this.lastMouseMoveAt < 320;
+      const rawKeyPt = this.getKeyWorldCenter(spec);
+      this.nameTag2d.onTypingImpulse(rawKeyPt.x < this.kbCenterX ? -1 : 1);
+      const useTail = this.shouldUseTailForKey(spec, rawKeyPt, activelyMousing, prevAnyKeyAt, now);
+      if (this.catBreed === "dafeiyu") {
+        const dafeiyuLayout = this.buildDaFeiYuLayout();
+        const dafeiyuMouseBusy = dafeiyuLayout.mouseLeft || dafeiyuLayout.mouseRight || now - dafeiyuLayout.mouseActiveAt < 900;
+        const dafeiyuUseTail = useTail || this.shouldUseTailForKey(spec, rawKeyPt, dafeiyuMouseBusy, prevAnyKeyAt, now);
+        const pt = dafeiyuUseTail ? this.getTailTargetPoint(spec) : rawKeyPt;
+        this.dafeiyu.onKeyDown(vk, pt, dafeiyuLayout, repeat, dafeiyuUseTail);
+        if (this.showKeyBubbles) {
+          const label = formatBubbleForVk(vk, spec);
+          if (label) {
+            this.spawnBubble(label, spec.id === "space", pt.x, now);
+          }
+        }
+        return;
+      }
+      if (Math.random() < 0.16) {
+        if (Math.random() < 0.5) this.earTwitchLeft = 1;
+        else this.earTwitchRight = 1;
+      }
+      const layout = getKeyboardLayout(this.keyboardLayout);
+      const isCatFacing = this.keyboardOrientation === "cat";
+      const keyColCenter = spec.uStart + spec.uWidth * 0.5;
+      const screenKeyCol = isCatFacing ? layout.totalUnits - keyColCenter : keyColCenter;
+      const midCol = layout.totalUnits * 0.5;
+      const keyBias = Math.max(-1, Math.min(1, (screenKeyCol - midCol) / (layout.totalUnits * 0.34)));
+      this.lastKeyBias = keyBias;
+      this.typingGroovePhase += 1.22;
+      let targetPoint = rawKeyPt;
+      let chosen;
+      if (useTail) {
+        const clampedTailPt = this.getTailTargetPoint(spec);
+        if (!this.catTail.active && this.catTail.reach < 0.08) {
+          const hipRight = this.spinePoint(0.84, 0);
+          this.catTail.tipX = hipRight.x + 126;
+          this.catTail.tipY = hipRight.y - 37;
+        }
+        this.catTail.active = true;
+        this.catTail.heldVks.add(vk);
+        this.catTailHeldAt.set(vk, now);
+        this.catTail.targetX = clampedTailPt.x;
+        this.catTail.targetY = clampedTailPt.y;
+        const sinceLastPat = now - this.catTail.patAt;
+        this.catTail.patAt = now;
+        if (sinceLastPat >= TAIL_PAT_WINDUP_GAP_MS) this.catTail.tapAt = now;
+        this.catTail.impactSquash = 1;
+        const tailSideSign = clampedTailPt.x >= this.catCenterX ? 1 : -1;
+        this.strikeRockVel += tailSideSign * (0.95 + this.typingEnergy * 0.65);
+        this.squashSpring.kick(0.95);
+        this.headTiltSpring.kick(tailSideSign * 0.32);
+        if (!activelyMousing) {
+          this.typingSwayVel += (keyBias * 1.15 + Math.cos(this.typingGroovePhase) * 0.75) * (0.85 + this.typingEnergy * 0.35);
+        }
+        if (this.showKeyBubbles) {
+          const label = formatBubbleForVk(vk, spec);
+          if (label) {
+            this.spawnBubble(label, spec.id === "space", clampedTailPt.x, now);
+          }
+        }
+        return;
+      }
+      const splitCol = this.keyboardLayout === "108" ? isCatFacing ? 12.2 : 8.4 : this.keyboardLayout === "98" ? isCatFacing ? 10.6 : 8 : 7.5;
+      if (spec.id === "space") {
+        if (activelyMousing) {
+          chosen = this.rightPaw;
+        } else {
+          this.lastSpacePaw = this.lastSpacePaw === "left" ? "right" : "left";
+          chosen = this.lastSpacePaw === "left" ? this.leftPaw : this.rightPaw;
+        }
+        const spaceU = isCatFacing ? chosen.side === "left" ? spec.uStart + spec.uWidth * 0.68 : spec.uStart + spec.uWidth * 0.32 : chosen.side === "left" ? spec.uStart + spec.uWidth * 0.32 : spec.uStart + spec.uWidth * 0.68;
+        const rY = spec.rowY ?? spec.row;
+        targetPoint = this.projectKeyboardPoint(spaceU, rY + 0.5);
+      } else if (activelyMousing) {
+        chosen = this.rightPaw;
+      } else if (screenKeyCol < splitCol) {
+        chosen = this.leftPaw;
+      } else {
+        chosen = this.rightPaw;
+      }
+      const sideSign = chosen.side === "left" ? -1 : 1;
+      this.strikeRockVel += sideSign * (1.75 + this.typingEnergy * 1.25);
+      this.headTiltSpring.kick(sideSign * 0.42);
+      if (!activelyMousing) {
+        this.typingSwayVel += (keyBias * 2.1 + Math.cos(this.typingGroovePhase) * 1.65) * (0.9 + this.typingEnergy * 0.45);
+      }
+      const prevShoulder = this.getLiveShoulder(chosen, 0);
+      if (chosen.mode === "poke" && Math.hypot(targetPoint.x - chosen.pos.x, targetPoint.y - chosen.pos.y) > 22) {
+        chosen.smears.push({
+          sx: prevShoulder.x,
+          sy: prevShoulder.y,
+          px: chosen.pos.x,
+          py: chosen.pos.y,
+          alpha: 0.28
+        });
+        if (chosen.smears.length > 3) chosen.smears.shift();
+      }
+      if (chosen.mode === "curled" || chosen.mode === "idle") {
+        const startPt = this.getLiveCurledPawPos(chosen, 0);
+        chosen.pos = { x: startPt.x, y: startPt.y };
+        chosen.vel = { x: 0, y: 0 };
+      }
+      const clampedTarget = this.clampToKeyboardSurface(targetPoint);
+      chosen.mode = "poke";
+      chosen.target = clampedTarget;
+      chosen.pokeTime = 0;
+      chosen.impactSquash = 0.85;
+      chosen.lastActiveAt = now;
+      this.heldKeys.set(vk, {
+        side: chosen.side,
+        specId: spec.id,
+        x: clampedTarget.x,
+        y: clampedTarget.y,
+        at: now
+      });
+      const other = chosen.side === "left" ? this.rightPaw : this.leftPaw;
+      if (other.mode === "idle" && !activelyMousing) {
+        other.mode = "curled";
+        other.lastActiveAt = now;
+      }
+      if (this.showKeyBubbles) {
+        const label = formatBubbleForVk(vk, spec);
+        if (label) {
+          this.spawnBubble(label, spec.id === "space", targetPoint.x, now);
+        }
+      }
+    }
+    onKeyUp(vk) {
+      this.dafeiyu.onKeyUp(vk);
+      this.heldKeys.delete(vk);
+      if (this.catTail.heldVks.has(vk)) {
+        this.catTail.heldVks.delete(vk);
+        this.catTailHeldAt.delete(vk);
+        if (this.catTail.heldVks.size === 0) {
+          this.catTail.releaseAt = performance.now();
+        }
+      }
+      if (this.privacyMode) return;
+      const spec = resolveKeyByVk(vk, this.keyboardLayout);
+      if (!spec) return;
+      this.wakeAction();
+      let stillHeldSameSpec = false;
+      for (const h of this.heldKeys.values()) {
+        if (h.specId === spec.id) {
+          stillHeldSameSpec = true;
+          break;
+        }
+      }
+      if (!stillHeldSameSpec) {
+        const anim = this.keyAnims.get(spec.id);
+        if (anim) anim.pressed = false;
+      }
+    }
+    onGlobalMouseMove(nx, ny) {
+      const now = performance.now();
+      const moveDelta = Math.hypot(nx - this.lastMouseNX, ny - this.lastMouseNY);
+      if (!this.embedded) {
+        this.hasGlobalScreenCursor = true;
+      }
+      const jitterThreshold = this.asleep || this.sleepAmount > 0.35 ? 6e-3 : 28e-4;
+      if (moveDelta < jitterThreshold) {
+        return;
+      }
+      this.lastMouseNX = nx;
+      this.lastMouseNY = ny;
+      this.lastCursorEyeAt = now;
+      if (!this.mouseVisible && !this.tabletActive) {
+        if (!(this.asleep && this.sleepAmount > 0.92)) {
+          this.wakeAmbient(now);
+        }
+        return;
+      }
+      const typingNow = now - this.lastAnyKeyAt < 500 || this.heldKeys.size > 0;
+      if (typingNow && moveDelta < 0.015) {
+        return;
+      }
+      this.wakeCat(now, "abrupt", false);
+      if (!this.embedded) {
+        this.recordPointerSpeed(nx, ny, now);
+      }
+      if (this.pad.enabled && !this.tabletActive) {
+        this.pad.onPointerMove(nx, ny, now);
+      }
+      this.mouseTargetOffsetX = (nx - 0.5) * (this.catBreed === "dafeiyu" ? 14 : 20);
+      this.mouseTargetOffsetY = (ny - 0.5) * (this.catBreed === "dafeiyu" ? 11 : 18);
+      this.tabletTargetPenX = (Math.max(0, Math.min(1, nx)) - 0.5) * 2;
+      this.tabletTargetPenY = (Math.max(0, Math.min(1, ny)) - 0.5) * 2;
+      this.lastMouseMoveAt = now;
+      this.leftPaw.mode = "mouse";
+      this.leftPaw.lastActiveAt = now;
+    }
+    getMouseButtonColors() {
+      const primary = this.customSkin ? this.customSkin.accentColor : this.catBreed === "dafeiyu" ? "#5cc8ff" : this.catBreed === "ragdoll" ? "#7ac7ff" : "#d4f044";
+      const scroll = this.customSkin ? this.customSkin.accentSideColor : this.catBreed === "dafeiyu" ? "#2563eb" : this.catBreed === "ragdoll" ? "#4690d8" : "#92ba12";
+      const isWarmAccent = /^#(f[a-f0-9][89a-c]|ff[789a-c]|e[89a-f][789a])/i.test(primary);
+      const rightColor = isWarmAccent ? "#58c7ff" : "#ff7b3b";
+      return { left: primary, right: rightColor, middle: scroll };
+    }
+    spawnMouseBadge(button, now) {
+      if (this.pad.enabled && !this.tabletActive) return;
+      if (!this.showKeyBubbles) return;
+      const colors = this.getMouseButtonColors();
+      const label = button === "left" ? "LMB" : button === "right" ? "RMB" : "MMB";
+      const color = button === "left" ? colors.left : button === "right" ? colors.right : colors.middle;
+      const mx = this.mouseBaseX + this.mouseOffsetX;
+      const my = this.mouseBaseY + this.mouseOffsetY;
+      const sideShift = button === "left" ? 10 : button === "right" ? -10 : 0;
+      if (this.mouseBadges.length >= 2) {
+        this.mouseBadges.shift();
+      }
+      this.mouseBadges.push({
+        id: this.nextBubbleId++,
+        label,
+        color,
+        x: Math.max(24, mx + sideShift),
+        y: my - 30,
+        createdAt: now,
+        lifetime: 560
+      });
+    }
+    onMouseDown(button, point) {
+      if (!this.mouseVisible && !this.tabletActive) return;
+      if (this.pad.enabled && !this.tabletActive) this.pad.press(point);
+      const now = performance.now();
+      this.wakeCat(now, "abrupt");
+      this.squashSpring.kick(1.2);
+      if (button === "left") {
+        this.mouseLeftDown = true;
+        this.mouseDownAt.left = now;
+        this.mouseLeftPress = 1;
+        this.spawnMouseBadge("left", now);
+      } else if (button === "right") {
+        this.mouseRightDown = true;
+        this.mouseDownAt.right = now;
+        this.mouseRightPress = 1;
+        this.spawnMouseBadge("right", now);
+      } else if (button === "middle") {
+        this.mouseMiddleDown = true;
+        this.mouseDownAt.middle = now;
+        this.mouseMiddlePress = 1;
+        this.spawnMouseBadge("middle", now);
+      }
+      this.lastMouseMoveAt = now;
+      this.lastMouseClickAt = now;
+      this.dafeiyu.resetLeftHandForMouse();
+      this.dafeiyu.onMouseAction(now);
+      this.leftPaw.mode = "mouse";
+      this.leftPaw.impactSquash = 0.72;
+      this.leftPaw.lastActiveAt = now;
+    }
+    onMouseUp(button) {
+      if (!this.mouseVisible && !this.tabletActive) return;
+      this.wakeAction();
+      if (button === "left") {
+        this.mouseLeftDown = false;
+        this.mouseDownAt.left = 0;
+      } else if (button === "right") {
+        this.mouseRightDown = false;
+        this.mouseDownAt.right = 0;
+      } else if (button === "middle") {
+        this.mouseMiddleDown = false;
+        this.mouseDownAt.middle = 0;
+      }
+    }
+    onMouseWheel(delta = 0) {
+      if (!this.mouseVisible && !this.tabletActive) return;
+      const now = performance.now();
+      if (this.pad.enabled && !this.tabletActive && delta !== 0) {
+        this.pad.onScroll(delta, now);
+      }
+      this.wakeCat(now, "abrupt");
+      this.mouseScrollFlash = 1;
+      this.lastMouseMoveAt = now;
+      this.lastMouseClickAt = now;
+      this.dafeiyu.resetLeftHandForMouse();
+      this.dafeiyu.onMouseAction(now);
+      this.leftPaw.mode = "mouse";
+      this.leftPaw.lastActiveAt = now;
+    }
+    resetPetStrokes() {
+      this.lastPetCursorX = null;
+      this.lastPetCursorY = null;
+      this.petAnchorX = null;
+      this.petAnchorY = null;
+      this.petStrokeDirX = 0;
+      this.petStrokeDirY = 0;
+      this.petStrokeTravel = 0;
+      this.petReverseTravel = 0;
+      this.petStrokeCount = 0;
+    }
+    isCursorNearDafeiyuPeekHead(relX, relY) {
+      if (this.catBreed !== "dafeiyu" || this.peekAmount <= 0.35) return false;
+      const { tx, ty, rot, pivotX, pivotY } = this.peekTransform;
+      if (this.embedded) {
+        const lx2 = relX * this.logicalW;
+        const ly2 = relY * this.logicalH;
+        if (this.hitTestCatZoneLogical(lx2, ly2) !== "head") return false;
+        const { offsetX, offsetY, uniformScale } = this.getViewportTransform();
+        const s = Math.max(1e-3, uniformScale);
+        const leftEdge = -offsetX / s;
+        const rightEdge = (this.canvas.width - offsetX) / s;
+        const topEdge = -offsetY / s;
+        const bottomEdge = (this.canvas.height - offsetY) / s;
+        const dx2 = lx2 - pivotX;
+        const dy2 = ly2 - pivotY;
+        const cos2 = Math.cos(rot);
+        const sin2 = Math.sin(rot);
+        const vx = pivotX + tx + dx2 * cos2 - dy2 * sin2;
+        const vy = pivotY + ty + dx2 * sin2 + dy2 * cos2;
+        return vx >= leftEdge && vx <= rightEdge && vy >= topEdge && vy <= bottomEdge;
+      }
+      if (relX < 0 || relX > 1 || relY < 0 || relY > 1) return false;
+      const rawX = relX * this.logicalW;
+      const rawY = relY * this.logicalH;
+      const dx = rawX - (pivotX + tx);
+      const dy = rawY - (pivotY + ty);
+      const cos = Math.cos(-rot);
+      const sin = Math.sin(-rot);
+      const lx = pivotX + dx * cos - dy * sin;
+      const ly = pivotY + dx * sin + dy * cos;
+      return this.hitTestCatZoneLogical(lx, ly) === "head";
+    }
+    onWindowCursor(relX, relY, overCat, input = "pointer") {
+      const now = performance.now();
+      const cursorDelta = Math.hypot(relX - this.cursorRelX, relY - this.cursorRelY);
+      const hasPointerPosition = input === "pointer";
+      const effectiveOverCat = overCat || hasPointerPosition && this.isCursorNearDafeiyuPeekHead(relX, relY);
+      if (relX !== this.cursorRelX || relY !== this.cursorRelY || effectiveOverCat !== this.cursorOverCat || hasPointerPosition !== this.hasPointerPosition) {
+        if (!(this.asleep && this.sleepAmount > 0.92 && !effectiveOverCat)) {
+          this.wakeAmbient(now);
+        }
+        if (cursorDelta > 15e-4) {
+          this.lastCursorEyeAt = now;
+        }
+      }
+      this.hasPointerPosition = hasPointerPosition;
+      this.cursorRelX = relX;
+      this.cursorRelY = relY;
+      this.cursorOverCat = effectiveOverCat;
+      if (effectiveOverCat && !this.mouseLeftDown && !this.mouseRightDown && now >= this.boopUntil) {
+        const now2 = performance.now();
+        const px = relX * this.logicalW;
+        const py = relY * this.logicalH;
+        if (this.lastPetCursorX !== null && this.lastPetCursorY !== null) {
+          const dx = px - this.lastPetCursorX;
+          const dy = py - this.lastPetCursorY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1.5 && dist < 80) {
+            this.lastPetMoveAt = now2;
+            const MIN_STROKE_PX = 14;
+            const REQUIRED_STROKES = 2;
+            if (this.petAnchorX === null || this.petAnchorY === null) {
+              this.petAnchorX = this.lastPetCursorX;
+              this.petAnchorY = this.lastPetCursorY;
+            }
+            if (this.petStrokeDirX === 0 && this.petStrokeDirY === 0) {
+              const vx = px - this.petAnchorX;
+              const vy = py - this.petAnchorY;
+              const segLen = Math.hypot(vx, vy);
+              if (segLen >= MIN_STROKE_PX) {
+                this.petStrokeDirX = vx / segLen;
+                this.petStrokeDirY = vy / segLen;
+                this.petStrokeTravel = segLen;
+                this.petReverseTravel = 0;
+              }
+            } else {
+              const ux = dx / dist;
+              const uy = dy / dist;
+              const dot = ux * this.petStrokeDirX + uy * this.petStrokeDirY;
+              if (dot >= 0.35) {
+                this.petStrokeTravel += dist;
+                this.petReverseTravel = Math.max(0, this.petReverseTravel - dist * 0.5);
+              } else {
+                this.petReverseTravel += dist;
+                if (this.petStrokeTravel >= MIN_STROKE_PX && this.petReverseTravel >= MIN_STROKE_PX) {
+                  this.petStrokeCount += 1;
+                  this.petStrokeDirX = ux;
+                  this.petStrokeDirY = uy;
+                  this.petStrokeTravel = this.petReverseTravel;
+                  this.petReverseTravel = 0;
+                  this.petAnchorX = this.lastPetCursorX;
+                  this.petAnchorY = this.lastPetCursorY;
+                }
+              }
+            }
+            if (this.petStrokeCount >= REQUIRED_STROKES) {
+              const zone = this.hitTestCatZoneLogical(px, py);
+              if (zone === "chin") {
+                this.chinScratchEnergy = Math.min(1.4, this.chinScratchEnergy + dist * 0.018);
+                this.nextHeartAt = Math.min(this.nextHeartAt, now2 + 180);
+                this.onInteractionSync?.({ kind: "pet", zone: "chin" });
+              } else {
+                this.petEnergy = Math.min(1, this.petEnergy + dist * 0.015);
+                if (this.petEnergy > 0.55) {
+                  this.hadHeartyPet = true;
+                }
+                this.onInteractionSync?.({ kind: "pet", zone: "head" });
+              }
+              this.wakeCat(now2, "gentle");
+              this.wakeAt = -1e4;
+              this.isCross = false;
+              this.annoy = 0;
+            }
+          }
+        } else {
+          this.petAnchorX = px;
+          this.petAnchorY = py;
+        }
+        this.lastPetCursorX = px;
+        this.lastPetCursorY = py;
+      } else {
+        this.resetPetStrokes();
+      }
+    }
+    // ---- Keyboard projection ----
+    projectKeyboardPoint(uCol, rowPos) {
+      const layout = getKeyboardLayout(this.keyboardLayout);
+      const isCatFacing = this.keyboardOrientation === "cat";
+      const screenU = isCatFacing ? layout.totalUnits - uCol : uCol;
+      const screenRow = isCatFacing ? layout.totalRows - rowPos : rowPos;
+      const padX = 7;
+      const padY = 6;
+      const innerW = this.kbWidth - padX * 2;
+      const innerH = this.kbHeight - padY * 2;
+      const localX = -innerW / 2 + screenU / layout.totalUnits * innerW;
+      const localY = -innerH / 2 + screenRow / layout.totalRows * innerH;
+      const depthFactor = 0.94 + screenRow / layout.totalRows * 0.09;
+      const px = localX * depthFactor;
+      const py = localY;
+      const cos = Math.cos(this.kbTiltRad);
+      const sin = Math.sin(this.kbTiltRad);
+      return {
+        x: this.kbCenterX + px * cos - py * sin,
+        y: this.kbCenterY + px * sin + py * cos
+      };
+    }
+    getKeyWorldCenter(spec) {
+      const layout = getKeyboardLayout(this.keyboardLayout);
+      const isCatFacing = this.keyboardOrientation === "cat";
+      const uClamped = Math.max(0.65, Math.min(layout.totalUnits - 0.65, spec.uStart + spec.uWidth * 0.5));
+      const rY = spec.rowY ?? spec.row;
+      const rSpan = spec.rowSpan ?? 1;
+      let rowPos = rY + rSpan * 0.5;
+      if (isCatFacing && rY <= 0.1) {
+        rowPos = rY + 0.68;
+      } else if (!isCatFacing && rY + rSpan >= layout.totalRows - 0.1) {
+        rowPos = rY + rSpan - (rSpan < 1 ? rSpan / 2 : 0.68);
+      }
+      return this.projectKeyboardPoint(uClamped, rowPos);
+    }
+    clampToKeyboardSurface(pt) {
+      const dx = pt.x - this.kbCenterX;
+      const dy = pt.y - this.kbCenterY;
+      const cos = Math.cos(-this.kbTiltRad);
+      const sin = Math.sin(-this.kbTiltRad);
+      const lx = dx * cos - dy * sin;
+      const ly = dx * sin + dy * cos;
+      const maxX = this.kbWidth * 0.5 - 15;
+      const minY = -this.kbHeight * 0.5 + 8;
+      const maxY = this.kbHeight * 0.5 - 14;
+      const cx = Math.max(-maxX, Math.min(maxX, lx));
+      const cy = Math.max(minY, Math.min(maxY, ly));
+      const rcos = Math.cos(this.kbTiltRad);
+      const rsin = Math.sin(this.kbTiltRad);
+      return {
+        x: this.kbCenterX + cx * rcos - cy * rsin,
+        y: this.kbCenterY + cx * rsin + cy * rcos
+      };
+    }
+    spawnBubble(label, isSpace, keyX, now) {
+      if (this.bubbles.length >= 6) {
+        this.bubbles.shift();
+      }
+      const minX = this.keyboardLayout === "108" ? 145 : this.keyboardLayout === "98" ? 136 : 125;
+      const maxX = this.logicalW - 105;
+      const baseX = Math.max(minX, Math.min(maxX, keyX * 0.45 + this.kbCenterX * 0.55));
+      const staggerY = 258 + (this.nextBubbleId % 3 - 1) * 10 + (Math.random() - 0.5) * 6;
+      this.bubbles.push({
+        id: this.nextBubbleId++,
+        label,
+        isSpace,
+        x: baseX,
+        targetX: baseX,
+        y: 292,
+        targetY: staggerY,
+        rot: (Math.random() - 0.5) * 4.5 * Math.PI / 180,
+        createdAt: now,
+        lifetime: 940
+      });
+      this.layoutBubbles();
+    }
+    layoutBubbles() {
+      const count = this.bubbles.length;
+      if (count === 0) return;
+      const widths = this.bubbles.map((b) => b.isSpace ? 40 : Math.max(25, b.label.length * 7.5 + 14));
+      const gap = 3.5;
+      const totalW = widths.reduce((a, b) => a + b, 0) + gap * (count - 1);
+      const anchor = this.kbCenterX + 12;
+      const leftBound = this.keyboardLayout === "108" ? 140 : this.keyboardLayout === "98" ? 133 : 126;
+      const rightBound = this.logicalW - 82;
+      let cursor = Math.max(leftBound, Math.min(rightBound - totalW, anchor - totalW * 0.5));
+      for (let i = 0; i < count; i++) {
+        const w = widths[i];
+        this.bubbles[i].targetX = cursor + w * 0.5;
+        cursor += w + gap;
+      }
+    }
+    // ---- Simulation update ----
+    update(dt, now) {
+      this.elapsed += dt;
+      const MOUSE_STUCK_FALLBACK_MS = 1e4;
+      const lastMouseActivity = Math.max(this.lastMouseMoveAt, this.lastMouseClickAt);
+      if (this.mouseLeftDown && now - Math.max(lastMouseActivity, this.mouseDownAt.left) > MOUSE_STUCK_FALLBACK_MS) {
+        this.mouseLeftDown = false;
+        this.mouseDownAt.left = 0;
+      }
+      if (this.mouseRightDown && now - Math.max(lastMouseActivity, this.mouseDownAt.right) > MOUSE_STUCK_FALLBACK_MS) {
+        this.mouseRightDown = false;
+        this.mouseDownAt.right = 0;
+      }
+      if (this.mouseMiddleDown && now - Math.max(lastMouseActivity, this.mouseDownAt.middle) > MOUSE_STUCK_FALLBACK_MS) {
+        this.mouseMiddleDown = false;
+        this.mouseDownAt.middle = 0;
+      }
+      const KEY_HOLD_STALE_MS = 15e3;
+      for (const [vk, held] of this.heldKeys) {
+        if (now - held.at > KEY_HOLD_STALE_MS) {
+          this.heldKeys.delete(vk);
+          const anim = this.keyAnims.get(held.specId);
+          if (anim) anim.pressed = false;
+        }
+      }
+      for (const [vk, heldAt] of this.catTailHeldAt) {
+        if (now - heldAt > KEY_HOLD_STALE_MS) {
+          this.catTailHeldAt.delete(vk);
+          this.catTail.heldVks.delete(vk);
+          if (this.catTail.heldVks.size === 0) {
+            this.catTail.releaseAt = now;
+          }
+        }
+      }
+      if (this.petStrokeCount > 0 && now - this.lastPetMoveAt > 2200) {
+        this.resetPetStrokes();
+      }
+      const mLerp = 1 - Math.exp(-28 * dt);
+      this.mouseOffsetX += (this.mouseTargetOffsetX - this.mouseOffsetX) * mLerp;
+      this.mouseOffsetY += (this.mouseTargetOffsetY - this.mouseOffsetY) * mLerp;
+      if (!this.mouseLeftDown && this.mouseLeftPress > 0) {
+        this.mouseLeftPress = Math.max(0, this.mouseLeftPress - dt * 5.8);
+      }
+      if (!this.mouseRightDown && this.mouseRightPress > 0) {
+        this.mouseRightPress = Math.max(0, this.mouseRightPress - dt * 5.8);
+      }
+      if (!this.mouseMiddleDown && this.mouseMiddlePress > 0) {
+        this.mouseMiddlePress = Math.max(0, this.mouseMiddlePress - dt * 5.8);
+      }
+      this.mouseScrollFlash = Math.max(0, this.mouseScrollFlash - dt * 4.5);
+      this.mouseBadges = this.mouseBadges.filter((b) => now - b.createdAt < b.lifetime);
+      while (this.recentKeyTimes.length > 0 && now - this.recentKeyTimes[0] > 950) {
+        this.recentKeyTimes.shift();
+      }
+      const targetTypingEnergy = Math.min(1, this.recentKeyTimes.length / 7);
+      this.typingEnergy += (targetTypingEnergy - this.typingEnergy) * (1 - Math.exp(-9 * dt));
+      const isTypingRecently = now - this.lastAnyKeyAt < 650 || this.heldKeys.size > 0 || this.catTail.heldVks.size > 0;
+      const isCatMode = this.catBreed !== "dafeiyu";
+      const previewWanted = this.peekPreviewEdge !== "none";
+      const scruffWanted = isCatMode && !this.privacyMode && !previewWanted && (this.isDragging || now < this.scruffDemoUntil);
+      const peekWanted = previewWanted || this.peekEdge !== "none" && !scruffWanted;
+      const peekGoal = previewWanted ? 0.9 : peekWanted ? 1 : 0;
+      this.peekAmount = Math.max(0, Math.min(1.06, this.peekSpring.step(peekGoal, dt)));
+      const peekClamped = Math.min(1, this.peekAmount);
+      const peekHoverWanted = peekWanted && !this.privacyMode && this.cursorOverCat || previewWanted ? 1 : 0;
+      this.peekHover = Math.max(0, Math.min(1, this.peekHoverSpring.step(peekHoverWanted, dt)));
+      this.peekTransform = this.computePeekTransform2D();
+      const wasScruffDemo = !this.isDragging && this.scruffDemoUntil > 0 && now >= this.scruffDemoUntil;
+      if (wasScruffDemo) {
+        this.scruffDemoUntil = -1e4;
+        if (this.scruffAmount > 0.25) {
+          this.onScruffLand(now);
+        }
+      }
+      this.scruffAmount = Math.max(0, Math.min(1.12, this.scruffSpring.step(scruffWanted ? 1 : 0, dt)));
+      const scruffClamped = Math.min(1, this.scruffAmount);
+      const scruffTargetSwing = scruffWanted ? Math.max(-2, Math.min(2, -this.scruffDragVelX * 1.05 + Math.sin(this.elapsed * 3.9) * (now < this.scruffDemoUntil ? 1.05 : 0.44))) : 0;
+      this.scruffSwing = Math.max(-2.2, Math.min(2.2, this.scruffSwingSpring.step(scruffTargetSwing, dt)));
+      this.scruffDragVelX *= Math.exp(-5.5 * dt);
+      const dizzyActive = isCatMode && !this.privacyMode && now < this.dizzyUntil;
+      this.dizzyAmount += ((dizzyActive ? 1 : 0) - this.dizzyAmount) * (1 - Math.exp(-(dizzyActive ? 14 : 5.5) * dt));
+      if (this.dizzyAmount < 4e-3 && !dizzyActive) this.dizzyAmount = 0;
+      if (this.dizzyAmount > 4e-3) {
+        this.dizzyPhase = (this.dizzyPhase + dt * (7.2 + this.dizzyAmount * 3.6 + Math.abs(this.scruffSwing) * 2.1)) % (Math.PI * 2);
+        this.dizzyWobblePhase = (this.dizzyWobblePhase + dt * 4.4) % (Math.PI * 2);
+        this.dizzyStarPhase = (this.dizzyStarPhase + dt * 3.4) % (Math.PI * 2);
+      }
+      const boopActive = isCatMode && !this.privacyMode && !scruffWanted && now < this.boopUntil;
+      const boopElapsed = boopActive ? (now - this.boopStartAt) / 1e3 : -1;
+      const targetBoop = boopActive ? 1 : 0;
+      this.boopAmount += (targetBoop - this.boopAmount) * (1 - Math.exp(-(boopActive ? 18 : 8) * dt));
+      if (this.boopAmount < 4e-3 && !boopActive) this.boopAmount = 0;
+      this.boopCrossEye = boopActive && boopElapsed >= 0 && boopElapsed < 1.62 ? Math.sin(Math.min(1, boopElapsed / 0.08) * (Math.PI * 0.5)) * (1 - Math.max(0, (boopElapsed - 1.18) / 0.44)) : 0;
+      if (boopActive && boopElapsed >= 0.42 && !this.boopSneezeFired) {
+        this.boopSneezeFired = true;
+        this.squashSpring.kick(2.6);
+        const headPt = this.spinePoint(0.24, 0);
+        for (const s of [-1, 0, 1]) {
+          this.fxParticles.push({
+            kind: "sneeze",
+            x: headPt.x + this.faceTurnX * 0.7 + s * 7,
+            y: headPt.y + 14,
+            vx: s * 46 + (Math.random() - 0.5) * 14,
+            vy: 12 + Math.random() * 14,
+            size: 7.5 - Math.abs(s) * 1.4,
+            createdAt: now,
+            lifetime: 380
+          });
+        }
+      }
+      this.boopShake = boopActive && boopElapsed >= 0.42 && boopElapsed < 0.84 ? Math.sin((boopElapsed - 0.42) * 44) * 0.2 * (1 - (boopElapsed - 0.42) / 0.42) : 0;
+      this.chinScratchEnergy = Math.max(
+        0,
+        this.chinScratchEnergy - dt * (this.cursorOverCat ? 0.2 : 0.95)
+      );
+      const chinActive = isCatMode && !this.privacyMode && !this.isCross && !scruffWanted && this.chinScratchEnergy > 0.22;
+      this.chinAmount += ((chinActive ? 1 : 0) - this.chinAmount) * (1 - Math.exp(-10 * dt));
+      if (this.chinAmount < 4e-3 && !chinActive) this.chinAmount = 0;
+      if (chinActive && this.chinAmount > 0.42 && now >= this.nextHeartAt) {
+        this.nextHeartAt = now + 440 + Math.random() * 240;
+        const headPt = this.spinePoint(0.24, 0);
+        const side = Math.random() < 0.5 ? -1 : 1;
+        this.fxParticles.push({
+          kind: "heart",
+          x: headPt.x + side * (36 + Math.random() * 14),
+          y: headPt.y + 4 + Math.random() * 10,
+          vx: side * 8,
+          vy: -32 - Math.random() * 12,
+          size: 12 + Math.random() * 3,
+          createdAt: now,
+          lifetime: 1450
+        });
+      }
+      this.tailRecoil = Math.max(0, Math.min(1.2, this.tailRecoilSpring.step(0, dt)));
+      const tailGlanceNow = isCatMode && !this.privacyMode && !this.isCross && !scruffWanted && now < this.tailGlanceUntil;
+      this.tailGlanceAmount += ((tailGlanceNow ? 1 : 0) - this.tailGlanceAmount) * (1 - Math.exp(-12 * dt));
+      if (this.tailGlanceAmount < 4e-3 && !tailGlanceNow) this.tailGlanceAmount = 0;
+      const tailYowlSample = isCatMode && !this.privacyMode && !scruffWanted && !boopActive && !dizzyActive ? sampleTailYowlMouth((now - this.tailYowlStartAt) / 1e3) : { open: 0, width: 1 };
+      this.tailYowlAmount += (tailYowlSample.open - this.tailYowlAmount) * (1 - Math.exp(-38 * dt));
+      if (this.tailYowlAmount < 4e-3 && tailYowlSample.open <= 0) this.tailYowlAmount = 0;
+      this.tailYowlWidth += (tailYowlSample.width - this.tailYowlWidth) * (1 - Math.exp(-28 * dt));
+      this.updateTreatState2D(dt, now);
+      const sleepAfterMs = this.embedded ? 2e4 : 28e3;
+      const idleMs = now - this.lastInputAt;
+      const blockingSleep = scruffWanted || dizzyActive || peekWanted || boopActive || chinActive || this.treatActive || this.petEnergy >= 0.15 || this.pad.enabled && this.pad.points.length > 0 || this.idleAct !== null && ["doze", "yawn", "stretch", "groom", "knead"].includes(this.idleAct.kind);
+      if (isCatMode && !this.privacyMode && !this.asleep && !blockingSleep && idleMs > sleepAfterMs) {
+        this.asleep = true;
+        this.isCross = false;
+        this.idleAct = null;
+        this.nextZAt = now + 900;
+      }
+      const wantSleep = isCatMode && this.asleep && !this.privacyMode && !scruffWanted ? 1 : 0;
+      this.sleepAmount += (wantSleep - this.sleepAmount) * (1 - Math.exp(-(wantSleep ? 1.5 : 6.5) * dt));
+      if (this.sleepAmount < 2e-3 && !wantSleep) this.sleepAmount = 0;
+      const breathFreq = 2.1 - this.sleepAmount * 0.95;
+      this.breathPhase = (this.breathPhase + dt * breathFreq) % (Math.PI * 2);
+      const tailDriftFreq = 0.9 + this.typingEnergy * 1.4 + (this.treatActive ? 2.1 : 0);
+      this.tailDriftPhase = (this.tailDriftPhase + dt * tailDriftFreq) % (Math.PI * 2);
+      while (this.pointerSamples.length > 0 && now - this.pointerSamples[0].t > 220) {
+        this.pointerSamples.shift();
+      }
+      const pointerSpeed = this.pointerSamples.reduce((acc, s) => acc + s.dist, 0) / 0.22;
+      const canTriggerCurious = isCatMode && !this.asleep && !this.privacyMode && !this.isCross && !scruffWanted && !boopActive && !chinActive && now - this.lastAnyKeyAt > 900;
+      if (canTriggerCurious && this.pointerSamples.length >= 4 && pointerSpeed > 0.92) {
+        this.curiousUntil = Math.max(this.curiousUntil, now + 2200);
+      }
+      const curiousNow = isCatMode && !this.asleep && !this.privacyMode && !this.isCross && !scruffWanted && !boopActive && (now < this.curiousUntil || this.treatActive && (this.treatPhase === "tracking" || this.treatPhase === "approach"));
+      this.curiousAmount = Math.max(0, Math.min(1.2, this.curiousSpring.step(curiousNow ? 1 : 0, dt)));
+      const curiousClamped = Math.min(1, this.curiousAmount);
+      if (isCatMode && !this.privacyMode && !this.asleep && !scruffWanted) {
+        const cps = this.recentKeyTimes.length / 0.95;
+        if (cps > 8.5) {
+          this.pokeAnnoy((cps - 8.5) * 0.055 * dt, now);
+        } else if (this.isCross && now - this.lastAnyKeyAt < 900 && this.recentKeyTimes.length >= 4) {
+          this.lastPokeAt = now;
+        }
+        if (now - this.lastPokeAt > 2200) {
+          this.annoy = Math.max(0, this.annoy - 0.15 * dt);
+        }
+        if (!this.isCross && this.annoy >= 0.62) {
+          this.isCross = true;
+          this.crossSince = now;
+          this.crossHuffDir = this.cursorRelX >= 0.5 ? -1 : 1;
+          this.thumpPhase = 0;
+          this.curiousUntil = -1e4;
+          this.idleAct = null;
+        } else if (this.isCross && this.annoy < 0.26 && now - this.crossSince > 3200) {
+          this.isCross = false;
+        }
+      } else {
+        this.isCross = false;
+        this.annoy = Math.max(0, this.annoy - 0.35 * dt);
+      }
+      const crossTarget = this.isCross ? 1 : 0;
+      this.crossAmount = Math.max(0, Math.min(1, this.crossSpring.step(crossTarget, dt)));
+      if (this.hadHeartyPet && this.petEnergy < 0.14 && this.petEndedAt < now - 8e3) {
+        this.petEndedAt = now;
+      }
+      if (this.idleAct && now > this.idleAct.t0 + this.idleAct.dur) {
+        this.idleAct = null;
+      }
+      if (isCatMode && !this.idleAct && !this.asleep && !this.privacyMode && !scruffWanted && !peekWanted && !boopActive && !chinActive && !this.treatActive && this.petEnergy < 0.15 && !this.isCross && !curiousNow) {
+        const hour = (/* @__PURE__ */ new Date()).getHours();
+        const isLateNight = hour >= 23 || hour < 5;
+        const dozeStartMs = this.embedded ? 13500 : isLateNight ? 16e3 : 20500;
+        const yawnStartMs = this.embedded ? 1e4 : isLateNight ? 11500 : 14500;
+        if (this.hadHeartyPet && now - this.petEndedAt > 1200 && now - this.petEndedAt < 6e3) {
+          this.hadHeartyPet = false;
+          this.idleAct = { kind: "knead", t0: now, dur: 3800, side: 1 };
+          this.kneadPhase = 0;
+          this.nextIdleActAt = now + 5600;
+          this.wakeAmbient(now);
+        } else if (!this.dozeDoneThisIdle && idleMs > dozeStartMs && idleMs < sleepAfterMs - 1500) {
+          this.dozeDoneThisIdle = true;
+          this.dozeJoltFired = false;
+          this.idleAct = { kind: "doze", t0: now, dur: 3500, side: Math.random() < 0.5 ? -1 : 1 };
+          this.nextIdleActAt = now + 4800;
+          this.wakeAmbient(now);
+        } else if (!this.yawnDoneThisIdle && idleMs > yawnStartMs && idleMs < dozeStartMs) {
+          this.yawnDoneThisIdle = true;
+          this.idleAct = { kind: "yawn", t0: now, dur: 2500, side: Math.random() < 0.5 ? -1 : 1 };
+          this.nextIdleActAt = now + 4200;
+          this.wakeAmbient(now);
+        } else if (now >= this.nextIdleActAt && idleMs > 2600) {
+          const pool2 = idleMs > 7500 ? ["tilt", "ear", "slowBlink", "look", "tail", "groom", "groom", "stretch", "knead", "yawn"] : ["tilt", "tilt", "ear", "slowBlink", "look", "tail"];
+          const kind = pool2[Math.floor(Math.random() * pool2.length)];
+          const durMap = {
+            tilt: 1900,
+            ear: 460,
+            slowBlink: 1450,
+            look: 2100,
+            tail: 1100,
+            doze: 3500,
+            yawn: 2500,
+            stretch: 2700,
+            groom: 3400,
+            knead: 3800
+          };
+          this.dozeJoltFired = false;
+          this.groomSparkleSpawned = false;
+          this.kneadPhase = 0;
+          this.idleAct = {
+            kind,
+            t0: now,
+            dur: durMap[kind],
+            side: Math.random() < 0.5 ? -1 : 1
+          };
+          this.nextIdleActAt = now + durMap[kind] + 3200 + Math.random() * 4400;
+          this.wakeAmbient(now);
+        }
+      }
+      const act = this.idleAct;
+      const actU = act ? Math.max(0, Math.min(1, (now - act.t0) / act.dur)) : 0;
+      const smoothstep = (a, b, x) => {
+        const t2 = Math.max(0, Math.min(1, (x - a) / (b - a)));
+        return t2 * t2 * (3 - 2 * t2);
+      };
+      const actEnv = act ? smoothstep(0, 0.25, actU) * (1 - smoothstep(0.7, 1, actU)) : 0;
+      let targetDozeLid = 0;
+      let targetDozeNod = 0;
+      let targetYawn = 0;
+      let targetStretch = 0;
+      let targetGroom = 0;
+      let targetGroomLick = 0;
+      let targetEarPressL = 0;
+      let targetEarPressR = 0;
+      let targetKnead = 0;
+      let groomHeadBob = 0;
+      let groomHeadTilt = 0;
+      let dozeTilt = 0;
+      if (act && act.kind === "doze") {
+        if (actU < 0.54) {
+          const p = actU / 0.54;
+          const dipWave = p < 0.42 ? Math.sin(p / 0.42 * Math.PI) * 0.45 : smoothstep(0.38, 1, p);
+          targetDozeLid = Math.min(0.86, 0.25 + dipWave * 0.65);
+          targetDozeNod = dipWave;
+          dozeTilt = act.side * 0.14 * dipWave;
+        } else {
+          if (!this.dozeJoltFired) {
+            this.dozeJoltFired = true;
+            this.squashSpring.kick(-2.2);
+            this.headTiltSpring.kick(-act.side * 1.6);
+            this.earPerkSpring.kick(2.6);
+            this.earTwitchLeft = 1;
+            this.earTwitchRight = 1;
+          }
+          const post = (actU - 0.54) / 0.46;
+          targetDozeLid = post > 0.72 ? Math.sin((post - 0.72) / 0.28 * Math.PI) * 0.75 : 0;
+          targetDozeNod = -0.18 * (1 - smoothstep(0, 0.35, post));
+          dozeTilt = -act.side * 0.12 * Math.sin(Math.min(1, post / 0.55) * Math.PI);
+        }
+      } else if (act && act.kind === "yawn") {
+        targetYawn = smoothstep(0.06, 0.34, actU) * (1 - smoothstep(0.68, 0.94, actU));
+        if (actU > 0.82 && actU < 0.96) {
+          dozeTilt = Math.sin((actU - 0.82) * 58) * 0.08 * (1 - (actU - 0.82) / 0.14);
+        }
+      } else if (act && act.kind === "stretch") {
+        targetStretch = smoothstep(0.06, 0.28, actU) * (1 - smoothstep(0.74, 0.96, actU));
+      } else if (act && act.kind === "groom") {
+        targetGroom = smoothstep(0, 0.14, actU) * (1 - smoothstep(0.86, 1, actU));
+        if (actU >= 0.12 && actU < 0.44) {
+          const lp = (actU - 0.12) / 0.32 * 2;
+          const beat = Math.sin(lp % 1 * Math.PI);
+          targetGroomLick = beat;
+          groomHeadBob = beat * 0.45;
+          groomHeadTilt = act.side * 0.13;
+        } else if (actU >= 0.44 && actU < 0.84) {
+          const wp = (actU - 0.44) / 0.4 * 2;
+          const frac = wp % 1;
+          const earContact = Math.sin(smoothstep(0.18, 0.78, frac) * Math.PI);
+          if (act.side < 0) targetEarPressL = earContact;
+          else targetEarPressR = earContact;
+          groomHeadTilt = act.side * (-0.1 + Math.sin(frac * Math.PI) * 0.18);
+        } else if (actU >= 0.84 && !this.groomSparkleSpawned) {
+          this.groomSparkleSpawned = true;
+          const headPt = this.spinePoint(0.24, 0);
+          for (const k of [0, 1]) {
+            this.fxParticles.push({
+              kind: "sparkle",
+              x: headPt.x + act.side * (34 + k * 14),
+              y: headPt.y - 10 + k * 16,
+              vx: act.side * (10 + k * 6),
+              vy: -18 - k * 8,
+              size: 10 - k * 2,
+              createdAt: now,
+              lifetime: 640
+            });
+          }
+        }
+      } else if (act && act.kind === "knead") {
+        targetKnead = smoothstep(0, 0.14, actU) * (1 - smoothstep(0.84, 1, actU));
+        this.kneadPhase += dt * 4.4;
+      }
+      const vigLerp = 1 - Math.exp(-12 * dt);
+      this.dozeLidClose += (targetDozeLid - this.dozeLidClose) * vigLerp;
+      this.dozeNod += (targetDozeNod - this.dozeNod) * (1 - Math.exp(-9 * dt));
+      this.yawnAmount += (targetYawn - this.yawnAmount) * vigLerp;
+      this.stretchAmount += (targetStretch - this.stretchAmount) * (1 - Math.exp(-8 * dt));
+      this.groomAmount += (targetGroom - this.groomAmount) * vigLerp;
+      this.groomLickAmount += (targetGroomLick - this.groomLickAmount) * (1 - Math.exp(-18 * dt));
+      this.groomEarPressLeft += (targetEarPressL - this.groomEarPressLeft) * (1 - Math.exp(-16 * dt));
+      this.groomEarPressRight += (targetEarPressR - this.groomEarPressRight) * (1 - Math.exp(-16 * dt));
+      this.kneadAmount += (targetKnead - this.kneadAmount) * (1 - Math.exp(-9 * dt));
+      const peekCalm = 1 - peekClamped;
+      const targetHunch = scruffClamped > 0.1 || peekWanted ? 0 : isTypingRecently ? 0.45 + this.typingEnergy * 0.55 : curiousClamped * 0.28 + groomHeadBob * 0.52 + this.kneadAmount * 0.24;
+      this.typingHunch = Math.max(0, Math.min(1.2, this.hunchSpring.step(targetHunch * peekCalm, dt)));
+      this.squashSpring.step(
+        (this.sleepAmount * 0.35 - curiousClamped * 0.25 - this.yawnAmount * 0.3 - this.stretchAmount * 0.38 - scruffClamped * 0.28) * peekCalm,
+        dt
+      );
+      const rockAcc = -this.strikeRock * 140 - this.strikeRockVel * 14;
+      this.strikeRockVel += rockAcc * dt;
+      this.strikeRock = Math.max(-1, Math.min(1, this.strikeRock + this.strikeRockVel * dt));
+      this.bodyBob = Math.max(0, this.bodyBob - dt * 11.5);
+      this.kbBounce = Math.max(0, this.kbBounce - dt * 15);
+      const pureTypingActive = !peekWanted && isTypingRecently && this.leftPaw.mode !== "mouse";
+      if (pureTypingActive) {
+        this.typingGroovePhase += dt * (4.8 + this.typingEnergy * 5.2);
+      }
+      const grooveWave = Math.sin(this.typingGroovePhase) * (0.58 + this.typingEnergy * 0.44);
+      const kneadSway = this.kneadAmount > 0.05 ? Math.sin(this.kneadPhase) * 0.22 * this.kneadAmount : 0;
+      const targetTypingSway = peekWanted ? 0 : pureTypingActive ? Math.max(-1.1, Math.min(1.1, grooveWave * 0.72 + this.lastKeyBias * 0.55)) : this.leftPaw.mode === "mouse" && isTypingRecently ? Math.sin(this.typingGroovePhase) * 0.16 : kneadSway;
+      const swayAcc = (targetTypingSway * peekCalm - this.typingSway) * 118 - this.typingSwayVel * 12.5;
+      this.typingSwayVel += swayAcc * dt;
+      this.typingSway = Math.max(-1.2, Math.min(1.2, this.typingSway + this.typingSwayVel * dt));
+      let targetLean = 0;
+      if (!peekWanted && this.leftPaw.mode === "mouse") {
+        const mouseSweepBias = this.mouseOffsetX / 18 * 0.22;
+        targetLean = this.rightPaw.mode === "poke" ? -0.52 + mouseSweepBias : -0.96 + mouseSweepBias;
+      } else if (!peekWanted && this.catTail.reach > 0.05) {
+        const tailDir = Math.max(-1, Math.min(1, (this.catTail.tipX - this.catCenterX) / (this.kbWidth * 0.5)));
+        targetLean = tailDir * 0.14 * this.catTail.reach;
+      }
+      this.spineLean = this.spineLeanSpring.step(targetLean * peekCalm, dt);
+      const eyeRefRelX = this.catCenterX / this.logicalW;
+      const eyeRefRelY = (this.catTopY + 0.24 * this.catHeight) / this.logicalH;
+      const localDx = this.cursorRelX - eyeRefRelX;
+      const localDy = this.cursorRelY - eyeRefRelY;
+      const localGx = Math.tanh(localDx * 2.15);
+      const localGy = Math.tanh(localDy * 2.05);
+      let gx = localGx;
+      let gy = localGy;
+      if (this.eyeGazeMode === "screen" && this.hasGlobalScreenCursor && !this.embedded) {
+        const screenDx = Math.max(-1, Math.min(1, (this.lastMouseNX - 0.5) * 2));
+        const screenDy = Math.max(-1, Math.min(1, (this.lastMouseNY - 0.5) * 2));
+        const screenGx = Math.tanh(screenDx * 1.15);
+        const screenGy = Math.tanh(screenDy * (screenDy < 0 ? 0.85 : 1.05));
+        const localDist = Math.hypot(localDx, localDy);
+        const localBlend = this.cursorOverCat ? 1 : 1 - smoothstep(0.38, 0.82, localDist);
+        gx = screenGx * (1 - localBlend) + localGx * localBlend;
+        gy = screenGy * (1 - localBlend) + localGy * localBlend;
+      }
+      const wakeElapsed = (now - this.wakeAt) / 1e3;
+      const wakeShake = wakeElapsed >= 0 && wakeElapsed < 0.55 ? Math.sin(wakeElapsed * 36) * 0.18 * (1 - wakeElapsed / 0.55) : 0;
+      const fidgetTilt = act && act.kind === "tilt" ? act.side * 0.19 * actEnv : 0;
+      const curiousCock = curiousClamped * 0.16 * gx;
+      const sleepTilt = this.sleepAmount * 0.08;
+      const chinSway = this.chinAmount > 0.05 ? Math.sin(this.elapsed * 3.4) * 0.1 * this.chinAmount : 0;
+      const scruffTilt = -scruffClamped * this.scruffSwing * 0.16;
+      const dizzyPost = this.dizzyAmount * (1 - scruffClamped * 0.55);
+      const dizzySway = dizzyPost > 0.01 ? Math.sin(this.dizzyWobblePhase) * 0.21 * dizzyPost : 0;
+      const dizzyRemMs = this.dizzyUntil - now;
+      const dizzyRecoveryShake = !scruffWanted && this.dizzyAmount > 0.12 && dizzyRemMs > 0 && dizzyRemMs < 420 ? Math.sin((1 - dizzyRemMs / 420) * Math.PI * 6) * 0.24 * (dizzyRemMs / 420) : 0;
+      const treatTilt = this.treatActive && this.treatPhase === "licking" ? Math.sin(this.treatLickPhase * 0.5) * 0.1 : this.treatActive && this.treatPhase === "afterglow" ? Math.sin(this.treatLickPhase * 0.45) * 0.12 : this.treatActive ? Math.tanh((this.treatTipX - this.catCenterX) / 110) * 0.14 : 0;
+      const desiredHeadTilt = this.typingSway * 0.18 + this.typingHunch * (this.strikeRock * 0.065 - 0.02) + this.spineLean * 0.085 + fidgetTilt + curiousCock + sleepTilt + dozeTilt + groomHeadTilt + chinSway + scruffTilt + dizzySway + treatTilt;
+      this.headTilt = this.headTiltSpring.step(desiredHeadTilt, dt) + wakeShake + this.boopShake + dizzyRecoveryShake;
+      this.petEnergy = Math.max(0, this.petEnergy - dt * (this.cursorOverCat ? 0.22 : 1.15));
+      this.lastDt = dt;
+      const wantSquint = (this.petEnergy > 0.3 || this.chinAmount > 0.25 || this.kneadAmount > 0.3) && !this.isCross && !scruffWanted && !boopActive && !dizzyActive ? 1 : 0;
+      this.squintAmount += (wantSquint - this.squintAmount) * (1 - Math.exp(-12 * dt));
+      const wantPrivacy = this.privacyMode ? 1 : 0;
+      this.privacyClose += (wantPrivacy - this.privacyClose) * (1 - Math.exp(-14 * dt));
+      if (this.catBreed !== "dafeiyu" && !this.privacyMode && !scruffWanted && !dizzyActive) {
+        if (this.treatPhase === "licking") {
+          catAudio.setPurrIntensity(0.76, "normal");
+        } else if (this.chinAmount > 0.25) {
+          catAudio.setPurrIntensity(this.chinAmount, "chin");
+        } else if (this.petEnergy > 0.3 && this.squintAmount > 0.25) {
+          catAudio.setPurrIntensity(this.squintAmount, "normal");
+        } else if (this.kneadAmount > 0.25) {
+          catAudio.setPurrIntensity(this.kneadAmount * 0.72, "knead");
+        } else {
+          catAudio.setPurrIntensity(0);
+        }
+      } else {
+        catAudio.setPurrIntensity(0);
+      }
+      const earTarget = isCatMode ? 0.12 * this.typingEnergy * (1 - this.crossAmount) + 0.16 * curiousClamped + 0.14 * peekClamped * (0.4 + 0.6 * this.peekHover) * (1 - this.privacyClose) + (this.treatActive && (this.treatPhase === "tracking" || this.treatPhase === "approach") ? 0.16 : 0) - 0.2 * this.treatBlissAmt - 0.34 * this.treatImpatientAmt - 0.18 * this.squintAmount - 0.58 * this.crossAmount - 0.22 * scruffClamped - 0.28 * this.dizzyAmount - 0.26 * this.yawnAmount - 0.22 * this.stretchAmount - 0.12 * this.sleepAmount : 0;
+      this.earPerkSpring.step(earTarget, dt);
+      if (this.catBreed === "dafeiyu") {
+        this.dafeiyu.update(dt, now, this.buildDaFeiYuLayout());
+      } else {
+        if (this.gamepadActive && !this.privacyMode && !this.asleep && this.peekAmount < 0.22) {
+          const limbs = this.computeGamepad2DLimbs();
+          if (limbs.tail) {
+            if (!this.catTail.active && this.catTail.reach < 0.08) {
+              const hipRight = this.spinePoint(0.84, 0);
+              this.catTail.tipX = hipRight.x + 126;
+              this.catTail.tipY = hipRight.y - 37;
+            }
+            const switched = !this.gpTailWasActive || limbs.tailKey !== this.gpTailLastTargetKey;
+            this.catTail.active = true;
+            this.catTail.targetX = limbs.tail.x;
+            this.catTail.targetY = limbs.tail.y;
+            this.catTail.patAt = now;
+            this.catTail.releaseAt = now + 80;
+            if (switched) {
+              this.catTail.tapAt = now;
+              this.catTail.impactSquash = 1;
+            }
+            this.gpTailWasActive = true;
+            this.gpTailLastTargetKey = limbs.tailKey;
+          } else if (this.gpTailWasActive) {
+            this.gpTailWasActive = false;
+            this.gpTailLastTargetKey = "";
+            if (this.catTail.heldVks.size === 0) {
+              this.catTail.releaseAt = now;
+            }
+          }
+        } else if (this.gpTailWasActive) {
+          this.gpTailWasActive = false;
+          this.gpTailLastTargetKey = "";
+        }
+        if (this.privacyMode || this.asleep) {
+          this.catTail.active = false;
+          this.catTail.heldVks.clear();
+        }
+        const tailAge = Math.max(0, now - this.catTail.tapAt);
+        const sinceLastPat = now - this.catTail.patAt;
+        const tailPressing = this.catTail.active && (this.catTail.heldVks.size > 0 || this.gpTailWasActive || sinceLastPat < 155);
+        const sinceTailRelease = this.catTail.heldVks.size > 0 || this.gpTailWasActive ? 0 : Math.max(0, now - Math.max(this.catTail.patAt + (this.gamepadActive ? 60 : 155), this.catTail.releaseAt));
+        const releaseHoldMs = this.gamepadActive ? 130 : 460;
+        if (this.catTail.active && !tailPressing && sinceTailRelease > releaseHoldMs) {
+          this.catTail.active = false;
+        }
+        const targetReach = this.catTail.active ? 1 : 0;
+        const reachRate = this.catTail.active ? 28 : 9.5;
+        this.catTail.reach += (targetReach - this.catTail.reach) * (1 - Math.exp(-reachRate * dt));
+        if (this.catTail.reach < 2e-3 && !this.catTail.active) this.catTail.reach = 0;
+        let targetHover = 0;
+        if (this.catTail.active) {
+          if (tailAge < 75) {
+            targetHover = Math.sin(tailAge / 75 * Math.PI) * 24;
+          } else if (tailPressing) {
+            targetHover = 0;
+          } else {
+            targetHover = 13 + Math.sin(now * 0.012) * 2.2;
+          }
+        }
+        const hoverRate = tailAge < 75 ? 45 : tailPressing ? 52 : 16;
+        this.catTail.hover += (targetHover - this.catTail.hover) * (1 - Math.exp(-hoverRate * dt));
+        const tipFollow = 1 - Math.exp(-34 * dt);
+        this.catTail.tipX += (this.catTail.targetX - this.catTail.tipX) * tipFollow;
+        this.catTail.tipY += (this.catTail.targetY - this.catTail.tipY) * tipFollow;
+        this.catTail.impactSquash = Math.max(0, this.catTail.impactSquash - dt * 6.5);
+        const tailStartX = this.spinePoint(0.84, 0).x + 56;
+        const tipRel = tailStartX - 10 - this.catTail.tipX;
+        const targetCrossLeft = Math.max(0, Math.min(1, tipRel / (this.kbWidth * 0.65)));
+        this.tailCrossLeft += (targetCrossLeft - this.tailCrossLeft) * (1 - Math.exp(-TAIL_CROSS_BLEND_RATE * dt));
+        let targetThumpLift = 0;
+        let targetThumpLash = 0;
+        if (this.crossAmount > 0.08 && this.catTail.reach < 0.25) {
+          const prevPhase = this.thumpPhase;
+          this.thumpPhase += dt * 2.55;
+          const beat = Math.floor(this.thumpPhase);
+          const u = this.thumpPhase - beat;
+          const restingBeat = beat % 4 === 3;
+          if (!restingBeat) {
+            targetThumpLift = u < 0.58 ? smoothstep(0, 0.58, u) : u < 0.72 ? 1 - ((u - 0.58) / 0.14) ** 2 : 0;
+          }
+          targetThumpLash = Math.sin(this.thumpPhase * Math.PI * 0.5);
+          const slamAt = beat + 0.72;
+          if (!restingBeat && this.isCross && prevPhase < slamAt && this.thumpPhase >= slamAt) {
+            this.onTailDeskSlam(now);
+          }
+        }
+        this.thumpLift += (targetThumpLift - this.thumpLift) * (1 - Math.exp(-38 * dt));
+        this.thumpLash += (targetThumpLash - this.thumpLash) * (1 - Math.exp(-18 * dt));
+      }
+      this.deskHopY = this.deskHopSpring.step(0, dt);
+      this.headsetSpring.step(this.headphonesOn ? 1 : 0, dt);
+      if (this.tabletActive && isCatMode) {
+        const penFollow = 1 - Math.exp(-18 * dt);
+        this.tabletPenX += (this.tabletTargetPenX - this.tabletPenX) * penFollow;
+        this.tabletPenY += (this.tabletTargetPenY - this.tabletPenY) * penFollow;
+        const drawingNow = this.mouseLeftDown && this.leftPaw.mode === "mouse" && !this.privacyMode;
+        if (drawingNow) {
+          const u = Math.max(0.05, Math.min(0.95, 0.5 + this.tabletPenX * 0.39));
+          const v = Math.max(0.05, Math.min(0.95, 0.5 + this.tabletPenY * 0.37));
+          const prev = this.tabletStrokes.length > 0 ? this.tabletStrokes[this.tabletStrokes.length - 1] : null;
+          if (!prev || !this.tabletWasDrawing || Math.hypot(u - prev.u, v - prev.v) >= 0.014) {
+            this.tabletStrokes.push({ u, v, at: now, breakLine: !this.tabletWasDrawing });
+            if (this.tabletStrokes.length > 72) {
+              this.tabletStrokes.shift();
+            }
+          }
+        }
+        this.tabletWasDrawing = drawingNow;
+        while (this.tabletStrokes.length > 0 && now - this.tabletStrokes[0].at > 1380) {
+          this.tabletStrokes.shift();
+        }
+      }
+      if (this.gamepadActive && isCatMode) {
+        this.gpClock += dt;
+        const stickFollow = 1 - Math.exp(-30 * dt);
+        this.gpSmLx += (this.gpTarget.lx - this.gpSmLx) * stickFollow;
+        this.gpSmLy += (this.gpTarget.ly - this.gpSmLy) * stickFollow;
+        this.gpSmRx += (this.gpTarget.rx - this.gpSmRx) * stickFollow;
+        this.gpSmRy += (this.gpTarget.ry - this.gpSmRy) * stickFollow;
+        this.gpSmLt += (this.gpTarget.lt - this.gpSmLt) * stickFollow;
+        this.gpSmRt += (this.gpTarget.rt - this.gpSmRt) * stickFollow;
+        const btnDown = 1 - Math.exp(-48 * dt);
+        const btnUp = 1 - Math.exp(-20 * dt);
+        let anyBtn = 0;
+        for (let i = 0; i < 12; i++) {
+          const down = (this.gpTarget.buttons & 1 << i) !== 0 ? 1 : 0;
+          const cur = this.gpBtnAnim[i];
+          const next = cur + (down - cur) * (down ? btnDown : btnUp);
+          this.gpBtnAnim[i] = !down && next < 2e-3 ? 0 : next;
+          if (this.gpBtnAnim[i] > anyBtn) anyBtn = this.gpBtnAnim[i];
+        }
+        this.gpBounce = Math.max(0, this.gpBounce - dt * 5.4);
+        this.gpTapL = Math.max(0, this.gpTapL - dt * 9);
+        this.gpTapR = Math.max(0, this.gpTapR - dt * 9);
+      }
+      if (isCatMode && this.sleepAmount > 0.68 && now >= this.nextZAt) {
+        this.nextZAt = now + 1350;
+        const headPt = this.spinePoint(0.18, 0);
+        this.fxParticles.push({
+          kind: "z",
+          x: headPt.x + 42,
+          y: headPt.y - 18,
+          vx: 9,
+          vy: -24,
+          size: 13,
+          createdAt: now,
+          lifetime: 2400
+        });
+      }
+      for (let i = this.fxParticles.length - 1; i >= 0; i--) {
+        const fx = this.fxParticles[i];
+        if (now - fx.createdAt >= fx.lifetime) {
+          this.fxParticles.splice(i, 1);
+          continue;
+        }
+        fx.x += fx.vx * dt;
+        fx.y += fx.vy * dt;
+        if (fx.kind === "dust") {
+          fx.vx *= Math.exp(-2.2 * dt);
+          fx.vy *= Math.exp(-1.5 * dt);
+        }
+      }
+      this.earTwitchLeft = Math.max(0, this.earTwitchLeft - dt * 8);
+      this.earTwitchRight = Math.max(0, this.earTwitchRight - dt * 8);
+      if (curiousNow && this.elapsed >= this.nextBlinkAt - 0.2) {
+        this.nextBlinkAt = this.elapsed + 0.6;
+      }
+      if (!this.isBlinking && this.elapsed >= this.nextBlinkAt) {
+        this.isBlinking = true;
+        this.blinkProgress = 0;
+      }
+      if (this.isBlinking) {
+        this.blinkProgress += dt * 12;
+        if (this.blinkProgress >= 2) {
+          this.isBlinking = false;
+          this.blinkProgress = 0;
+          this.nextBlinkAt = this.elapsed + 2.8 + Math.random() * 3.6;
+        }
+      }
+      const cursorRecentlyMoved = now - this.lastCursorEyeAt < 2400 || now - this.lastMouseMoveAt < 2400;
+      const pureTypingGlance = cursorRecentlyMoved || curiousNow ? 0 : this.typingHunch;
+      let targetGazeX = gx * (1 - pureTypingGlance * 0.45) + pureTypingGlance * Math.max(-1, Math.min(1, this.typingSway * 0.55 + this.lastKeyBias * 0.32));
+      let targetGazeY = gy * (1 - pureTypingGlance * 0.45) + pureTypingGlance * 0.72;
+      if (act && act.kind === "look") {
+        targetGazeX = targetGazeX * (1 - actEnv) + act.side * 0.85 * actEnv;
+        targetGazeY = targetGazeY * (1 - actEnv) - 0.22 * actEnv;
+      }
+      if (act && act.kind === "doze" && actU >= 0.54) {
+        const post = (actU - 0.54) / 0.46;
+        const glance = Math.sin(Math.min(1, post / 0.65) * Math.PI * 2) * 0.72;
+        targetGazeX = glance;
+        targetGazeY = -0.14;
+      }
+      if (this.tailGlanceAmount > 0.05) {
+        targetGazeX = targetGazeX * (1 - this.tailGlanceAmount * 0.85) + 0.92 * this.tailGlanceAmount * 0.85;
+        targetGazeY = targetGazeY * (1 - this.tailGlanceAmount * 0.6) + 0.35 * this.tailGlanceAmount * 0.6;
+      }
+      if (this.crossAmount > 0.05) {
+        const huffX = this.crossHuffDir * 0.72 * this.crossAmount;
+        targetGazeX = targetGazeX * (1 - this.crossAmount * 0.62) + huffX * 0.62;
+      }
+      if (this.treatActive && this.treatPhase !== "idle") {
+        const mouth = this.getTreatMouth2D();
+        targetGazeX = Math.tanh((this.treatTipX - mouth.x) / 76);
+        targetGazeY = Math.tanh((this.treatTipY - (mouth.y - 18)) / 74);
+      }
+      this.eyeLookX = Math.max(-1.05, Math.min(1.05, this.eyeXSpring.step(targetGazeX, dt)));
+      this.eyeLookY = Math.max(-1.05, Math.min(1.05, this.eyeYSpring.step(targetGazeY, dt)));
+      const huffFace = this.crossAmount * this.crossHuffDir * 7.5;
+      const lookFace = act && act.kind === "look" ? act.side * 5.5 * actEnv : 0;
+      const tailGlanceFace = this.tailGlanceAmount * 7;
+      const treatFace = this.treatActive && this.treatPhase !== "idle" ? this.treatPhase === "afterglow" ? Math.sin(this.treatLickPhase * 0.5) * 4.5 : Math.tanh((this.treatTipX - this.catCenterX) / 88) * 10.5 : 0;
+      const targetFaceTurn = this.privacyMode ? 0 : this.treatActive && this.treatPhase !== "idle" ? treatFace : gx * (5.2 + curiousClamped * 3.8) * (1 - this.crossAmount * 0.75) * (1 - this.tailGlanceAmount * 0.7) + huffFace + lookFace + tailGlanceFace + this.spineLean * 8 + this.typingSway * 8.5 + pureTypingGlance * 1.5;
+      this.faceTurnX = this.faceTurnSpring.step(targetFaceTurn, dt);
+      for (const anim of this.keyAnims.values()) {
+        if (!anim.pressed && anim.pressAmount > 0) {
+          anim.pressAmount = Math.max(0, anim.pressAmount - dt * 5);
+        }
+      }
+      this.updatePaw(this.leftPaw, dt, now);
+      this.updatePaw(this.rightPaw, dt, now);
+      const beforeLen = this.bubbles.length;
+      this.bubbles = this.bubbles.filter((b) => now - b.createdAt < b.lifetime);
+      if (this.bubbles.length !== beforeLen) {
+        this.layoutBubbles();
+      }
+      for (const b of this.bubbles) {
+        const age = (now - b.createdAt) / b.lifetime;
+        b.x += (b.targetX - b.x) * (1 - Math.exp(-18 * dt));
+        const desiredY = b.targetY - age * 10;
+        b.y += (desiredY - b.y) * (1 - Math.exp(-16 * dt));
+      }
+    }
+    latestHeldKeyFor(side) {
+      let best = null;
+      for (const entry of this.heldKeys.values()) {
+        if (entry.side === side && (!best || entry.at >= best.at)) {
+          best = entry;
+        }
+      }
+      return best;
+    }
+    updatePaw(paw, dt, now) {
+      const liveMouseX = this.mouseBaseX + this.mouseOffsetX;
+      const liveMouseY = this.mouseBaseY + this.mouseOffsetY;
+      const heldKey = this.latestHeldKeyFor(paw.side);
+      const sideSign = paw.side === "left" ? -1 : 1;
+      const act = this.idleAct;
+      const actU = act ? Math.max(0, Math.min(1, (now - act.t0) / act.dur)) : 0;
+      if (this.privacyClose > 0.05 && this.catBreed !== "dafeiyu" && this.peekAmount < 0.25) {
+        paw.mode = "privacy";
+        const breathNow = Math.sin(this.breathPhase);
+        const headPt = this.spinePoint(0.24, breathNow);
+        const wShift = this.faceTurnX * 0.72;
+        const cos = Math.cos(this.headTilt);
+        const sin = Math.sin(this.headTilt);
+        const spacing = this.customSkin ? this.customSkin.contour.eyeSpacing : 1;
+        const eyeOffY = this.customSkin ? this.customSkin.contour.eyeOffsetY * 11 : 0;
+        const shyPulse = Math.max(0, 1 - (now - this.privacyTypingAt) / 260);
+        const shyBob = Math.sin(shyPulse * Math.PI) * 3.2;
+        const lx = wShift + sideSign * (22.5 * spacing - shyBob * 0.35);
+        const ly = -1 + eyeOffY + 1.5 - shyBob;
+        paw.target = {
+          x: headPt.x + lx * cos - ly * sin,
+          y: headPt.y + lx * sin + ly * cos
+        };
+      } else if (this.scruffAmount > 0.14 && !this.privacyMode) {
+        paw.mode = "scruff";
+        const chestSp = this.spinePoint(0.72, 0);
+        const clampedSwing = Math.max(-1.6, Math.min(1.6, this.scruffSwing));
+        const dangleSway = clampedSwing * 7.5 + Math.sin(this.elapsed * 5.2 + sideSign * 0.7) * 2.5;
+        paw.target = {
+          x: chestSp.x + sideSign * 22 + dangleSway,
+          y: chestSp.y + 8 + Math.abs(clampedSwing) * 2
+        };
+      } else if (this.treatActive && this.catBreed !== "dafeiyu" && this.peekAmount < 0.22 && (this.treatPhase === "licking" || this.treatPhase === "impatient" || this.treatPhase === "approach" || this.treatPhase === "tracking")) {
+        paw.mode = "treat";
+        const mouth = this.getTreatMouth2D();
+        if (this.treatPhase === "licking") {
+          const onLeft = this.treatTipX < mouth.x - 20;
+          const angle = onLeft ? Math.PI - 0.56 : 0.56;
+          const gripX = this.treatTipX + Math.cos(angle) * 28;
+          const gripY = this.treatTipY + Math.sin(angle) * 28;
+          const pulse = Math.sin(this.treatLickPhase + (paw.side === "left" ? 0 : Math.PI)) * 2.4;
+          paw.target = {
+            x: gripX + sideSign * 19,
+            y: gripY + 4 + pulse
+          };
+        } else if (this.treatPhase === "impatient" && (this.treatSwatSide < 0 && paw.side === "left" || this.treatSwatSide > 0 && paw.side === "right")) {
+          const swatU = Math.max(0, Math.min(1, 1 - (this.treatSwatUntil - now) / 950));
+          const swing = Math.sin(swatU * Math.PI * 2) * (1 - swatU * 0.35);
+          paw.target = {
+            x: this.catCenterX + sideSign * 30 + (this.treatTipX - (this.catCenterX + sideSign * 30)) * Math.max(0, swing),
+            y: this.catBaseY - 12 + (this.treatTipY - (this.catBaseY - 12)) * Math.abs(swing)
+          };
+        } else {
+          const phase = this.treatPawBouncePhase + (paw.side === "left" ? 0 : Math.PI);
+          const hop = Math.max(0, Math.sin(phase));
+          const rimY = this.kbCenterY - this.kbHeight * 0.38;
+          paw.target = {
+            x: this.catCenterX + sideSign * 28,
+            y: rimY - 6 - hop * (this.treatPhase === "approach" ? 16 : 9)
+          };
+        }
+      } else if (this.peekAmount > 0.22) {
+        paw.mode = "peek";
+        const baseSp = this.spinePoint(1, 0);
+        paw.target = { x: baseSp.x + sideSign * 19, y: baseSp.y };
+        paw.idleWeight = 1;
+      } else if (act && act.kind === "groom" && (act.side < 0 && paw.side === "left" || act.side > 0 && paw.side === "right") && this.groomAmount > 0.08 && !heldKey) {
+        paw.mode = "groom";
+        const headPt = this.spinePoint(0.24, 0);
+        const mouthX = headPt.x + this.faceTurnX * 0.55 + sideSign * 14;
+        const mouthY = headPt.y + 20;
+        if (actU < 0.44) {
+          const lickBeat = actU > 0.12 ? Math.sin((actU - 0.12) / 0.32 * 2 % 1 * Math.PI) : 0;
+          paw.target = {
+            x: mouthX,
+            y: mouthY - lickBeat * 5.5
+          };
+        } else {
+          const wp = Math.min(1.999, (actU - 0.44) / 0.4 * 2);
+          const frac = wp % 1;
+          if (frac < 0.35) {
+            const u = frac / 0.35;
+            paw.target = {
+              x: mouthX + sideSign * 26 * u,
+              y: mouthY - 52 * u
+            };
+          } else {
+            const u = (frac - 0.35) / 0.65;
+            paw.target = {
+              x: headPt.x + sideSign * (42 - u * 16),
+              y: headPt.y - 34 + u * 50
+            };
+          }
+        }
+      } else if (this.gamepadActive && this.catBreed !== "dafeiyu" && !this.privacyMode && !this.asleep) {
+        paw.mode = "gamepad";
+        const limbs = this.computeGamepad2DLimbs();
+        paw.target = paw.side === "left" ? limbs.left : limbs.right;
+      } else if (this.stretchAmount > 0.1 && !heldKey && paw.mode !== "mouse") {
+        paw.mode = "stretch";
+        const kbTopY = this.kbCenterY - this.kbHeight * 0.28;
+        const reach = this.stretchAmount;
+        paw.target = {
+          x: this.catCenterX + sideSign * (24 + reach * 34),
+          y: this.catBaseY + reach * (kbTopY - this.catBaseY + 12)
+        };
+      } else if (this.kneadAmount > 0.1 && !heldKey && paw.mode !== "mouse") {
+        paw.mode = "knead";
+        const phase = this.kneadPhase + (paw.side === "left" ? 0 : Math.PI);
+        const lift = Math.max(0, Math.sin(phase));
+        const press = Math.max(0, -Math.sin(phase));
+        const rimY = this.kbCenterY - this.kbHeight * 0.36;
+        paw.target = {
+          x: this.catCenterX + sideSign * 28,
+          y: rimY - lift * 13 + press * 3.5
+        };
+        if (press > 0.72) {
+          paw.impactSquash = Math.max(paw.impactSquash, press * 0.55);
+        }
+      } else if (paw.mode === "privacy" || paw.mode === "scruff" || paw.mode === "peek" || paw.mode === "groom" || paw.mode === "gamepad" || paw.mode === "stretch" || paw.mode === "knead" || paw.mode === "treat") {
+        paw.mode = heldKey ? "poke" : "idle";
+      }
+      if (paw.mode === "mouse") {
+        if (this.tabletActive && this.catBreed !== "dafeiyu") {
+          const tm = this.getTablet2DMetrics();
+          paw.target = {
+            x: tm.nibX + 8.5,
+            y: tm.nibY - 12.5 + this.mouseLeftPress * 3.2
+          };
+        } else {
+          const lrBias = this.mouseLeftPress - this.mouseRightPress;
+          const anyClickPress = Math.max(this.mouseLeftPress, this.mouseRightPress, this.mouseMiddlePress);
+          paw.target = this.pad.enabled ? this.padWorldPoint() : {
+            x: liveMouseX + 1.2 + lrBias * 6.4,
+            y: liveMouseY - 11.5 + anyClickPress * 3.6
+          };
+        }
+        const stillHolding = this.mouseLeftDown || this.mouseRightDown || this.mouseMiddleDown || this.pad.enabled && this.pad.points.length > 0 || now - this.lastMouseMoveAt < 2200;
+        if (!stillHolding) {
+          paw.mode = heldKey ? "poke" : "idle";
+        }
+      } else if (paw.mode !== "privacy" && paw.mode !== "scruff" && paw.mode !== "peek" && paw.mode !== "groom" && paw.mode !== "gamepad" && paw.mode !== "stretch" && paw.mode !== "knead" && paw.mode !== "treat") {
+        if (heldKey) {
+          paw.mode = "poke";
+          paw.target = { x: heldKey.x, y: heldKey.y };
+          paw.pokeTime = Math.min(paw.pokeTime + dt, 0.1);
+          paw.lastActiveAt = now;
+        } else if (paw.mode === "poke") {
+          paw.pokeTime += dt;
+          if (paw.pokeTime > 0.13) {
+            if (paw.side === "left" && (this.mouseLeftDown || this.mouseRightDown || now - this.lastMouseMoveAt < 450)) {
+              paw.mode = "mouse";
+            } else if (now - this.lastAnyKeyAt < 650 || this.heldKeys.size > 0) {
+              paw.mode = "curled";
+            } else {
+              paw.mode = "idle";
+            }
+          }
+        } else if (paw.mode === "curled") {
+          if (now - this.lastAnyKeyAt > 680 && this.heldKeys.size === 0) {
+            paw.mode = "idle";
+          }
+        }
+        if (paw.mode === "curled") {
+          paw.target = this.getLiveCurledPawPos(paw, 0);
+        } else if (paw.mode === "idle") {
+          const baseSp = this.spinePoint(1, 0);
+          paw.target = { x: baseSp.x + (paw.side === "left" ? -19 : 19), y: baseSp.y };
+        }
+      }
+      const followRate = paw.mode === "poke" ? 42 : paw.mode === "gamepad" ? 38 : paw.mode === "mouse" ? 32 : paw.mode === "curled" ? 30 : paw.mode === "privacy" ? 28 : paw.mode === "groom" || paw.mode === "knead" || paw.mode === "scruff" ? 24 : 26;
+      const follow = 1 - Math.exp(-followRate * dt);
+      paw.pos.x += (paw.target.x - paw.pos.x) * follow;
+      paw.pos.y += (paw.target.y - paw.pos.y) * follow;
+      paw.vel.x = 0;
+      paw.vel.y = 0;
+      const distToTarget = Math.hypot(paw.target.x - paw.pos.x, paw.target.y - paw.pos.y);
+      const wantIdle = paw.mode === "idle" && (paw.idleWeight > 0.25 || distToTarget < 14) ? 1 : 0;
+      const wantCurl = paw.mode === "curled" && (paw.curlWeight > 0.25 || distToTarget < 18) ? 1 : 0;
+      const settleRate = 1 - Math.exp(-32 * dt);
+      if (paw.mode !== "idle") {
+        paw.idleWeight = 0;
+      } else {
+        paw.idleWeight += (wantIdle - paw.idleWeight) * settleRate;
+      }
+      if (paw.mode !== "curled") {
+        paw.curlWeight = 0;
+      } else {
+        paw.curlWeight += (wantCurl - paw.curlWeight) * settleRate;
+      }
+      if (paw.idleWeight > 0.992) paw.idleWeight = 1;
+      else if (paw.idleWeight < 8e-3) paw.idleWeight = 0;
+      if (paw.curlWeight > 0.992) paw.curlWeight = 1;
+      else if (paw.curlWeight < 8e-3) paw.curlWeight = 0;
+      if (paw.mode === "poke") {
+        const clamped = this.clampToKeyboardSurface(paw.pos);
+        if (clamped.y < paw.pos.y || Math.abs(clamped.x - paw.pos.x) > 0.01) {
+          paw.pos.x = clamped.x;
+          paw.pos.y = Math.min(paw.pos.y, clamped.y);
+        }
+      }
+      paw.impactSquash = Math.max(0, paw.impactSquash - dt * 7.5);
+      const smearDecay = paw.mode === "idle" || paw.mode === "curled" ? 14 : 3.8;
+      for (const s of paw.smears) {
+        s.alpha -= dt * smearDecay;
+      }
+      paw.smears = paw.smears.filter((s) => s.alpha > 0.02);
+    }
+    // ---- High-fidelity true-scale rendering ----
+    render() {
+      const ctx = this.ctx;
+      const cw = this.canvas.width;
+      const ch = this.canvas.height;
+      if (this.chromaKeyBg) {
+        ctx.fillStyle = this.chromaKeyBg;
+        ctx.fillRect(0, 0, cw, ch);
+      } else {
+        ctx.clearRect(0, 0, cw, ch);
+      }
+      ctx.save();
+      const { offsetX, offsetY, uniformScale } = this.getViewportTransform();
+      ctx.translate(offsetX, offsetY);
+      ctx.scale(uniformScale, uniformScale);
+      const breath = Math.sin(this.breathPhase) * (1 + this.sleepAmount * 0.65);
+      const purrShift = this.squintAmount > 0.4 ? Math.sin(this.elapsed * 22) * 0.45 * this.squintAmount : 0;
+      if (this.catBreed === "dafeiyu") {
+        const now = performance.now();
+        const layout = this.buildDaFeiYuLayout();
+        const peekP2 = Math.max(0, Math.min(1, this.peekAmount));
+        ctx.save();
+        if (peekP2 > 4e-3) {
+          const { tx, ty, rot, pivotX, pivotY } = this.peekTransform;
+          ctx.translate(pivotX + tx, pivotY + ty);
+          ctx.rotate(rot);
+          ctx.translate(-pivotX, -pivotY);
+        }
+        this.dafeiyu.renderBody(ctx, now, layout, peekP2);
+        ctx.restore();
+        if (peekP2 < 0.78) {
+          ctx.save();
+          if (peekP2 > 0.01) {
+            ctx.globalAlpha = Math.max(0, 1 - peekP2 * 1.35);
+            ctx.translate(0, peekP2 * 54);
+          }
+          if (this.mouseVisible) {
+            this.drawMiniMouse(ctx);
+          }
+          this.drawKeyboard(ctx);
+          if (this.mouseVisible) {
+            this.drawPadClick(ctx);
+          }
+          ctx.restore();
+        }
+        if (peekP2 < 0.35) {
+          ctx.save();
+          if (peekP2 > 4e-3) {
+            const { tx, ty, rot, pivotX, pivotY } = this.peekTransform;
+            ctx.translate(pivotX + tx, pivotY + ty);
+            ctx.rotate(rot);
+            ctx.translate(-pivotX, -pivotY);
+          }
+          if (peekP2 > 0.01) {
+            ctx.globalAlpha = Math.max(0, 1 - peekP2 * 3);
+          }
+          this.dafeiyu.renderForeground(ctx, this.lastDt, now, layout);
+          if (this.treatPopScale > 0.01) {
+            this.drawTreatStick2D(ctx);
+          }
+          ctx.restore();
+        }
+        if (peekP2 > 0.22) {
+          const s = Math.max(1e-3, uniformScale);
+          const leftEdge = -offsetX / s;
+          const rightEdge = (cw - offsetX) / s;
+          const topEdge = -offsetY / s;
+          const bottomEdge = (ch - offsetY) / s;
+          const midY = (topEdge + bottomEdge) * 0.5;
+          const isLeft = this.peekVisualEdge === "left";
+          const edgeX = isLeft ? leftEdge : rightEdge;
+          this.dafeiyu.renderEdgePeekHands(ctx, edgeX, midY, isLeft, peekP2, now);
+        }
+        if (this.showKeyBubbles && !this.privacyMode && peekP2 < 0.4) {
+          this.drawKeyBubbles(ctx);
+          this.drawMouseBadges(ctx);
+        }
+        ctx.restore();
+        return;
+      }
+      const peekP = Math.max(0, Math.min(1, this.peekAmount));
+      if (peekP < 0.78) {
+        if (this.gamepadActive) {
+          this.drawGamepad2D(ctx, peekP);
+        } else {
+          ctx.save();
+          if (peekP > 0.01) {
+            ctx.globalAlpha = Math.max(0, 1 - peekP * 1.35);
+            ctx.translate(0, peekP * 54);
+          }
+          if (this.tabletActive) {
+            this.drawDrawingTablet(ctx);
+          } else if (this.mouseVisible) {
+            this.drawMiniMouse(ctx);
+          }
+          this.drawKeyboard(ctx);
+          if (!this.tabletActive && this.mouseVisible) this.drawPadClick(ctx);
+          ctx.restore();
+        }
+      }
+      if (!this.hideCatForHandover) {
+        ctx.save();
+        if (peekP > 4e-3) {
+          const { tx, ty, rot, pivotX, pivotY } = this.peekTransform;
+          ctx.translate(pivotX + tx, pivotY + ty);
+          ctx.rotate(rot);
+          ctx.translate(-pivotX, -pivotY);
+        }
+        if (peekP < 0.55) {
+          ctx.save();
+          if (peekP > 0.02) ctx.globalAlpha = Math.max(0, 1 - peekP * 1.9);
+          this.drawTail(ctx);
+          ctx.restore();
+        }
+        this.drawCatBody(ctx, breath, purrShift);
+        const drawCollarNameTag = () => {
+          if (!this.nameTag2d.isCollarActive()) return;
+          const neckPt = this.spinePoint(0.38, breath);
+          this.nameTag2d.step(this.lastDt, neckPt.x + purrShift, this.scruffSwing, this.scruffAmount);
+          const chub = this.customSkin?.contour.bodyChubbiness ?? 1;
+          this.nameTag2d.drawCollarTag(ctx, neckPt.x + purrShift, neckPt.y, 52 * chub, this.headTilt);
+        };
+        const pawsCoverCollar = this.privacyMode && peekP < 0.25 || this.leftPaw.mode === "privacy" || this.rightPaw.mode === "privacy" || this.leftPaw.mode === "groom" || this.rightPaw.mode === "groom" || this.treatPopScale > 0.01;
+        if (pawsCoverCollar) {
+          drawCollarNameTag();
+        }
+        if (!this.gamepadActive && this.tabletActive && peekP < 0.78) {
+          this.drawTabletStylus(ctx, peekP);
+        }
+        if (this.treatPopScale > 0.01 && peekP < 0.35) {
+          this.drawTreatStick2D(ctx);
+        }
+        this.drawPaw(ctx, this.leftPaw, breath);
+        this.drawPaw(ctx, this.rightPaw, breath);
+        if (!pawsCoverCollar) {
+          drawCollarNameTag();
+        }
+        this.drawCatAliveFx(ctx, performance.now(), breath);
+        ctx.restore();
+      }
+      if (peekP > 0.22) {
+        this.drawScreenEdgePeekPaws(ctx, peekP);
+      }
+      if (this.showKeyBubbles && !this.privacyMode && !this.gamepadActive && peekP < 0.4) {
+        this.drawKeyBubbles(ctx);
+        this.drawMouseBadges(ctx);
+      }
+      ctx.restore();
+    }
+    onTailDeskSlam(now) {
+      this.lastSlamAt = now;
+      const hipRight = this.spinePoint(0.84, 0);
+      const slamX = Math.min(this.logicalW - 22, hipRight.x + 132);
+      const slamY = hipRight.y + 30;
+      this.fxParticles.push({
+        kind: "bang",
+        x: slamX,
+        y: slamY - 4,
+        vx: 0,
+        vy: -8,
+        size: 16,
+        createdAt: now,
+        lifetime: 240
+      });
+      for (const s of [-1, 0, 1]) {
+        this.fxParticles.push({
+          kind: "dust",
+          x: slamX + s * 6,
+          y: slamY,
+          vx: s * 36 + (Math.random() - 0.5) * 14,
+          vy: -24 - Math.random() * 18,
+          size: 6.5 + Math.random() * 2.5,
+          createdAt: now,
+          lifetime: 460
+        });
+      }
+      this.deskHopSpring.kick(-38);
+      this.squashSpring.kick(2.4);
+    }
+    drawCatAliveFx(ctx, now, breath) {
+      if (this.crossAmount > 0.12 && !this.privacyMode) {
+        const headPt = this.spinePoint(0.18, breath);
+        const slamPulse = 1 + 0.24 * Math.max(0, 1 - (now - this.lastSlamAt) / 250);
+        const sc = this.crossAmount * slamPulse;
+        ctx.save();
+        ctx.translate(headPt.x - 57 + this.faceTurnX * 0.4, headPt.y - 34);
+        ctx.rotate(-0.14);
+        ctx.scale(sc, sc);
+        ctx.globalAlpha = Math.min(1, this.crossAmount * 1.1);
+        ctx.lineCap = "round";
+        const drawVein = (color, width) => {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          const r = 5.2;
+          const off = 6;
+          ctx.beginPath();
+          ctx.arc(-off, -off, r, 0.05 * Math.PI, 0.45 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(off, -off, r, 0.55 * Math.PI, 0.95 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(off, off, r, 1.05 * Math.PI, 1.45 * Math.PI);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-off, off, r, 1.55 * Math.PI, 1.95 * Math.PI);
+          ctx.stroke();
+        };
+        drawVein("#fbfaf3", 5.2);
+        drawVein("#e2483d", 2.6);
+        ctx.restore();
+      }
+      if (this.dizzyAmount > 0.08 && !this.privacyMode && this.catBreed !== "dafeiyu") {
+        const headPt = this.spinePoint(0.14, breath);
+        const cx = headPt.x + this.faceTurnX * 0.35;
+        const cy = headPt.y - 30;
+        const fade = Math.min(1, this.dizzyAmount * 1.15);
+        ctx.save();
+        ctx.globalAlpha = fade * 0.42;
+        ctx.strokeStyle = "#ffe566";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 42, 11.5, this.headTilt * 0.45, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        for (let i = 0; i < 3; i++) {
+          const ang = this.dizzyStarPhase + i * Math.PI * 2 / 3;
+          const depth = 0.5 + 0.5 * Math.sin(ang);
+          const sx = cx + Math.cos(ang) * 42;
+          const sy = cy + Math.sin(ang) * 11.5;
+          const rOuter = (6.4 + depth * 2.6) * (0.65 + 0.35 * fade);
+          const rInner = rOuter * 0.44;
+          ctx.save();
+          ctx.translate(sx, sy);
+          ctx.rotate(this.dizzyStarPhase * 1.3 + i);
+          ctx.globalAlpha = fade * (0.58 + 0.42 * depth);
+          ctx.beginPath();
+          for (let k = 0; k < 10; k++) {
+            const a = k / 10 * Math.PI * 2 - Math.PI / 2;
+            const rad = k % 2 === 0 ? rOuter : rInner;
+            const px = Math.cos(a) * rad;
+            const py = Math.sin(a) * rad;
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fillStyle = "#ffe14d";
+          ctx.strokeStyle = "#251d14";
+          ctx.lineWidth = 1.6;
+          ctx.lineJoin = "round";
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+      for (const fx of this.fxParticles) {
+        const age = now - fx.createdAt;
+        const u = Math.max(0, Math.min(1, age / fx.lifetime));
+        ctx.save();
+        if (fx.kind === "bang") {
+          const s = fx.size * (0.55 + 0.65 * Math.min(1, u / 0.35));
+          const alpha = u < 0.45 ? 1 : Math.max(0, 1 - (u - 0.45) / 0.55);
+          ctx.globalAlpha = alpha;
+          ctx.translate(fx.x, fx.y);
+          ctx.beginPath();
+          for (let i = 0; i < 16; i++) {
+            const a = i / 16 * Math.PI * 2;
+            const rad = i % 2 === 0 ? s : s * 0.46;
+            if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          }
+          ctx.closePath();
+          ctx.fillStyle = "#fbfaf3";
+          ctx.strokeStyle = "#1d1d1b";
+          ctx.lineWidth = 2;
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx.kind === "dust") {
+          const r = fx.size * (0.65 + 0.85 * u);
+          ctx.globalAlpha = 0.85 * (1 - u);
+          ctx.fillStyle = "#f4f1e6";
+          ctx.strokeStyle = "#b9b4a4";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(fx.x, fx.y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx.kind === "z") {
+          const swayX = Math.sin(age * 28e-4) * 6.5;
+          const sc = 0.72 + u * 0.55;
+          const alpha = Math.min(1, u / 0.16) * Math.max(0, Math.min(1, (1 - u) / 0.25));
+          ctx.globalAlpha = alpha;
+          ctx.translate(fx.x + swayX, fx.y);
+          ctx.scale(sc, sc);
+          ctx.font = '800 18px "Comic Sans MS", "Segoe UI", system-ui, sans-serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.lineJoin = "round";
+          ctx.lineWidth = 4.2;
+          ctx.strokeStyle = "#1d1d1b";
+          ctx.strokeText("Z", 0, 0);
+          ctx.fillStyle = "#fbfaf3";
+          ctx.fillText("Z", 0, 0);
+        } else if (fx.kind === "heart") {
+          const swayX = Math.sin(age * 55e-4) * 5;
+          const pop = Math.min(1, u / 0.18);
+          const sc = (0.65 + 0.45 * pop) * (1 - u * 0.15);
+          const alpha = pop * Math.max(0, Math.min(1, (1 - u) / 0.3));
+          ctx.globalAlpha = alpha;
+          ctx.translate(fx.x + swayX, fx.y);
+          ctx.scale(sc, sc);
+          const r = fx.size * 0.55;
+          ctx.beginPath();
+          ctx.moveTo(0, r * 0.9);
+          ctx.bezierCurveTo(-r * 1.45, -r * 0.1, -r * 1.1, -r * 1.35, 0, -r * 0.45);
+          ctx.bezierCurveTo(r * 1.1, -r * 1.35, r * 1.45, -r * 0.1, 0, r * 0.9);
+          ctx.closePath();
+          ctx.fillStyle = "#ffcb52";
+          ctx.strokeStyle = "#241f1c";
+          ctx.lineWidth = 1.9;
+          ctx.lineJoin = "round";
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx.kind === "sparkle") {
+          const pop = Math.sin(u * Math.PI);
+          const s = fx.size * (0.4 + 0.75 * pop);
+          ctx.globalAlpha = Math.max(0, pop);
+          ctx.translate(fx.x, fx.y);
+          ctx.rotate(u * 0.75);
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const a = i / 8 * Math.PI * 2;
+            const rad = i % 2 === 0 ? s : s * 0.28;
+            if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+            else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          }
+          ctx.closePath();
+          ctx.fillStyle = "#fff5b8";
+          ctx.strokeStyle = "#332e22";
+          ctx.lineWidth = 1.35;
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx.kind === "sneeze") {
+          const sc = 0.55 + u * 0.8;
+          ctx.globalAlpha = Math.max(0, (1 - u) * 0.92);
+          ctx.translate(fx.x, fx.y);
+          ctx.scale(sc, sc);
+          ctx.strokeStyle = "#fbfaf3";
+          ctx.lineWidth = 3.2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(0, 0, fx.size * 0.55, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = "#e7f5ff";
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+    drawTail(ctx) {
+      const now = performance.now();
+      const act = this.idleAct;
+      const actU = act ? Math.max(0, Math.min(1, (now - act.t0) / act.dur)) : 0;
+      const tailFlick = act && act.kind === "tail" ? Math.sin(actU * Math.PI * 2) * 7.5 : 0;
+      const curiousTwitch = this.curiousAmount > 0.05 ? Math.sin(this.elapsed * 14.5) * 4.2 * Math.min(1, this.curiousAmount) : 0;
+      const swayAmp = (1.4 + this.typingEnergy * 2.2) * (1 - this.sleepAmount * 0.85);
+      const gentleDrift = Math.sin(this.tailDriftPhase) * swayAmp;
+      const hipRight = this.spinePoint(0.84, 0);
+      const startX = hipRight.x + 56;
+      const startY = hipRight.y - 2 + this.sleepAmount * 14;
+      let restCp1X = startX + 34;
+      let restCp1Y = startY + 4 + gentleDrift * 0.25;
+      let restCp2X = startX + 38;
+      let restCp2Y = startY - 34 + gentleDrift * 0.45;
+      let restEndX = startX + 70 + gentleDrift * 0.35 + tailFlick * 0.4;
+      let restEndY = startY - 35 + gentleDrift + tailFlick + curiousTwitch;
+      if (this.sleepAmount > 0.01) {
+        const sl = this.sleepAmount;
+        const slCp1X = startX + 42;
+        const slCp1Y = startY + 14;
+        const slCp2X = startX + 54;
+        const slCp2Y = startY + 28;
+        const slEndX = startX + 26;
+        const slEndY = startY + 26;
+        restCp1X += (slCp1X - restCp1X) * sl;
+        restCp1Y += (slCp1Y - restCp1Y) * sl;
+        restCp2X += (slCp2X - restCp2X) * sl;
+        restCp2Y += (slCp2Y - restCp2Y) * sl;
+        restEndX += (slEndX - restEndX) * sl;
+        restEndY += (slEndY - restEndY) * sl;
+      }
+      if (this.stretchAmount > 0.01) {
+        const st = this.stretchAmount;
+        const quiver = Math.sin(this.elapsed * 20) * 3.2 * st;
+        restCp1X += (startX + 24 - restCp1X) * st;
+        restCp1Y += (startY - 26 - restCp1Y) * st;
+        restCp2X += (startX + 44 - restCp2X) * st;
+        restCp2Y += (startY - 76 - restCp2Y) * st;
+        restEndX += (startX + 26 + quiver - restEndX) * st;
+        restEndY += (startY - 82 - restEndY) * st;
+      }
+      if (this.scruffAmount > 0.01) {
+        const sc = Math.min(1, this.scruffAmount);
+        const sw = this.scruffSwing * 36;
+        restCp1X += (startX + 22 + sw * 0.4 - restCp1X) * sc;
+        restCp1Y += (startY + 20 - restCp1Y) * sc;
+        restCp2X += (startX + 28 + sw * 0.8 - restCp2X) * sc;
+        restCp2Y += (startY + 42 - restCp2Y) * sc;
+        restEndX += (startX + 18 + sw - restEndX) * sc;
+        restEndY += (startY + 52 - restEndY) * sc;
+      }
+      if (this.tailRecoil > 0.01) {
+        const tr = Math.min(1, this.tailRecoil);
+        restCp1X += (startX + 14 - restCp1X) * tr;
+        restCp1Y += (startY + 12 - restCp1Y) * tr;
+        restCp2X += (startX + 18 - restCp2X) * tr;
+        restCp2Y += (startY + 22 - restCp2Y) * tr;
+        restEndX += (startX - 4 - restEndX) * tr;
+        restEndY += (startY + 18 - restEndY) * tr;
+      }
+      const r = Math.max(0, Math.min(1, this.catTail.reach));
+      const smoothR = r * r * (3 - 2 * r);
+      const thumpBlend = this.crossAmount * (1 - smoothR);
+      if (thumpBlend > 0.01) {
+        const lift = this.thumpLift;
+        const lash = this.thumpLash;
+        const maxEdge = this.logicalW - 18;
+        const thCp1X = Math.min(maxEdge, startX + 36);
+        const thCp1Y = startY + 14 - lift * 16;
+        const thCp2X = Math.min(maxEdge, startX + 64 - lift * 10);
+        const thCp2Y = startY + 24 - lift * 52;
+        const thEndX = Math.min(maxEdge, startX + 78 - lift * 16 + lash * 6);
+        const thEndY = startY + 30 - lift * 76;
+        restCp1X += (thCp1X - restCp1X) * thumpBlend;
+        restCp1Y += (thCp1Y - restCp1Y) * thumpBlend;
+        restCp2X += (thCp2X - restCp2X) * thumpBlend;
+        restCp2Y += (thCp2Y - restCp2Y) * thumpBlend;
+        restEndX += (thEndX - restEndX) * thumpBlend;
+        restEndY += (thEndY - restEndY) * thumpBlend;
+      }
+      const patEndX = this.catTail.tipX;
+      const patEndY = this.catTail.tipY - this.catTail.hover - 2;
+      const maxEdgeX = this.logicalW - 14;
+      const crossLeft = this.tailCrossLeft;
+      const isGpFrontTrigger = this.gamepadActive && patEndY > this.kbCenterY + 18;
+      const isGpFaceDpad = this.gamepadActive && !isGpFrontTrigger;
+      const nearCp1X = Math.min(maxEdgeX, Math.max(startX + (isGpFaceDpad ? 56 : 44), patEndX + 32));
+      const nearCp1Y = isGpFaceDpad ? startY + 26 : startY - 12 - this.catTail.hover * 0.35;
+      const nearCp2X = Math.min(maxEdgeX, Math.max(startX + (isGpFaceDpad ? 62 : 54), patEndX + 44));
+      const nearCp2Y = isGpFaceDpad ? patEndY + 26 : Math.min(startY + 24, (startY + patEndY) * 0.5 - 30 - this.catTail.hover * 0.55);
+      const farCp1X = Math.min(maxEdgeX, startX + 56);
+      const farCp1Y = startY + 36 - this.catTail.hover * 0.25;
+      const farCp2X = (startX + patEndX) * 0.5 + 24;
+      const farCp2Y = isGpFrontTrigger ? Math.max(patEndY + 16, this.kbCenterY + 42) : Math.max(this.kbCenterY - this.kbHeight * 0.34, patEndY - 22 - this.catTail.hover * 0.45);
+      const patCp1X = nearCp1X + (farCp1X - nearCp1X) * crossLeft;
+      const patCp1Y = nearCp1Y + (farCp1Y - nearCp1Y) * crossLeft;
+      const patCp2X = nearCp2X + (farCp2X - nearCp2X) * crossLeft;
+      const patCp2Y = nearCp2Y + (farCp2Y - nearCp2Y) * crossLeft;
+      const cp1X = restCp1X + (patCp1X - restCp1X) * smoothR;
+      const cp1Y = restCp1Y + (patCp1Y - restCp1Y) * smoothR;
+      const cp2X = restCp2X + (patCp2X - restCp2X) * smoothR;
+      const cp2Y = restCp2Y + (patCp2Y - restCp2Y) * smoothR;
+      const endX = restEndX + (patEndX - restEndX) * smoothR;
+      const endY = restEndY + (patEndY - restEndY) * smoothR;
+      const tipAngle = Math.atan2(endY - cp2Y, endX - cp2X);
+      const tipSquash = this.catTail.impactSquash * smoothR;
+      this.liveTailCurvePts = [];
+      for (const u of [0.22, 0.36, 0.5, 0.64, 0.78, 0.9, 1]) {
+        const m = 1 - u;
+        this.liveTailCurvePts.push({
+          x: m * m * m * startX + 3 * m * m * u * cp1X + 3 * m * u * u * cp2X + u * u * u * endX,
+          y: m * m * m * startY + 3 * m * m * u * cp1Y + 3 * m * u * u * cp2Y + u * u * u * endY
+        });
+      }
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      if (smoothR > 0.35) {
+        const prox = Math.max(0, 1 - this.catTail.hover / 28);
+        const shadowA = smoothR * prox * 0.34;
+        if (shadowA > 0.02) {
+          ctx.fillStyle = `rgba(18, 22, 32, ${shadowA.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.ellipse(
+            this.catTail.tipX,
+            this.catTail.tipY + 3.5,
+            12.5 + tipSquash * 3.5,
+            6.2 + tipSquash * 1.4,
+            0,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+      }
+      if (this.customSkin) {
+        const s = this.customSkin;
+        const tailW = s.tailFluffy ? 20 : 16;
+        if (s.outlineColor) {
+          if (!this.chromaKeyBg) {
+            ctx.shadowColor = "rgba(30, 32, 40, 0.22)";
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 1.5;
+          }
+          ctx.strokeStyle = s.outlineColor;
+          ctx.lineWidth = tailW + 3.4;
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, endX, endY);
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+        } else if (!this.chromaKeyBg) {
+          ctx.shadowColor = "rgba(18, 17, 18, 0.42)";
+          ctx.shadowBlur = 0;
+        }
+        const tailGrad = ctx.createLinearGradient(startX, startY, endX, endY);
+        tailGrad.addColorStop(0, s.tailColor);
+        tailGrad.addColorStop(1, s.tailTipColor);
+        ctx.strokeStyle = tailGrad;
+        ctx.lineWidth = tailW;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, endX, endY);
+        ctx.stroke();
+        if (s.tailFluffy) {
+          ctx.fillStyle = s.tailTipColor;
+          ctx.beginPath();
+          ctx.ellipse(
+            endX + Math.cos(tipAngle) * 1.2,
+            endY + Math.sin(tipAngle) * 1.2,
+            11.8 * (1 + tipSquash * 0.14),
+            10.2 * (1 - tipSquash * 0.1),
+            tipAngle,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        } else if (tipSquash > 0.05) {
+          ctx.fillStyle = s.tailTipColor;
+          ctx.beginPath();
+          ctx.ellipse(
+            endX,
+            endY,
+            tailW * 0.54 * (1 + tipSquash * 0.16),
+            tailW * 0.5 * (1 - tipSquash * 0.12),
+            tipAngle,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+        if (s.tailStripes && (s.stripeColor || s.tailTipColor)) {
+          const ringColor = s.stripeColor || s.tailTipColor;
+          ctx.strokeStyle = ringColor;
+          ctx.lineWidth = 3.2;
+          ctx.shadowBlur = 0;
+          for (const t2 of [0.24, 0.44, 0.64, 0.82]) {
+            const mt = 1 - t2;
+            const bx = mt * mt * mt * startX + 3 * mt * mt * t2 * cp1X + 3 * mt * t2 * t2 * cp2X + t2 * t2 * t2 * endX;
+            const by = mt * mt * mt * startY + 3 * mt * mt * t2 * cp1Y + 3 * mt * t2 * t2 * cp2Y + t2 * t2 * t2 * endY;
+            const tx = 3 * mt * mt * (cp1X - startX) + 6 * mt * t2 * (cp2X - cp1X) + 3 * t2 * t2 * (endX - cp2X);
+            const ty = 3 * mt * mt * (cp1Y - startY) + 6 * mt * t2 * (cp2Y - cp1Y) + 3 * t2 * t2 * (endY - cp2Y);
+            const tLen = Math.max(1, Math.hypot(tx, ty));
+            const nx = -ty / tLen * (tailW * 0.42);
+            const ny = tx / tLen * (tailW * 0.42);
+            ctx.beginPath();
+            ctx.moveTo(bx - nx, by - ny);
+            ctx.lineTo(bx + nx, by + ny);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+        return;
+      }
+      if (this.catBreed === "ragdoll") {
+        if (!this.chromaKeyBg) {
+          ctx.shadowColor = "rgba(48, 38, 30, 0.22)";
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 1.5;
+        }
+        ctx.strokeStyle = "#4e4239";
+        ctx.lineWidth = 23.5;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, endX, endY);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        const tailGrad = ctx.createLinearGradient(startX, startY, endX, endY);
+        tailGrad.addColorStop(0, "#8d7e6f");
+        tailGrad.addColorStop(0.5, "#726356");
+        tailGrad.addColorStop(1, "#584b40");
+        ctx.strokeStyle = tailGrad;
+        ctx.lineWidth = 20.2;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, endX, endY);
+        ctx.stroke();
+        ctx.fillStyle = "#584b40";
+        ctx.beginPath();
+        ctx.ellipse(
+          endX + Math.cos(tipAngle) * 1.2,
+          endY + Math.sin(tipAngle) * 1.2,
+          12.2 * (1 + tipSquash * 0.14),
+          10.6 * (1 - tipSquash * 0.1),
+          tipAngle,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        ctx.strokeStyle = "rgba(246, 240, 232, 0.26)";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(startX + 4, startY - 4);
+        ctx.bezierCurveTo(cp1X - 2, cp1Y - 4, cp2X - 3, cp2Y - 4, endX - 3, endY - 4);
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = "#141314";
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, endX, endY);
+        ctx.stroke();
+        if (tipSquash > 0.05) {
+          ctx.fillStyle = "#141314";
+          ctx.beginPath();
+          ctx.ellipse(
+            endX,
+            endY,
+            8.8 * (1 + tipSquash * 0.16),
+            8 * (1 - tipSquash * 0.12),
+            tipAngle,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+    drawCatBody(ctx, breath, purrShift) {
+      if (this.customSkin) {
+        this.drawCustomCatBody(ctx, this.customSkin, breath, purrShift);
+        return;
+      }
+      const isRagdoll = this.catBreed === "ragdoll";
+      const catBlack = "#141314";
+      const inkOutline = "#5d5148";
+      const leftPts = [];
+      const rightPts = [];
+      const scruffSlim = Math.min(1, this.scruffAmount) * 0.14;
+      const bellySwell = 1 + this.typingHunch * 0.04 + this.sleepAmount * 0.085 - scruffSlim;
+      const headCenter = this.spinePoint(0.24, breath);
+      const hcx = headCenter.x + purrShift;
+      const hcy = headCenter.y;
+      for (const slice of BODY_SLICES) {
+        const sp = this.spinePoint(slice.t, breath);
+        const widen = slice.t > 0.45 ? bellySwell : 1;
+        const hw = slice.hw * widen;
+        if (slice.t <= 0.38) {
+          const tiltW = slice.t <= 0.3 ? 1 : (0.42 - slice.t) / 0.12;
+          const ang = this.headTilt * tiltW;
+          const cosA = Math.cos(ang);
+          const sinA = Math.sin(ang);
+          const relY = sp.y - hcy;
+          const lx0 = sp.x + purrShift - hw - hcx;
+          const rx0 = sp.x + purrShift + hw - hcx;
+          leftPts.push({
+            x: hcx + lx0 * cosA - relY * sinA,
+            y: hcy + lx0 * sinA + relY * cosA
+          });
+          rightPts.push({
+            x: hcx + rx0 * cosA - relY * sinA,
+            y: hcy + rx0 * sinA + relY * cosA
+          });
+        } else {
+          leftPts.push({ x: sp.x + purrShift - hw, y: sp.y });
+          rightPts.push({ x: sp.x + purrShift + hw, y: sp.y });
+        }
+      }
+      const crownRelY = this.spinePoint(0.11, breath).y - hcy;
+      const crownPt = {
+        x: hcx - crownRelY * Math.sin(this.headTilt),
+        y: hcy + crownRelY * Math.cos(this.headTilt)
+      };
+      const basePt = this.spinePoint(1, breath);
+      ctx.save();
+      if (isRagdoll && !this.chromaKeyBg) {
+        ctx.shadowColor = "rgba(26, 30, 40, 0.24)";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 2;
+      }
+      ctx.fillStyle = isRagdoll ? "#f7f5f0" : catBlack;
+      ctx.strokeStyle = inkOutline;
+      ctx.lineWidth = 1.9;
+      const scruffFootDrop = Math.min(1, this.scruffAmount) * 12;
+      const scruffFootSway = Math.min(1, this.scruffAmount) * this.scruffSwing * 14;
+      const scruffFootRot = Math.min(1, this.scruffAmount) * this.scruffSwing * 0.24;
+      const scruffFootScaleX = 1 - Math.min(1, this.scruffAmount) * 0.14;
+      const scruffFootScaleY = 1 + Math.min(1, this.scruffAmount) * 0.24;
+      for (const [fx, fy, rx, ry] of [
+        [basePt.x - 42 + scruffFootSway, basePt.y - 3 + scruffFootDrop, 14.5 * scruffFootScaleX, 11.5 * scruffFootScaleY],
+        [basePt.x + 32 + scruffFootSway, basePt.y - 1 + scruffFootDrop, 15 * scruffFootScaleX, 11.5 * scruffFootScaleY]
+      ]) {
+        ctx.beginPath();
+        ctx.ellipse(fx, fy, rx, ry, scruffFootRot, 0, Math.PI * 2);
+        ctx.fill();
+        if (isRagdoll) {
+          ctx.save();
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+      const traceBodyPath = () => {
+        ctx.beginPath();
+        const crownCos = Math.cos(this.headTilt);
+        const crownSin = Math.sin(this.headTilt);
+        ctx.moveTo(leftPts[0].x + 14 * crownCos + 6 * crownSin, leftPts[0].y + 14 * crownSin - 6 * crownCos);
+        ctx.quadraticCurveTo(crownPt.x, crownPt.y - 2, rightPts[0].x - 14 * crownCos + 6 * crownSin, rightPts[0].y - 14 * crownSin - 6 * crownCos);
+        ctx.lineTo(rightPts[0].x, rightPts[0].y);
+        for (let i = 0; i < rightPts.length - 1; i++) {
+          const p0 = rightPts[i];
+          const p1 = rightPts[i + 1];
+          const mx = (p0.x + p1.x) * 0.5;
+          const my = (p0.y + p1.y) * 0.5;
+          ctx.quadraticCurveTo(p0.x, p0.y, mx, my);
+        }
+        const lastR = rightPts[rightPts.length - 1];
+        ctx.lineTo(lastR.x, lastR.y);
+        const lastL = leftPts[leftPts.length - 1];
+        ctx.quadraticCurveTo(basePt.x + purrShift, basePt.y + 6, lastL.x, lastL.y);
+        for (let i = leftPts.length - 1; i > 0; i--) {
+          const p0 = leftPts[i];
+          const p1 = leftPts[i - 1];
+          const mx = (p0.x + p1.x) * 0.5;
+          const my = (p0.y + p1.y) * 0.5;
+          ctx.quadraticCurveTo(p0.x, p0.y, mx, my);
+        }
+        ctx.lineTo(leftPts[0].x, leftPts[0].y);
+        ctx.closePath();
+      };
+      traceBodyPath();
+      if (isRagdoll) {
+        const furGrad = ctx.createRadialGradient(hcx, hcy + 68, 18, basePt.x, basePt.y - 60, 148);
+        furGrad.addColorStop(0, "#fbf9f3");
+        furGrad.addColorStop(0.68, "#f4f0e6");
+        furGrad.addColorStop(1, "#e8e2d6");
+        ctx.fillStyle = furGrad;
+        ctx.fill();
+        ctx.save();
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.clip();
+        const ragUpper = this.spinePoint(0.5, breath);
+        const ragLower = this.spinePoint(0.92, breath);
+        const ragTorsoTilt = Math.atan2(ragUpper.x - ragLower.x, Math.max(1, ragLower.y - ragUpper.y));
+        const midTorso = this.spinePoint(0.72, breath);
+        for (const sgn of [-1, 1]) {
+          const flankGrad = ctx.createRadialGradient(
+            midTorso.x + purrShift + sgn * 70,
+            midTorso.y + 8,
+            14,
+            midTorso.x + purrShift + sgn * 50,
+            midTorso.y + 10,
+            72
+          );
+          flankGrad.addColorStop(0, "rgba(130, 115, 100, 0.78)");
+          flankGrad.addColorStop(0.5, "rgba(156, 141, 126, 0.45)");
+          flankGrad.addColorStop(0.82, "rgba(178, 165, 150, 0.14)");
+          flankGrad.addColorStop(1, "rgba(190, 178, 164, 0.0)");
+          ctx.fillStyle = flankGrad;
+          ctx.beginPath();
+          ctx.ellipse(midTorso.x + purrShift + sgn * 60, midTorso.y + 8, 52, 84, sgn * -0.14 + ragTorsoTilt, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const neckSp = this.spinePoint(0.47, breath);
+        ctx.strokeStyle = "rgba(182, 170, 156, 0.36)";
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(neckSp.x + purrShift, neckSp.y - 2, 34, 0.22 * Math.PI, 0.78 * Math.PI);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(neckSp.x + purrShift - 16, neckSp.y + 18, 14, 0.18 * Math.PI, 0.72 * Math.PI);
+        ctx.arc(neckSp.x + purrShift + 16, neckSp.y + 18, 14, 0.28 * Math.PI, 0.82 * Math.PI);
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(hcx, hcy);
+        ctx.rotate(this.headTilt);
+        const maskShift = this.faceTurnX * 0.72;
+        const capGrad = ctx.createLinearGradient(0, -40, 0, 22);
+        capGrad.addColorStop(0, "#8d7d6e");
+        capGrad.addColorStop(0.42, "#9e8e7f");
+        capGrad.addColorStop(0.84, "#b3a495");
+        capGrad.addColorStop(1, "rgba(186, 173, 158, 0.14)");
+        ctx.fillStyle = capGrad;
+        ctx.shadowColor = "rgba(138, 122, 108, 0.45)";
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.moveTo(-74, -44);
+        ctx.lineTo(74, -44);
+        ctx.lineTo(70, 20);
+        ctx.quadraticCurveTo(maskShift + 42, 18, maskShift + 26, 9);
+        ctx.quadraticCurveTo(maskShift + 17, 0, maskShift + 13.5, -13);
+        ctx.quadraticCurveTo(maskShift + 7, -21.5, maskShift, -22.5);
+        ctx.quadraticCurveTo(maskShift - 7, -21.5, maskShift - 13.5, -13);
+        ctx.quadraticCurveTo(maskShift - 17, 0, maskShift - 26, 9);
+        ctx.quadraticCurveTo(maskShift - 42, 18, -70, 20);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(208, 194, 176, 0.58)";
+        ctx.beginPath();
+        ctx.ellipse(maskShift, -32, 18, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(116, 100, 86, 0.40)";
+        ctx.beginPath();
+        ctx.ellipse(-44 + maskShift * 0.4, -10, 21, 22, -0.18, 0, Math.PI * 2);
+        ctx.ellipse(44 + maskShift * 0.4, -10, 21, 22, 0.18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.restore();
+        ctx.save();
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        traceBodyPath();
+        ctx.strokeStyle = inkOutline;
+        ctx.lineWidth = 1.8;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.fillStyle = catBlack;
+        ctx.fill();
+      }
+      ctx.save();
+      ctx.translate(hcx, hcy);
+      ctx.rotate(this.headTilt);
+      const nowEar = performance.now();
+      const earAct = this.idleAct;
+      const earActU = earAct && earAct.kind === "ear" ? Math.max(0, Math.min(1, (nowEar - earAct.t0) / earAct.dur)) : 0;
+      const lFlick = earAct && earAct.kind === "ear" && earAct.side === -1 ? Math.sin(earActU * Math.PI * 3) * 0.24 * (1 - earActU) : 0;
+      const rFlick = earAct && earAct.kind === "ear" && earAct.side === 1 ? Math.sin(earActU * Math.PI * 3) * 0.24 * (1 - earActU) : 0;
+      const lTwitch = Math.sin(this.earTwitchLeft * Math.PI) * 0.12 + lFlick + this.groomEarPressLeft * 0.44;
+      const rTwitch = Math.sin(this.earTwitchRight * Math.PI) * 0.12 + rFlick + this.groomEarPressRight * 0.44;
+      const earPerk = this.earPerkSpring.x;
+      const airplaneDrop = Math.max(0, -earPerk) * 11;
+      const airplaneSpread = Math.max(0, -earPerk) * 6;
+      const drawOneEar = (sideSign, twitch) => {
+        ctx.save();
+        ctx.translate(sideSign * (33 + airplaneSpread) + this.faceTurnX * 0.18, -28 + airplaneDrop);
+        ctx.rotate(sideSign * (0.08 - earPerk + twitch));
+        const earPath = () => {
+          ctx.beginPath();
+          ctx.moveTo(sideSign * 19, 20);
+          ctx.bezierCurveTo(sideSign * 19, -8, sideSign * 12, -23, sideSign * 3, -21);
+          ctx.bezierCurveTo(sideSign * -8, -18, sideSign * -16, -6, sideSign * -21, 8);
+          ctx.closePath();
+        };
+        if (isRagdoll) {
+          const earGrad = ctx.createLinearGradient(0, -23, 0, 18);
+          earGrad.addColorStop(0, "#463b33");
+          earGrad.addColorStop(0.42, "#625449");
+          earGrad.addColorStop(0.82, "#8b7c6e");
+          earGrad.addColorStop(1, "#9c8d7e");
+          ctx.fillStyle = earGrad;
+          earPath();
+          ctx.fill();
+          ctx.save();
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+          ctx.strokeStyle = "#473c34";
+          ctx.lineWidth = 1.9;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(sideSign * 19, 17);
+          ctx.bezierCurveTo(sideSign * 19, -8, sideSign * 12, -23, sideSign * 3, -21);
+          ctx.bezierCurveTo(sideSign * -8, -18, sideSign * -16, -6, sideSign * -19, 5);
+          ctx.stroke();
+          ctx.fillStyle = "#dec4be";
+          ctx.beginPath();
+          ctx.moveTo(sideSign * 11, 10);
+          ctx.bezierCurveTo(sideSign * 11, -3, sideSign * 7, -13, sideSign * 2, -11);
+          ctx.bezierCurveTo(sideSign * -4, -9, sideSign * -9, -1, sideSign * -10, 8);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "rgba(252, 249, 242, 0.90)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(sideSign * -7, 6);
+          ctx.quadraticCurveTo(sideSign * -1, 3, sideSign * 5, 6);
+          ctx.moveTo(sideSign * -4, 10);
+          ctx.quadraticCurveTo(sideSign * 2, 7.5, sideSign * 8, 10);
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.fillStyle = catBlack;
+          earPath();
+          ctx.fill();
+        }
+        ctx.restore();
+      };
+      this.drawHeadphonesBack(ctx);
+      drawOneEar(-1, lTwitch);
+      drawOneEar(1, rTwitch);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      const wShift = this.faceTurnX * 0.72;
+      const blushBoost = Math.max(this.squintAmount, this.chinAmount * 1.15, this.kneadAmount * 0.85, this.treatBlissAmt * 1.25);
+      if (isRagdoll) {
+        if (blushBoost > 0.12) {
+          ctx.fillStyle = `rgba(244, 146, 166, ${(0.44 * Math.min(1.25, blushBoost)).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.ellipse(wShift - 30, 13, 8.5, 4.6, -0.08, 0, Math.PI * 2);
+          ctx.ellipse(wShift + 30, 13, 8.5, 4.6, 0.08, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const mouthOpen = Math.max(this.yawnAmount, this.tailYowlAmount);
+        const treatSniffY = this.treatPhase === "approach" ? Math.sin(this.treatSniffPhase) * 1.1 : this.treatPhase === "licking" ? Math.sin(this.treatLickPhase) * 0.8 : 0;
+        const noseWiggleY = -1.4 * this.boopCrossEye - 1.3 * Math.max(this.yawnAmount, this.tailYowlAmount * 0.85) + treatSniffY;
+        ctx.fillStyle = "#ee8e9e";
+        ctx.beginPath();
+        ctx.moveTo(wShift - 4.1, 9.6 + noseWiggleY);
+        ctx.quadraticCurveTo(wShift, 8.5 + noseWiggleY, wShift + 4.1, 9.6 + noseWiggleY);
+        ctx.quadraticCurveTo(wShift + 3.2, 13.8 + noseWiggleY, wShift, 14.3 + noseWiggleY);
+        ctx.quadraticCurveTo(wShift - 3.2, 13.8 + noseWiggleY, wShift - 4.1, 9.6 + noseWiggleY);
+        ctx.closePath();
+        ctx.fill();
+        if (mouthOpen < 0.12) {
+          ctx.save();
+          ctx.globalAlpha = 1 - mouthOpen / 0.12;
+          ctx.strokeStyle = "rgba(72, 77, 92, 0.80)";
+          ctx.lineWidth = 1.35;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(wShift - 5.8, 16.6);
+          ctx.quadraticCurveTo(wShift - 2.9, 19.6, wShift, 16.4);
+          ctx.quadraticCurveTo(wShift + 2.9, 19.6, wShift + 5.8, 16.6);
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else if (this.chinAmount > 0.2 || this.privacyClose > 0.22 || this.treatBlissAmt > 0.16) {
+        const blushAmt = Math.max(this.chinAmount, this.privacyClose * 0.95, this.treatBlissAmt * 1.25);
+        const blushY = this.privacyClose > 0.22 ? 17.5 : 14;
+        ctx.fillStyle = `rgba(255, 168, 186, ${(0.34 * blushAmt).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(wShift - 30, blushY, 7.8, 4.2, -0.08, 0, Math.PI * 2);
+        ctx.ellipse(wShift + 30, blushY, 7.8, 4.2, 0.08, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      this.drawYawnOrLickMouth(ctx, wShift, isRagdoll ? "#473c34" : "#582937");
+      ctx.strokeStyle = isRagdoll ? "rgba(98, 86, 76, 0.52)" : "rgba(205, 208, 214, 0.54)";
+      ctx.lineWidth = isRagdoll ? 1.15 : 1.05;
+      ctx.lineCap = "round";
+      const leftLen = Math.max(8, 12 - this.faceTurnX * 0.55);
+      const rightLen = Math.max(8, 12 + this.faceTurnX * 0.55);
+      for (let i = 0; i < 3; i++) {
+        const wy = 16 + i * 5;
+        const slant = 2 + i * 1.1;
+        ctx.beginPath();
+        ctx.moveTo(-34 + wShift, wy);
+        ctx.lineTo(-34 + wShift - leftLen, wy + slant);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(34 + wShift, wy);
+        ctx.lineTo(34 + wShift + rightLen, wy + slant);
+        ctx.stroke();
+      }
+      this.drawEyes(ctx, wShift, -1);
+      this.drawHeadphonesFront(ctx);
+      ctx.restore();
+      ctx.restore();
+    }
+    getHeadphoneLedColors() {
+      const rgbMix = 0.5 + 0.5 * Math.sin(this.elapsed * 2.3 + this.typingEnergy * 2);
+      const pulse = 0.88 + 0.12 * Math.sin(this.elapsed * 5.2) + this.typingEnergy * 0.14;
+      const t2 = rgbMix * 0.58;
+      const r = Math.min(255, Math.round((212 * (1 - t2) + 61 * t2) * pulse));
+      const g = Math.min(255, Math.round((245 * (1 - t2) + 242 * t2) * pulse));
+      const b = Math.min(255, Math.round((61 * (1 - t2) + 232 * t2) * pulse));
+      return {
+        ring: `rgb(${r}, ${g}, ${b})`,
+        glow: `rgba(${r}, ${g}, ${b}, 0.58)`,
+        mic: `rgba(82, 247, 212, ${(0.82 + 0.18 * Math.sin(this.elapsed * 3.8)).toFixed(2)})`
+      };
+    }
+    /** Pass 1 (behind ears): sleek arched padded gaming headband + titanium sliders! */
+    drawHeadphonesBack(ctx) {
+      const hs = Math.max(0, Math.min(1.18, this.headsetSpring.x));
+      if (hs <= 0.015) return;
+      const settled = Math.min(1, hs);
+      const dropY = -(1 - settled) * 38;
+      const sc = 0.86 + 0.14 * settled + Math.max(0, hs - 1) * 0.12;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, settled * 1.45);
+      ctx.translate(0, dropY);
+      ctx.scale(sc, sc);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const traceArch = (inset = 0) => {
+        ctx.beginPath();
+        ctx.moveTo(-64 + inset * 0.7, 4);
+        ctx.bezierCurveTo(-66 + inset * 0.7, -34 + inset, -34, -56 + inset, 0, -56 + inset);
+        ctx.bezierCurveTo(34, -56 + inset, 66 - inset * 0.7, -34 + inset, 64 - inset * 0.7, 4);
+      };
+      traceArch(0);
+      ctx.strokeStyle = "#6f7e99";
+      ctx.lineWidth = 12.2;
+      ctx.stroke();
+      traceArch(0);
+      ctx.strokeStyle = "#242a36";
+      ctx.lineWidth = 10;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-26, -54.2);
+      ctx.quadraticCurveTo(0, -58.5, 26, -54.2);
+      ctx.strokeStyle = "rgba(216, 228, 248, 0.36)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-28, -48.5);
+      ctx.quadraticCurveTo(0, -52.5, 28, -48.5);
+      ctx.strokeStyle = "#3b4454";
+      ctx.lineWidth = 5.4;
+      ctx.stroke();
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(s * 62.5, -14);
+        ctx.lineTo(s * 64, 2);
+        ctx.strokeStyle = "#a2afc4";
+        ctx.lineWidth = 6.2;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    /** Pass 2 (in front of cheeks): plush over-ear cups, glowing LED rings & curved boom mic! */
+    drawHeadphonesFront(ctx) {
+      const hs = Math.max(0, Math.min(1.18, this.headsetSpring.x));
+      if (hs <= 0.015) return;
+      const settled = Math.min(1, hs);
+      const dropY = -(1 - settled) * 38;
+      const sc = 0.86 + 0.14 * settled + Math.max(0, hs - 1) * 0.12;
+      const led = this.getHeadphoneLedColors();
+      const turnShift = this.faceTurnX * 0.25;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, settled * 1.45);
+      ctx.translate(0, dropY);
+      ctx.scale(sc, sc);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      for (const s of [-1, 1]) {
+        ctx.save();
+        ctx.translate(s * 60 + turnShift * 0.5, 5);
+        ctx.rotate(s * 0.09);
+        ctx.fillStyle = "#384050";
+        ctx.strokeStyle = "#1b1f29";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(-s * 3.5, 0, 10.5, 19.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        const cupGrad = ctx.createLinearGradient(-10, -18, 10, 18);
+        cupGrad.addColorStop(0, "#363e4f");
+        cupGrad.addColorStop(0.55, "#242934");
+        cupGrad.addColorStop(1, "#191d26");
+        ctx.fillStyle = cupGrad;
+        ctx.strokeStyle = "#8fa0bd";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(s * 4.2, 0, 10.2, 18.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.save();
+        ctx.shadowColor = led.glow;
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = led.ring;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(s * 6, 0, 5.4, 11.4, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = led.ring;
+        ctx.beginPath();
+        ctx.ellipse(s * 6.4, 0, 1.9, 2.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.restore();
+      }
+      const mx0 = -60 + turnShift * 0.5;
+      const mxTip = -22 + this.faceTurnX * 0.55;
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#5c6980";
+      ctx.lineWidth = 4.6;
+      ctx.beginPath();
+      ctx.moveTo(mx0, 14);
+      ctx.quadraticCurveTo(mx0 + 6, 29, mxTip, 23);
+      ctx.stroke();
+      ctx.strokeStyle = "#1f242f";
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(mx0, 14);
+      ctx.quadraticCurveTo(mx0 + 6, 29, mxTip, 23);
+      ctx.stroke();
+      ctx.fillStyle = "#a2afc4";
+      ctx.beginPath();
+      ctx.arc(mx0, 14, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#333b4a";
+      ctx.strokeStyle = "#73829c";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(mxTip + 2.5, 22.4, 5.6, 3.8, -0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = led.mic;
+      ctx.shadowColor = led.mic;
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.arc(mxTip + 6.2, 21.5, 1.7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.restore();
+    }
+    /** Expressive kitten yawn or angry "老吴~" feline "ω"-lipped yowl mouth (both with soft pink tongue & proper cat muzzle!). */
+    drawYawnOrLickMouth(ctx, cx, rimColor) {
+      const mouthOpen = Math.max(this.yawnAmount, this.tailYowlAmount);
+      if (mouthOpen > 0.04) {
+        const y = Math.min(1, mouthOpen);
+        const isYowl = this.tailYowlAmount > this.yawnAmount;
+        ctx.save();
+        if (isYowl) {
+          const topY2 = 16.8;
+          const w2 = (4.4 + y * 5) * this.tailYowlWidth;
+          const h2 = 2 + y * 10.6;
+          ctx.beginPath();
+          ctx.moveTo(cx, topY2 + 1.3);
+          ctx.quadraticCurveTo(cx + w2 * 0.52, topY2 - 0.9, cx + w2, topY2 + 1.8);
+          ctx.bezierCurveTo(cx + w2 * 1.06, topY2 + h2 * 0.56, cx + w2 * 0.68, topY2 + h2, cx, topY2 + h2);
+          ctx.bezierCurveTo(cx - w2 * 0.68, topY2 + h2, cx - w2 * 1.06, topY2 + h2 * 0.56, cx - w2, topY2 + 1.8);
+          ctx.quadraticCurveTo(cx - w2 * 0.52, topY2 - 0.9, cx, topY2 + 1.3);
+          ctx.closePath();
+          ctx.fillStyle = "#632234";
+          ctx.fill();
+          ctx.save();
+          ctx.clip();
+          ctx.fillStyle = "#ff8fa8";
+          ctx.beginPath();
+          ctx.ellipse(cx, topY2 + h2 * 0.86, w2 * 0.72, h2 * 0.42, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(165, 52, 82, 0.34)";
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(cx, topY2 + h2 * 0.58);
+          ctx.lineTo(cx, topY2 + h2 * 0.95);
+          ctx.stroke();
+          ctx.restore();
+          ctx.strokeStyle = rimColor;
+          ctx.lineWidth = 1.25;
+          ctx.lineJoin = "round";
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+        const topY = 17.2;
+        const w = 4.2 + y * 5.2;
+        const h = 2 + y * 11.4;
+        ctx.beginPath();
+        ctx.moveTo(cx, topY + 1.4);
+        ctx.quadraticCurveTo(cx + w * 0.52, topY - 1.1, cx + w, topY + 2);
+        ctx.bezierCurveTo(cx + w * 1.12, topY + h * 0.58, cx + w * 0.72, topY + h, cx, topY + h);
+        ctx.bezierCurveTo(cx - w * 0.72, topY + h, cx - w * 1.12, topY + h * 0.58, cx - w, topY + 2);
+        ctx.quadraticCurveTo(cx - w * 0.52, topY - 1.1, cx, topY + 1.4);
+        ctx.closePath();
+        ctx.fillStyle = "#6d2c3e";
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        ctx.fillStyle = "#ff9bb3";
+        ctx.beginPath();
+        ctx.ellipse(cx, topY + h * 0.88, w * 0.78, h * 0.44, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(180, 62, 92, 0.35)";
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(cx, topY + h * 0.58);
+        ctx.lineTo(cx, topY + h * 0.96);
+        ctx.stroke();
+        ctx.restore();
+        ctx.strokeStyle = rimColor;
+        ctx.lineWidth = 1.3;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+      const treatTongueLick = this.treatPhase === "licking" ? 0.5 + 0.5 * Math.sin(this.treatLickPhase) : 0;
+      const treatLipSweep = this.treatPhase === "afterglow" ? Math.max(0, Math.sin(this.treatLickPhase)) * 0.72 : 0;
+      const treatTongueAmt = Math.max(treatTongueLick * this.treatLickAmt, treatLipSweep);
+      if (this.groomLickAmount > 0.08 || treatTongueAmt > 0.08) {
+        const useTreat = treatTongueAmt >= this.groomLickAmount;
+        const l = Math.min(1, useTreat ? treatTongueAmt : this.groomLickAmount);
+        const sweepX = useTreat && this.treatPhase === "afterglow" ? Math.sin(this.treatLickPhase * 0.5) * 4.2 : 0;
+        ctx.save();
+        ctx.fillStyle = "#ff9bb3";
+        ctx.strokeStyle = "#6c2a3a";
+        ctx.lineWidth = 1.05;
+        ctx.beginPath();
+        ctx.ellipse(
+          cx + sweepX,
+          (useTreat ? 19.8 : 19.4) + l * (useTreat ? 4.2 : 2.6),
+          (useTreat ? 4.4 : 3.6) * l + 1.1,
+          (useTreat ? 5.2 : 4.2) * l + 1,
+          sweepX * 0.04,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    /** Draws a crisp spinning Archimedean spiral inside the clipped 2D eye ellipse (蚊香眼 🌀). */
+    drawDizzySpiralEye(ctx, rx, openRy, side, strokeColor, dizzyAmt) {
+      const turns = 2.25;
+      const maxTheta = turns * Math.PI * 2;
+      const steps = 44;
+      const maxR = 0.86;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, dizzyAmt));
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = Math.max(1.85, Math.min(rx, openRy) * 0.165);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const theta = u * maxTheta;
+        const angle = side * theta - side * this.dizzyPhase;
+        const rad = u * maxR;
+        const x = Math.cos(angle) * rad * rx;
+        const y = Math.sin(angle) * rad * openRy;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      const gx = Math.cos(this.dizzyPhase * 0.45 * side) * rx * 0.34;
+      const gy = Math.sin(this.dizzyPhase * 0.45 * side) * openRy * 0.34;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.56)";
+      ctx.beginPath();
+      ctx.arc(gx, gy, Math.max(1.5, Math.min(rx, openRy) * 0.14), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    drawEyes(ctx, cx, eyeY) {
+      const isRagdoll = this.catBreed === "ragdoll";
+      const nowEye = performance.now();
+      const slowBlinkVal = this.idleAct && this.idleAct.kind === "slowBlink" ? 0.92 * Math.sin(Math.max(0, Math.min(1, (nowEye - this.idleAct.t0) / this.idleAct.dur)) * Math.PI) : 0;
+      const blinkVal = Math.max(this.isBlinking ? 1 - Math.abs(this.blinkProgress - 1) : 0, slowBlinkVal);
+      const yawnClose = Math.min(1, this.yawnAmount * 1.45);
+      const stretchClose = Math.min(1, this.stretchAmount * 1.25);
+      const groomClose = Math.min(0.85, this.groomAmount * 0.95);
+      const closedness = Math.max(
+        blinkVal,
+        this.squintAmount * 0.85,
+        this.privacyClose,
+        this.sleepAmount,
+        this.dozeLidClose,
+        yawnClose,
+        stretchClose,
+        groomClose
+      );
+      const curious = Math.min(1, this.curiousAmount);
+      const scruff = Math.min(1, this.scruffAmount);
+      const cross = this.crossAmount;
+      const eyeXs = [cx - 23, cx + 23];
+      const rx = (14.8 + this.typingHunch * 1) * (1 + curious * 0.06 + scruff * 0.09);
+      const ry = (13.4 - this.typingHunch * 0.5) * (1 + curious * 0.09 + scruff * 0.13);
+      for (let idx = 0; idx < 2; idx++) {
+        const ex = eyeXs[idx];
+        ctx.save();
+        ctx.translate(ex, eyeY);
+        if (this.privacyClose > 0.45 || this.sleepAmount > 0.52) {
+          ctx.strokeStyle = isRagdoll ? "#212533" : "#d4f044";
+          ctx.lineWidth = 2.9;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-13.5, -0.5);
+          ctx.quadraticCurveTo(0, 5.2, 13.5, -0.5);
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        const forceOpen = this.boopCrossEye > 0.05 || this.dizzyAmount > 0.05;
+        if (!forceOpen && (yawnClose > 0.48 || stretchClose > 0.52)) {
+          ctx.strokeStyle = isRagdoll ? "#212533" : "#d4f044";
+          ctx.lineWidth = 3;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-12.5, 2);
+          ctx.quadraticCurveTo(0, -5.2, 12.5, 2);
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        if (!forceOpen && (this.treatBlissAmt > 0.36 || this.chinAmount > 0.36 && blinkVal < 0.3)) {
+          ctx.strokeStyle = isRagdoll ? "#212533" : "#d4f044";
+          ctx.lineWidth = 2.9;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-13, 2.6);
+          ctx.quadraticCurveTo(0, -4.4, 13, 2.6);
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        if (!forceOpen && (this.squintAmount > 0.38 || groomClose > 0.48) && blinkVal < 0.3) {
+          if (isRagdoll) {
+            ctx.strokeStyle = "rgba(174, 224, 255, 0.72)";
+            ctx.lineWidth = 4.4;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-12.5, 0.2);
+            ctx.quadraticCurveTo(0, 2.2, 12.5, 1.8);
+            ctx.stroke();
+            ctx.strokeStyle = "#212533";
+            ctx.lineWidth = 2.7;
+            ctx.beginPath();
+            ctx.moveTo(-13.5, -0.5);
+            ctx.quadraticCurveTo(0, 1.4, 13.5, 1.2);
+            ctx.stroke();
+          } else {
+            ctx.strokeStyle = "#d4f044";
+            ctx.lineWidth = 2.9;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-13.5, -0.5);
+            ctx.quadraticCurveTo(0, 1.4, 13.5, 1.2);
+            ctx.stroke();
+          }
+          ctx.restore();
+          continue;
+        }
+        const closednessEff = this.dizzyAmount > 0.05 ? 0 : closedness;
+        const openRy = Math.max(1.2, ry * (1 - closednessEff));
+        const curiousTilt = (idx === 0 ? -0.1 : 0.1) * (0.25 + this.typingHunch * 0.75) * (1 - scruff * 0.8);
+        ctx.rotate(curiousTilt);
+        const suspLid = Math.max(this.tailGlanceAmount * 0.45, this.treatImpatientAmt * 0.62);
+        const hasGrumpyLid = this.dizzyAmount < 0.2 && (cross > 0.04 || suspLid > 0.04);
+        const lidEff = Math.max(cross, suspLid);
+        const innerDrop = -openRy + openRy * 0.9 * lidEff;
+        const outerDrop = -openRy + openRy * 0.56 * lidEff;
+        const leftDrop = idx === 0 ? outerDrop : innerDrop;
+        const rightDrop = idx === 0 ? innerDrop : outerDrop;
+        ctx.save();
+        if (hasGrumpyLid) {
+          ctx.beginPath();
+          ctx.moveTo(-rx - 4, leftDrop);
+          ctx.lineTo(rx + 4, rightDrop);
+          ctx.lineTo(rx + 4, openRy + 4);
+          ctx.lineTo(-rx - 4, openRy + 4);
+          ctx.closePath();
+          ctx.clip();
+        }
+        if (isRagdoll) {
+          const irisGrad = ctx.createLinearGradient(0, -openRy, 0, openRy);
+          irisGrad.addColorStop(0, "#2c5594");
+          irisGrad.addColorStop(0.5, "#5a94d6");
+          irisGrad.addColorStop(1, "#a3d2f2");
+          ctx.fillStyle = irisGrad;
+        } else {
+          ctx.fillStyle = "#d4f044";
+        }
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, openRy, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        if (openRy > 3.2) {
+          const normalAlpha = 1 - this.dizzyAmount;
+          if (normalAlpha > 0.02) {
+            ctx.save();
+            if (normalAlpha < 0.99) ctx.globalAlpha *= normalAlpha;
+            const boopShrink = 1 - this.boopCrossEye * 0.26;
+            const pupilRx = Math.min(
+              rx - 2.4,
+              (6.2 + curious * 4.2 + scruff * 3.4 + this.typingEnergy * 0.8) * (1 - cross * 0.34) * boopShrink
+            );
+            const pupilRy = Math.min(
+              openRy - 1.4,
+              (8.8 + curious * 1.9 + scruff * 2.2) * (1 - cross * 0.08) * boopShrink
+            );
+            const maxTravelX = Math.max(2.6, rx - pupilRx - 1);
+            const maxTravelY = Math.max(2.2, openRy - pupilRy - 0.6);
+            const crossEyeDir = idx === 0 ? 1 : -1;
+            const gazeXEff = this.eyeLookX * (1 - this.boopCrossEye) + crossEyeDir * 1 * this.boopCrossEye;
+            const gazeYEff = this.eyeLookY * (1 - this.boopCrossEye) + 0.48 * this.boopCrossEye;
+            const px = Math.max(-maxTravelX, Math.min(maxTravelX, gazeXEff * maxTravelX));
+            const py = Math.max(-maxTravelY, Math.min(maxTravelY, gazeYEff * maxTravelY));
+            ctx.fillStyle = isRagdoll ? "#101624" : "#0e0e10";
+            ctx.beginPath();
+            ctx.ellipse(px, py, pupilRx, pupilRy, 0, 0, Math.PI * 2);
+            ctx.fill();
+            const sparkleBoost = Math.max(curious, scruff * 0.75, this.boopCrossEye * 0.65);
+            if (isRagdoll || sparkleBoost > 0.25) {
+              const ca = isRagdoll ? 0.94 : Math.min(0.92, sparkleBoost * 0.95);
+              ctx.fillStyle = `rgba(255, 255, 255, ${ca.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(px - 3.6 - sparkleBoost * 0.8, py - 4 - sparkleBoost * 0.5, 2.5 + sparkleBoost * 0.7, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = `rgba(255, 255, 255, ${(ca * 0.76).toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(px + 3.2, py + 3.2, 1.2 + sparkleBoost * 0.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          if (this.dizzyAmount > 0.02) {
+            this.drawDizzySpiralEye(ctx, rx, openRy, idx === 0 ? -1 : 1, isRagdoll ? "#101624" : "#0e0e10", this.dizzyAmount);
+          }
+        }
+        ctx.restore();
+        if (isRagdoll && openRy > 2.2) {
+          ctx.strokeStyle = "rgba(34, 39, 54, 0.85)";
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, openRy, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+        if (hasGrumpyLid && isRagdoll && openRy > 2.2) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx + 0.9, openRy + 0.9, 0, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.strokeStyle = "rgba(34, 39, 54, 0.88)";
+          ctx.lineWidth = 1.9;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-rx - 2, leftDrop);
+          ctx.lineTo(rx + 2, rightDrop);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+    }
+    getTablet2DMetrics() {
+      const cx = this.keyboardLayout === "108" ? 48 : this.keyboardLayout === "98" ? 46 : 48;
+      const cy = this.mouseBaseY + this.deskHopY * 1.35 + 4;
+      const w = 68;
+      const h = 50;
+      const tilt = -0.055;
+      const padLeft = -16;
+      const padTop = -19;
+      const padW = 46;
+      const padH = 38;
+      const localNibX = padLeft + padW * 0.5 + this.tabletPenX * (padW * 0.39);
+      const localNibY = padTop + padH * 0.5 + this.tabletPenY * (padH * 0.37);
+      const c = Math.cos(tilt);
+      const s = Math.sin(tilt);
+      return {
+        cx,
+        cy,
+        w,
+        h,
+        tilt,
+        padLeft,
+        padTop,
+        padW,
+        padH,
+        nibX: cx + localNibX * c - localNibY * s,
+        nibY: cy + localNibX * s + localNibY * c
+      };
+    }
+    drawDrawingTablet(ctx) {
+      const tm = this.getTablet2DMetrics();
+      const colors = this.getMouseButtonColors();
+      const now = performance.now();
+      const lPress = this.mouseLeftPress;
+      const rPress = this.mouseRightPress;
+      ctx.save();
+      ctx.translate(tm.cx, tm.cy);
+      ctx.rotate(tm.tilt);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.28)";
+      this.roundRect(ctx, -tm.w * 0.5 + 1.5, -tm.h * 0.5 + 3.2, tm.w, tm.h, 7);
+      ctx.fill();
+      const bodyGrad = ctx.createLinearGradient(0, -tm.h * 0.5, 0, tm.h * 0.5);
+      bodyGrad.addColorStop(0, "#2c303b");
+      bodyGrad.addColorStop(1, "#1e212a");
+      ctx.fillStyle = bodyGrad;
+      this.roundRect(ctx, -tm.w * 0.5, -tm.h * 0.5, tm.w, tm.h, 6.5);
+      ctx.fill();
+      const ledOn = Math.max(lPress, rPress * 0.6) > 0.1;
+      ctx.fillStyle = ledOn ? colors.left : "#535b6e";
+      this.roundRect(ctx, -tm.w * 0.5 + 4.5, -tm.h * 0.5 + 5, 8.5, 2.6, 1.3);
+      ctx.fill();
+      for (let i = 0; i < 4; i++) {
+        const ky = -13.5 + i * 8.6;
+        ctx.fillStyle = "#484f60";
+        this.roundRect(ctx, -tm.w * 0.5 + 4.5, ky, 8.5, 6.2, 1.8);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(18, 20, 26, 0.72)";
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#363c4b";
+      this.roundRect(ctx, tm.padLeft, tm.padTop, tm.padW, tm.padH, 3.6);
+      ctx.fill();
+      ctx.save();
+      this.roundRect(ctx, tm.padLeft, tm.padTop, tm.padW, tm.padH, 3.6);
+      ctx.clip();
+      ctx.strokeStyle = "rgba(218, 226, 245, 0.36)";
+      ctx.lineWidth = 1.1;
+      ctx.lineCap = "round";
+      const inset = 3.2;
+      const tick = 4.2;
+      const x0 = tm.padLeft + inset;
+      const y0 = tm.padTop + inset;
+      const x1 = tm.padLeft + tm.padW - inset;
+      const y1 = tm.padTop + tm.padH - inset;
+      for (const [cx, cy, sx, sy] of [
+        [x0, y0, 1, 1],
+        [x1, y0, -1, 1],
+        [x0, y1, 1, -1],
+        [x1, y1, -1, -1]
+      ]) {
+        ctx.beginPath();
+        ctx.moveTo(cx + sx * tick, cy);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx, cy + sy * tick);
+        ctx.stroke();
+      }
+      if (this.tabletStrokes.length > 1) {
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        for (let i = 1; i < this.tabletStrokes.length; i++) {
+          const p0 = this.tabletStrokes[i - 1];
+          const p1 = this.tabletStrokes[i];
+          if (p1.breakLine) continue;
+          const alpha = Math.max(0, 1 - (now - p1.at) / 1350);
+          if (alpha <= 0.01) continue;
+          const sx0 = tm.padLeft + p0.u * tm.padW;
+          const sy0 = tm.padTop + p0.v * tm.padH;
+          const sx1 = tm.padLeft + p1.u * tm.padW;
+          const sy1 = tm.padTop + p1.v * tm.padH;
+          ctx.globalAlpha = alpha * 0.38;
+          ctx.strokeStyle = colors.left;
+          ctx.lineWidth = 3.8;
+          ctx.beginPath();
+          ctx.moveTo(sx0, sy0);
+          ctx.lineTo(sx1, sy1);
+          ctx.stroke();
+          ctx.globalAlpha = alpha * 0.96;
+          ctx.strokeStyle = colors.left;
+          ctx.lineWidth = 1.85;
+          ctx.beginPath();
+          ctx.moveTo(sx0, sy0);
+          ctx.lineTo(sx1, sy1);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+      ctx.strokeStyle = "#15171d";
+      ctx.lineWidth = 1.55;
+      this.roundRect(ctx, -tm.w * 0.5, -tm.h * 0.5, tm.w, tm.h, 6.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+    getGamepad2DAnchor() {
+      const baseScale = 1.12;
+      const sq = this.gpBounce * 0.048;
+      return {
+        cx: this.catCenterX,
+        cy: this.kbCenterY - 8 + this.deskHopY * 0.45 + sq * 4.5,
+        scaleX: baseScale * (1 + sq * 0.32),
+        scaleY: baseScale * (1 - sq * 0.65)
+      };
+    }
+    /**
+     * Plan A 2D 3-limb coordination solver (1:1 parity with 3D `gamepadLimbTargets`):
+     * - Screen-RIGHT paw (`right`, cat's LEFT hand): Left Stick cap / D-Pad arms / LB·LT
+     * - Screen-LEFT paw (`left`, cat's RIGHT hand): exact ABXY button(s) / Right Stick cap / RB·RT
+     * - Signature 2D Cat Tail (`tail`, 3rd hand!): whips onto LT/LB, RT/RB, D-Pad (when Left Stick busy),
+     *   Right Stick (when ABXY busy), or START/BACK!
+     */
+    computeGamepad2DLimbs() {
+      const a = this.getGamepad2DAnchor();
+      const toScreen = (px, py) => ({
+        x: a.cx - px * a.scaleX,
+        y: a.cy - py * a.scaleY
+      });
+      const btns = this.gpTarget.buttons;
+      const lsActive = Math.hypot(this.gpSmLx, this.gpSmLy) > 0.05;
+      const rsActive = Math.hypot(this.gpSmRx, this.gpSmRy) > 0.05;
+      const dpadBits = btns & (GAMEPAD_BTN.UP | GAMEPAD_BTN.DOWN | GAMEPAD_BTN.LEFT | GAMEPAD_BTN.RIGHT);
+      const dpadActive = dpadBits !== 0;
+      const abxyBits = btns & (GAMEPAD_BTN.A | GAMEPAD_BTN.B | GAMEPAD_BTN.X | GAMEPAD_BTN.Y);
+      const abxyActive = abxyBits !== 0;
+      const lbActive = (btns & GAMEPAD_BTN.LB) !== 0;
+      const rbActive = (btns & GAMEPAD_BTN.RB) !== 0;
+      const ltActive = this.gpSmLt > 0.08;
+      const rtActive = this.gpSmRt > 0.08;
+      const menuBits = btns & (GAMEPAD_BTN.START | GAMEPAD_BTN.BACK);
+      const dpadPt = () => {
+        let dx = 0;
+        let dy = 0;
+        let n = 0;
+        if (btns & GAMEPAD_BTN.UP) {
+          dy -= 7.2;
+          n++;
+        }
+        if (btns & GAMEPAD_BTN.DOWN) {
+          dy += 7.2;
+          n++;
+        }
+        if (btns & GAMEPAD_BTN.LEFT) {
+          dx -= 7.2;
+          n++;
+        }
+        if (btns & GAMEPAD_BTN.RIGHT) {
+          dx += 7.2;
+          n++;
+        }
+        if (n > 0) {
+          dx /= n;
+          dy /= n;
+        }
+        return toScreen(-19 + dx, 13 + dy);
+      };
+      const abxyPt = () => {
+        let dx = 0;
+        let dy = 0;
+        let n = 0;
+        if (btns & GAMEPAD_BTN.A) {
+          dy += 10.5;
+          n++;
+        }
+        if (btns & GAMEPAD_BTN.B) {
+          dx += 10.5;
+          n++;
+        }
+        if (btns & GAMEPAD_BTN.X) {
+          dx -= 10.5;
+          n++;
+        }
+        if (btns & GAMEPAD_BTN.Y) {
+          dy -= 10.5;
+          n++;
+        }
+        if (n > 0) {
+          dx /= n;
+          dy /= n;
+        }
+        return toScreen(37 + dx, -5 + dy);
+      };
+      const lsPt = () => toScreen(-37 + this.gpSmLx * 6.8, -5 - this.gpSmLy * 6.8);
+      const rsPt = () => toScreen(19 + this.gpSmRx * 6.8, 13 - this.gpSmRy * 6.8);
+      let right;
+      let rightBusyOnFace = false;
+      if (lsActive) {
+        right = lsPt();
+        rightBusyOnFace = true;
+      } else if (dpadActive) {
+        const p = dpadPt();
+        right = { x: p.x, y: p.y - Math.sin(this.gpTapR * Math.PI) * 7.5 };
+        rightBusyOnFace = true;
+      } else if (lbActive || ltActive) {
+        const aimLt = ltActive && !lbActive;
+        const p = toScreen(-38, aimLt ? -40.5 : -34.5);
+        right = { x: p.x, y: p.y - Math.sin(this.gpTapR * Math.PI) * 5.5 };
+      } else {
+        right = toScreen(-44, 14);
+      }
+      let left;
+      let leftBusyOnFace = false;
+      if (abxyActive) {
+        const p = abxyPt();
+        left = { x: p.x, y: p.y - Math.sin(this.gpTapL * Math.PI) * 8.5 };
+        leftBusyOnFace = true;
+      } else if (rsActive) {
+        left = rsPt();
+        leftBusyOnFace = true;
+      } else if (rbActive || rtActive) {
+        const aimRt = rtActive && !rbActive;
+        const p = toScreen(38, aimRt ? -40.5 : -34.5);
+        left = { x: p.x, y: p.y - Math.sin(this.gpTapL * Math.PI) * 5.5 };
+      } else {
+        left = toScreen(44, 14);
+      }
+      let tail = null;
+      let tailKey = "";
+      if ((ltActive || lbActive) && (rightBusyOnFace || leftBusyOnFace)) {
+        tail = toScreen(-38, ltActive ? -40.5 : -34.5);
+        tailKey = ltActive ? "LT" : "LB";
+      } else if ((rtActive || rbActive) && leftBusyOnFace) {
+        tail = toScreen(38, rtActive ? -40.5 : -34.5);
+        tailKey = rtActive ? "RT" : "RB";
+      } else if (dpadActive && lsActive) {
+        tail = dpadPt();
+        tailKey = `DPAD_${dpadBits}`;
+      } else if (rsActive && abxyActive) {
+        tail = rsPt();
+        tailKey = "RS";
+      } else if (menuBits !== 0) {
+        const isStart = (menuBits & GAMEPAD_BTN.START) !== 0;
+        tail = toScreen(isStart ? 14 : -14, -11);
+        tailKey = isStart ? "START" : "BACK";
+      }
+      return { left, right, tail, tailKey };
+    }
+    traceGamepad2DPath(ctx, sx, sy) {
+      ctx.beginPath();
+      ctx.moveTo(0, -34 * sy);
+      ctx.bezierCurveTo(18 * sx, -34 * sy, 31 * sx, -38 * sy, 46 * sx, -35 * sy);
+      ctx.bezierCurveTo(60 * sx, -31 * sy, 68 * sx, -16 * sy, 71 * sx, 5 * sy);
+      ctx.bezierCurveTo(75 * sx, 25 * sy, 73 * sx, 46 * sy, 59 * sx, 50 * sy);
+      ctx.bezierCurveTo(47 * sx, 54 * sy, 39 * sx, 44 * sy, 33 * sx, 29 * sy);
+      ctx.bezierCurveTo(27 * sx, 19 * sy, 16 * sx, 18 * sy, 0, 18 * sy);
+      ctx.bezierCurveTo(-16 * sx, 18 * sy, -27 * sx, 19 * sy, -33 * sx, 29 * sy);
+      ctx.bezierCurveTo(-39 * sx, 44 * sy, -47 * sx, 54 * sy, -59 * sx, 50 * sy);
+      ctx.bezierCurveTo(-73 * sx, 46 * sy, -75 * sx, 25 * sy, -71 * sx, 5 * sy);
+      ctx.bezierCurveTo(-68 * sx, -16 * sy, -60 * sx, -31 * sy, -46 * sx, -35 * sy);
+      ctx.bezierCurveTo(-31 * sx, -38 * sy, -18 * sx, -34 * sy, 0, -34 * sy);
+      ctx.closePath();
+    }
+    drawGamepad2D(ctx, peekP) {
+      const anchor = this.getGamepad2DAnchor();
+      const colors = this.getMouseButtonColors();
+      const accent = colors.left;
+      const triggerCol = colors.right;
+      ctx.save();
+      if (peekP > 0.01) {
+        ctx.globalAlpha = Math.max(0, 1 - peekP * 1.35);
+        ctx.translate(0, peekP * 54);
+      }
+      if (!this.chromaKeyBg) {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.24)";
+        ctx.beginPath();
+        ctx.ellipse(anchor.cx, anchor.cy + 44 * anchor.scaleY, 82 * anchor.scaleX, 13 * anchor.scaleY, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.translate(anchor.cx, anchor.cy);
+      ctx.scale(anchor.scaleX, anchor.scaleY);
+      ctx.rotate(Math.PI);
+      const bumperActiveCol = "#22d3ee";
+      const triggerActiveCol = "#ff6b2b";
+      const drawTrigger = (side, amt) => {
+        const active = amt > 0.08;
+        ctx.save();
+        ctx.translate(side * 38, -41.5 + amt * 4);
+        ctx.rotate(side * 0.14);
+        ctx.fillStyle = active ? triggerActiveCol : "#202634";
+        this.roundRect(ctx, -11.5, -6, 23, 12, 5.2);
+        ctx.fill();
+        ctx.strokeStyle = active ? "#ffedd5" : "#13161e";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawTrigger(-1, this.gpSmLt);
+      drawTrigger(1, this.gpSmRt);
+      const drawBumper = (side, amt) => {
+        const active = amt > 0.08;
+        ctx.save();
+        ctx.translate(side * 38, -35.2 + amt * 3);
+        ctx.rotate(side * 0.14);
+        ctx.fillStyle = active ? bumperActiveCol : "#343c4e";
+        this.roundRect(ctx, -16.5, -5.2, 33, 10.4, 4.8);
+        ctx.fill();
+        ctx.strokeStyle = active ? "#e0f2fe" : "#141720";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawBumper(-1, this.gpBtnAnim[4]);
+      drawBumper(1, this.gpBtnAnim[5]);
+      ctx.fillStyle = "#141822";
+      this.roundRect(ctx, -6, -37.2, 12, 3.6, 1.5);
+      ctx.fill();
+      void triggerCol;
+      ctx.save();
+      ctx.translate(0, -4.5);
+      this.traceGamepad2DPath(ctx, 1, 1);
+      ctx.fillStyle = "#232834";
+      ctx.fill();
+      ctx.strokeStyle = "#13161e";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+      this.traceGamepad2DPath(ctx, 0.965, 0.955);
+      const faceGrad = ctx.createLinearGradient(0, 48, 0, -36);
+      faceGrad.addColorStop(0, "#faf9f4");
+      faceGrad.addColorStop(0.55, "#f2f0e8");
+      faceGrad.addColorStop(1, "#dedbd0");
+      ctx.fillStyle = faceGrad;
+      ctx.fill();
+      ctx.strokeStyle = "#181c26";
+      ctx.lineWidth = 1.85;
+      ctx.stroke();
+      for (const s of [-1, 1]) {
+        ctx.save();
+        ctx.translate(s * 57, 23);
+        ctx.rotate(s * -0.22);
+        ctx.fillStyle = "#2d3240";
+        this.roundRect(ctx, -6.5, -15, 13, 30, 6);
+        ctx.fill();
+        ctx.restore();
+      }
+      const anyBtn = Math.max(...this.gpBtnAnim);
+      ctx.fillStyle = "#252a36";
+      ctx.beginPath();
+      ctx.arc(0, -11, 6.2, 0, Math.PI * 2);
+      ctx.fill();
+      const ledGlow = 0.72 + 0.16 * Math.sin(this.gpClock * 3.4) + anyBtn * 0.25;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, ledGlow);
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(0, -11, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      const drawMiniBtn = (x, amt) => {
+        ctx.fillStyle = amt > 0.08 ? accent : "#343a4b";
+        this.roundRect(ctx, x - 4.5, -13 + amt * 1.2, 9, 4.2, 2);
+        ctx.fill();
+      };
+      drawMiniBtn(-14, this.gpBtnAnim[11]);
+      drawMiniBtn(14, this.gpBtnAnim[10]);
+      const drawStick = (cx, cy, sx, sy) => {
+        const mag = Math.min(1, Math.hypot(sx, sy));
+        ctx.fillStyle = "#1c202a";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 13.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#9aa4b8";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        const kx = cx + sx * 6.8;
+        const ky = cy - sy * 6.8;
+        ctx.fillStyle = "rgba(0,0,0,0.34)";
+        ctx.beginPath();
+        ctx.arc(kx + 1, ky + 2, 10.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#2c3240";
+        ctx.beginPath();
+        ctx.arc(kx, ky, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = mag > 0.12 ? accent : "#5a647a";
+        ctx.lineWidth = mag > 0.12 ? 2.1 : 1.5;
+        ctx.stroke();
+        ctx.fillStyle = "#202531";
+        ctx.beginPath();
+        ctx.arc(kx, ky, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+      };
+      drawStick(-37, -5, this.gpSmLx, this.gpSmLy);
+      drawStick(19, 13, this.gpSmRx, this.gpSmRy);
+      const dpx = -19;
+      const dpy = 13;
+      ctx.fillStyle = "#d8d5cb";
+      ctx.beginPath();
+      ctx.arc(dpx, dpy, 12.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#262b38";
+      this.roundRect(ctx, dpx - 4.2, dpy - 11.2, 8.4, 22.4, 2.4);
+      ctx.fill();
+      this.roundRect(ctx, dpx - 11.2, dpy - 4.2, 22.4, 8.4, 2.4);
+      ctx.fill();
+      const drawDpadGlow = (x, y, w, h, amt) => {
+        if (amt <= 0.05) return;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, amt * 0.95);
+        ctx.fillStyle = accent;
+        this.roundRect(ctx, x, y, w, h, 2);
+        ctx.fill();
+        ctx.restore();
+      };
+      drawDpadGlow(dpx - 3.6, dpy - 10.6, 7.2, 7.2, this.gpBtnAnim[6]);
+      drawDpadGlow(dpx - 3.6, dpy + 3.4, 7.2, 7.2, this.gpBtnAnim[7]);
+      drawDpadGlow(dpx - 10.6, dpy - 3.6, 7.2, 7.2, this.gpBtnAnim[8]);
+      drawDpadGlow(dpx + 3.4, dpy - 3.6, 7.2, 7.2, this.gpBtnAnim[9]);
+      const abx = 37;
+      const aby = -5;
+      const abxy = [
+        { idx: 0, ch: "A", dx: 0, dy: 10.5, bg: "#22c55e", fg: "#ffffff" },
+        { idx: 1, ch: "B", dx: 10.5, dy: 0, bg: "#ef4444", fg: "#ffffff" },
+        { idx: 2, ch: "X", dx: -10.5, dy: 0, bg: "#3b82f6", fg: "#ffffff" },
+        { idx: 3, ch: "Y", dx: 0, dy: -10.5, bg: "#facc15", fg: "#1e222d" }
+      ];
+      for (const b of abxy) {
+        const amt = this.gpBtnAnim[b.idx];
+        const bx = abx + b.dx;
+        const by = aby + b.dy + amt * 1.4;
+        if (amt > 0.08) {
+          ctx.save();
+          ctx.globalAlpha = amt * 0.55;
+          ctx.fillStyle = b.bg;
+          ctx.beginPath();
+          ctx.arc(bx, by, 7.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = "#242936";
+        ctx.beginPath();
+        ctx.arc(bx, by + 0.8, 5.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = b.bg;
+        ctx.beginPath();
+        ctx.arc(bx, by, 4.9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '900 6.8px "Segoe UI", system-ui, sans-serif';
+        ctx.fillStyle = b.fg;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(b.ch, bx, by + 0.4);
+      }
+      const drawShoulderCallout = (x, y, label, isTrigger, amt) => {
+        if (amt <= 0.08) return;
+        const pop = Math.min(1, (amt - 0.08) / 0.25);
+        ctx.save();
+        ctx.translate(x, y - pop * 3.5);
+        ctx.rotate(Math.PI);
+        const sc = 0.85 + 0.18 * pop;
+        ctx.scale(sc, sc);
+        ctx.globalAlpha = pop;
+        const pw = isTrigger ? 26 : 24;
+        const ph = isTrigger ? 14 : 12.5;
+        ctx.fillStyle = isTrigger ? "#7c2d12" : "#0c4a6e";
+        this.roundRect(ctx, -pw / 2 - 1.4, -ph / 2 - 1.4, pw + 2.8, ph + 2.8, 6.2);
+        ctx.fill();
+        ctx.fillStyle = isTrigger ? "#ff6b2b" : "#22d3ee";
+        this.roundRect(ctx, -pw / 2, -ph / 2, pw, ph, 5.2);
+        ctx.fill();
+        ctx.strokeStyle = isTrigger ? "#ffedd5" : "#e0f2fe";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.font = '900 7.8px "Segoe UI", system-ui, sans-serif';
+        ctx.fillStyle = isTrigger ? "#ffffff" : "#082f49";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, 0, isTrigger ? -1.4 : 0.4);
+        if (isTrigger) {
+          const bw = pw - 6;
+          ctx.fillStyle = "rgba(67, 20, 7, 0.72)";
+          this.roundRect(ctx, -bw / 2, 3.2, bw, 2.2, 1.1);
+          ctx.fill();
+          ctx.fillStyle = "#fef08a";
+          this.roundRect(ctx, -bw / 2, 3.2, Math.max(2.2, bw * Math.min(1, amt)), 2.2, 1.1);
+          ctx.fill();
+        }
+        ctx.restore();
+      };
+      const leftBoth = this.gpBtnAnim[4] > 0.08 && this.gpSmLt > 0.08;
+      const rightBoth = this.gpBtnAnim[5] > 0.08 && this.gpSmRt > 0.08;
+      drawShoulderCallout(-38, leftBoth ? -45 : -53, "LB", false, this.gpBtnAnim[4]);
+      drawShoulderCallout(-38, leftBoth ? -60.5 : -55, "LT", true, this.gpSmLt);
+      drawShoulderCallout(38, rightBoth ? -45 : -53, "RB", false, this.gpBtnAnim[5]);
+      drawShoulderCallout(38, rightBoth ? -60.5 : -55, "RT", true, this.gpSmRt);
+      ctx.restore();
+    }
+    drawTabletStylus(ctx, peekP) {
+      const tm = this.getTablet2DMetrics();
+      const colors = this.getMouseButtonColors();
+      const holding = this.leftPaw.mode === "mouse";
+      const press = this.mouseLeftPress;
+      const hoverLift = holding ? (1 - press) * 3 : 0;
+      ctx.save();
+      if (peekP > 0.01) {
+        ctx.globalAlpha = Math.max(0, 1 - peekP * 1.35);
+        ctx.translate(0, peekP * 54);
+      }
+      if (holding) {
+        ctx.translate(tm.nibX, tm.nibY - hoverLift);
+        ctx.rotate(-0.44 - press * 0.08);
+      } else {
+        ctx.translate(tm.cx + 4, tm.cy + 8);
+        ctx.rotate(-1.26);
+      }
+      ctx.fillStyle = `rgba(0, 0, 0, ${(0.18 + press * 0.16).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.ellipse(2, 1.5 + hoverLift * 0.5, 4.2, 1.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#f2f4f8";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-1.3, -3.5);
+      ctx.lineTo(1.3, -3.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#171920";
+      ctx.beginPath();
+      ctx.moveTo(-1.3, -3.5);
+      ctx.lineTo(-3.1, -10.5);
+      ctx.lineTo(3.1, -10.5);
+      ctx.lineTo(1.3, -3.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = colors.left;
+      ctx.fillRect(-3.2, -12.8, 6.4, 2.4);
+      ctx.fillStyle = "#565e73";
+      this.roundRect(ctx, -3.3, -41.5, 6.6, 29, 3.1);
+      ctx.fill();
+      ctx.fillStyle = "rgba(216, 226, 245, 0.34)";
+      this.roundRect(ctx, -2, -39.5, 1.5, 25, 0.75);
+      ctx.fill();
+      ctx.fillStyle = "#252a36";
+      ctx.fillRect(-3.3, -23, 6.6, 10.2);
+      ctx.fillStyle = "#9aa4bc";
+      this.roundRect(ctx, 1.4, -21.5, 1.7, 5.4, 0.85);
+      ctx.fill();
+      ctx.strokeStyle = "#13151b";
+      ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-3.3, -10.5);
+      ctx.lineTo(-3.3, -38.5);
+      ctx.arc(0, -38.5, 3.3, Math.PI, 0);
+      ctx.lineTo(3.3, -10.5);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawPadClick(ctx) {
+      const mark = this.pad.clickMark();
+      if (!mark || this.privacyMode) return;
+      const p = this.padWorldPoint(mark.point);
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(this.kbTiltRad);
+      const flatten = this.padDepth / (this.padWidth * PAD_DEPTH_RATIO);
+      ctx.transform(1, 0, this.padShear * flatten, flatten, 0, 0);
+      ctx.globalAlpha *= mark.opacity;
+      drawClickMark(ctx, 6.8 * mark.scale);
+      ctx.restore();
+    }
+    drawMiniMouse(ctx) {
+      if (this.pad.enabled) {
+        const down = this.pad.pressed || this.mouseLeftDown || this.mouseRightDown;
+        ctx.save();
+        ctx.translate(this.mouseBaseX, this.mouseBaseY + this.deskHopY);
+        ctx.rotate(this.kbTiltRad);
+        const w = this.padWidth;
+        const d = this.padDepth;
+        const glassY = -d / 2 + 0.4 + this.padTravel;
+        ctx.save();
+        ctx.transform(1, 0, this.padShear, 1, 0, 0);
+        const outline = (inset, drop, radius) => {
+          const half = w / 2 - inset;
+          const y0 = -d / 2 + inset;
+          const y1 = d / 2 - inset;
+          this.trapezoidPath(
+            ctx,
+            half * this.deskWidthScale(this.padCenterY + y0),
+            half * this.deskWidthScale(this.padCenterY + y1),
+            y0 + drop,
+            y1 + drop,
+            radius
+          );
+        };
+        ctx.fillStyle = "rgba(37,43,51,.18)";
+        outline(0, 2.8, 6.3);
+        ctx.fill();
+        const metal = ctx.createLinearGradient(-w / 2, 0, w / 2, d / 2);
+        metal.addColorStop(0, "#c6cbd0");
+        metal.addColorStop(0.55, "#b2b7bc");
+        metal.addColorStop(1, "#939aa1");
+        ctx.fillStyle = metal;
+        outline(0, 0, 6.3);
+        ctx.fill();
+        const glass = ctx.createLinearGradient(0, glassY, w * 0.22, d / 2);
+        glass.addColorStop(0, "#fdfdfc");
+        glass.addColorStop(1, down ? "#dfe3e5" : "#e9ecee");
+        ctx.fillStyle = glass;
+        outline(0.8, this.padTravel - 0.4, 5.7);
+        ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = "#167486";
+        for (const touch of this.pad.points) {
+          const p = this.padOffset(touch);
+          ctx.beginPath();
+          ctx.ellipse(p.x, p.y, 2.85, 2.85 * d / (w * PAD_DEPTH_RATIO), 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        return;
+      }
+      const mx = this.mouseBaseX + this.mouseOffsetX;
+      const my = this.mouseBaseY + this.mouseOffsetY + this.deskHopY * 1.35;
+      const rx = 18.5;
+      const ry = 23;
+      const lPress = this.mouseLeftPress;
+      const rPress = this.mouseRightPress;
+      const mPress = Math.max(this.mouseMiddlePress, this.mouseScrollFlash);
+      const colors = this.getMouseButtonColors();
+      ctx.save();
+      ctx.translate(mx, my);
+      ctx.rotate(-0.06);
+      ctx.save();
+      if (!this.chromaKeyBg) {
+        ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 3.5;
+      }
+      ctx.fillStyle = "#c8cac4";
+      ctx.beginPath();
+      ctx.ellipse(0, 1.8, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      const palmGrad = ctx.createLinearGradient(0, -ry, 0, 2);
+      palmGrad.addColorStop(0, "#ecece7");
+      palmGrad.addColorStop(1, "#f4f4f0");
+      ctx.fillStyle = palmGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx - 0.5, ry - 0.5, 0, 0, Math.PI * 2);
+      ctx.clip();
+      const traceSeam = () => {
+        ctx.moveTo(-rx - 2, -0.8);
+        ctx.quadraticCurveTo(0, 1.8, rx + 2, -0.8);
+      };
+      ctx.beginPath();
+      ctx.moveTo(0, 0.5);
+      ctx.quadraticCurveTo(rx * 0.52, 0.4, rx + 2, -0.8);
+      ctx.lineTo(rx + 2, ry + 2);
+      ctx.lineTo(0, ry + 2);
+      ctx.closePath();
+      ctx.fillStyle = lPress > 0.08 ? colors.left : "#fafaf7";
+      ctx.fill();
+      if (lPress > 0.08) {
+        ctx.fillStyle = `rgba(18, 22, 28, ${(0.18 * lPress).toFixed(3)})`;
+        ctx.fillRect(0, -1, rx + 2, 3.8);
+        ctx.fillRect(0, -1, 2.2, ry + 2);
+      }
+      ctx.beginPath();
+      ctx.moveTo(-rx - 2, -0.8);
+      ctx.quadraticCurveTo(-rx * 0.52, 0.4, 0, 0.5);
+      ctx.lineTo(0, ry + 2);
+      ctx.lineTo(-rx - 2, ry + 2);
+      ctx.closePath();
+      ctx.fillStyle = rPress > 0.08 ? colors.right : "#fafaf7";
+      ctx.fill();
+      if (rPress > 0.08) {
+        ctx.fillStyle = `rgba(18, 22, 28, ${(0.18 * rPress).toFixed(3)})`;
+        ctx.fillRect(-rx - 2, -1, rx + 2, 3.8);
+        ctx.fillRect(-2.2, -1, 2.2, ry + 2);
+      }
+      ctx.strokeStyle = "rgba(42, 45, 52, 0.56)";
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      traceSeam();
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(42, 45, 52, 0.66)";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(0, 0.6);
+      ctx.lineTo(0, ry + 1);
+      ctx.stroke();
+      ctx.fillStyle = "#2d2f36";
+      this.roundRect(ctx, -2.5, 4.2, 5, 9.4, 2.5);
+      ctx.fill();
+      ctx.fillStyle = mPress > 0.12 ? colors.middle : "#6b6f78";
+      this.roundRect(ctx, -1.7, 5 + this.mouseMiddlePress * 0.8, 3.4, 7.6, 1.7);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(-1, 8.8 + this.mouseMiddlePress * 0.8);
+      ctx.lineTo(1, 8.8 + this.mouseMiddlePress * 0.8);
+      ctx.stroke();
+      ctx.font = '800 7.6px "Segoe UI", system-ui, sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = lPress > 0.12 ? "#14161a" : "rgba(72, 76, 86, 0.56)";
+      ctx.fillText("L", 7.4, 14 + lPress * 0.9);
+      ctx.fillStyle = rPress > 0.12 ? "#ffffff" : "rgba(72, 76, 86, 0.56)";
+      ctx.fillText("R", -7.4, 14 + rPress * 0.9);
+      ctx.restore();
+      ctx.strokeStyle = "#2b2d34";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawKeyboard(ctx) {
+      const layout = getKeyboardLayout(this.keyboardLayout);
+      const isCatFacing = this.keyboardOrientation === "cat";
+      const mac = layout.id === "macbook";
+      const finish = macbookFinishes[this.whiteKeyboard ? "white" : "black"];
+      const isDenseLayout = this.keyboardLayout === "108" || this.keyboardLayout === "98";
+      const padX = 7;
+      const padY = 6;
+      const innerW = this.kbWidth - padX * 2;
+      const innerH = this.kbHeight - padY * 2;
+      ctx.save();
+      ctx.translate(this.kbCenterX, this.kbCenterY + this.kbBounce * 1.1 + this.deskHopY);
+      ctx.rotate(this.kbTiltRad);
+      const topHalfW = this.kbWidth * this.deskWidthScale(-this.kbHeight / 2) / 2;
+      const botHalfW = this.kbWidth * this.deskWidthScale(this.kbHeight / 2) / 2;
+      const halfH = this.kbHeight / 2;
+      const rowH = innerH / layout.totalRows;
+      const unitW = innerW / layout.totalUnits;
+      const gap = isDenseLayout ? 0.85 : 0.9;
+      const drawSingleKey = (targetCtx, key, press, isTailSelected, isTailHovered, pickerAccentTop2, pickerAccentSide2) => {
+        const rY = key.rowY ?? key.row;
+        const rSpan = key.rowSpan ?? 1;
+        const screenRowTop = isCatFacing ? layout.totalRows - (rY + rSpan) : rY;
+        const screenUStart = isCatFacing ? layout.totalUnits - (key.uStart + key.uWidth) : key.uStart;
+        const rowCenterFrac = (screenRowTop + rSpan * 0.5) / layout.totalRows;
+        const depthScale = 0.94 + rowCenterFrac * 0.09;
+        const rawX = -innerW / 2 + screenUStart * unitW + gap * 0.5;
+        const rawW = key.uWidth * unitW - gap;
+        const x = rawX * depthScale;
+        const w = rawW * depthScale;
+        const y = -innerH / 2 + screenRowTop * rowH + gap * 0.5 + press * 2;
+        const h = rSpan * rowH - gap - 0.8;
+        let topColor = mac ? finish.top : "#f8f8f5";
+        let sideColor = mac ? finish.side : "#d0d2cc";
+        if (press > 0.14) {
+          topColor = this.customSkin ? this.customSkin.accentColor : this.catBreed === "dafeiyu" ? "#5cc8ff" : this.catBreed === "ragdoll" ? "#7ac7ff" : "#d2f244";
+          sideColor = this.customSkin ? this.customSkin.accentSideColor : this.catBreed === "dafeiyu" ? "#2563eb" : this.catBreed === "ragdoll" ? "#4690d8" : "#8cb014";
+        } else if (isTailSelected) {
+          topColor = pickerAccentTop2;
+          sideColor = pickerAccentSide2;
+        } else if (key.accent === "orange") {
+          topColor = "#f4a524";
+          sideColor = "#c27a10";
+        } else if (key.accent === "mod") {
+          topColor = "#efefeb";
+          sideColor = "#c7c9c3";
+        }
+        if (press > 0.01) {
+          targetCtx.fillStyle = mac ? finish.plate : "#d4d6d1";
+          targetCtx.fillRect(x - 0.4, -innerH / 2 + screenRowTop * rowH + gap * 0.5 - 0.4, w + 0.8, h + 3.8);
+        }
+        targetCtx.fillStyle = sideColor;
+        this.roundRect(targetCtx, x, y + 1.4, w, h, 1.8);
+        targetCtx.fill();
+        targetCtx.fillStyle = topColor;
+        this.roundRect(targetCtx, x, y, w, h - 0.9, 1.8);
+        targetCtx.fill();
+        if (isTailHovered) {
+          targetCtx.save();
+          targetCtx.strokeStyle = isTailSelected ? "#111214" : pickerAccentTop2;
+          targetCtx.lineWidth = 1.65;
+          this.roundRect(targetCtx, x - 0.3, y - 0.3, w + 0.6, h - 0.3, 2);
+          targetCtx.stroke();
+          targetCtx.restore();
+        } else if (isTailSelected) {
+          targetCtx.save();
+          targetCtx.strokeStyle = "rgba(17, 18, 20, 0.55)";
+          targetCtx.lineWidth = 0.85;
+          this.roundRect(targetCtx, x + 0.25, y + 0.25, w - 0.5, h - 1.4, 1.6);
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+        if (mac) {
+          targetCtx.save();
+          targetCtx.translate(x + w / 2, y + (h - 0.9) / 2);
+          paintMacBookLegend(
+            targetCtx,
+            key,
+            w,
+            h - 0.9,
+            isCatFacing,
+            press > 0.14 || isTailSelected ? "#111214" : finish.ink
+          );
+          targetCtx.restore();
+          return;
+        }
+        const legend = key.id === "space" ? isTailSelected ? "\u2423" : "" : key.id === "esc" ? "Esc" : key.label;
+        if (legend) {
+          const isWideWord = legend.length >= 3;
+          const fontSize = isDenseLayout ? isWideWord ? 5 : legend.length === 2 ? 5.8 : 7.2 : isWideWord ? 5.6 : legend.length === 2 ? 6.4 : 7.8;
+          targetCtx.save();
+          targetCtx.translate(x + w * 0.5, y + (h - 0.9) * 0.5);
+          if (isCatFacing) {
+            targetCtx.rotate(Math.PI);
+          }
+          targetCtx.font = `700 ${fontSize}px "Segoe UI", system-ui, sans-serif`;
+          targetCtx.fillStyle = press > 0.14 || isTailSelected ? "#111214" : key.accent === "orange" ? "#ffffff" : "#2c2f36";
+          targetCtx.textAlign = "center";
+          targetCtx.textBaseline = "middle";
+          targetCtx.fillText(legend, 0, 0);
+          targetCtx.restore();
+        }
+      };
+      const pickerAccentTop = this.catBreed === "dafeiyu" ? "#5cc8ff" : this.catBreed === "ragdoll" ? "#7ac7ff" : "#c8f538";
+      const pickerAccentSide = this.catBreed === "dafeiyu" ? "#2563eb" : this.catBreed === "ragdoll" ? "#4690d8" : "#8cb014";
+      if (!this.tailPickerActive) {
+        const { uniformScale } = this.getViewportTransform();
+        const cacheScale = Math.min(2.5, Math.max(1.5, Math.ceil(uniformScale * 2) / 2));
+        const padMargin = 20;
+        const cacheLogW = Math.ceil(botHalfW * 2 + padMargin * 2);
+        const cacheLogH = Math.ceil(this.kbHeight + padMargin * 2);
+        const nextKey = `${this.keyboardLayout}|${this.whiteKeyboard}|${this.keyboardOrientation}|${this.kbWidth}|${this.kbHeight}|${cacheScale}|${this.chromaKeyBg ? 1 : 0}`;
+        if (!this.kbCacheCanvas || this.kbCacheKey !== nextKey) {
+          if (!this.kbCacheCanvas) this.kbCacheCanvas = document.createElement("canvas");
+          this.kbCacheCanvas.width = Math.round(cacheLogW * cacheScale);
+          this.kbCacheCanvas.height = Math.round(cacheLogH * cacheScale);
+          const cg = this.kbCacheCanvas.getContext("2d");
+          if (cg) {
+            cg.clearRect(0, 0, this.kbCacheCanvas.width, this.kbCacheCanvas.height);
+            cg.save();
+            cg.scale(cacheScale, cacheScale);
+            cg.translate(cacheLogW * 0.5, cacheLogH * 0.5);
+            cg.save();
+            if (!this.chromaKeyBg) {
+              cg.shadowColor = "rgba(0, 0, 0, 0.34)";
+              cg.shadowBlur = 11;
+              cg.shadowOffsetY = 5;
+            }
+            cg.fillStyle = "#191a1e";
+            this.trapezoidPath(cg, topHalfW, botHalfW, -halfH + 3.5, halfH + 5.5, 6.5);
+            cg.fill();
+            cg.restore();
+            cg.fillStyle = mac ? finish.shell : "#24262c";
+            cg.strokeStyle = "#363840";
+            cg.lineWidth = 1.1;
+            this.trapezoidPath(cg, topHalfW, botHalfW, -halfH, halfH, 6.5);
+            cg.fill();
+            cg.stroke();
+            cg.fillStyle = mac ? finish.plate : "#d4d6d1";
+            this.trapezoidPath(cg, topHalfW - 5, botHalfW - 5, -halfH + 4, halfH - 4, 3.5);
+            cg.fill();
+            for (const key of layout.keys) {
+              drawSingleKey(cg, key, 0, false, false, pickerAccentTop, pickerAccentSide);
+            }
+            cg.restore();
+            this.kbCacheKey = nextKey;
+          }
+        }
+        if (this.kbCacheCanvas) {
+          ctx.drawImage(this.kbCacheCanvas, -cacheLogW * 0.5, -cacheLogH * 0.5, cacheLogW, cacheLogH);
+          for (const key of layout.keys) {
+            const anim = this.keyAnims.get(key.id);
+            const press = anim ? anim.pressAmount : 0;
+            if (press > 0.01) {
+              drawSingleKey(ctx, key, press, false, false, pickerAccentTop, pickerAccentSide);
+            }
+          }
+        }
+      } else {
+        ctx.save();
+        if (!this.chromaKeyBg) {
+          ctx.shadowColor = "rgba(0, 0, 0, 0.34)";
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 5;
+        }
+        ctx.fillStyle = "#191a1e";
+        this.trapezoidPath(ctx, topHalfW, botHalfW, -halfH + 3.5, halfH + 5.5, 6.5);
+        ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = mac ? finish.shell : "#24262c";
+        ctx.strokeStyle = pickerAccentTop;
+        ctx.lineWidth = 2;
+        this.trapezoidPath(ctx, topHalfW, botHalfW, -halfH, halfH, 6.5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = mac ? finish.plate : "#d4d6d1";
+        this.trapezoidPath(ctx, topHalfW - 5, botHalfW - 5, -halfH + 4, halfH - 4, 3.5);
+        ctx.fill();
+        const selectedTailKeys = this.tailPickerSelection ?? this.tailKeyIdSet;
+        for (const key of layout.keys) {
+          const anim = this.keyAnims.get(key.id);
+          const press = anim ? anim.pressAmount : 0;
+          const isTailSelected = selectedTailKeys.has(key.id);
+          const isTailHovered = this.tailPickerHoverId === key.id;
+          drawSingleKey(ctx, key, press, isTailSelected, isTailHovered, pickerAccentTop, pickerAccentSide);
+        }
+      }
+      if (this.privacyClose > 0.08) {
+        ctx.save();
+        ctx.globalAlpha = this.privacyClose;
+        ctx.fillStyle = "rgba(15, 20, 32, 0.74)";
+        this.trapezoidPath(ctx, topHalfW - 2, botHalfW - 2, -halfH + 1.5, halfH - 1.5, 5.5);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(244, 114, 182, 0.45)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.font = '700 11.5px "Segoe UI", "PingFang SC", "Microsoft YaHei", "Yu Gothic UI", "Malgun Gothic", "Noto Sans", sans-serif';
+        ctx.fillStyle = "#fbcfe8";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const dots = performance.now() - this.privacyTypingAt < 350 ? " \u2022 \u2022 \u2022" : "";
+        const label = t(
+          this.catBreed === "dafeiyu" ? "privacy.keys_hidden_dafeiyu" : "privacy.keys_hidden"
+        );
+        ctx.fillText(label + dots, 0, 0, Math.max(80, topHalfW * 1.88));
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    /**
+     * True-scale plush velvety cat arm & chubby rounded paw ball (1:1 match to reference photo & 8.3s / 13.2s / 31.0s!)
+     */
+    drawPlumpCatArm(ctx, side, sx, sy, px, py, squash, withCrease, isSmear = false) {
+      const dx = px - sx;
+      const dy = py - sy;
+      const len = Math.max(1, Math.hypot(dx, dy));
+      const ux = dx / len;
+      const uy = dy / len;
+      const nx = -uy;
+      const ny = ux;
+      const wristDist = Math.max(6, len - 8);
+      const wx = sx + ux * wristDist;
+      const wy = sy + uy * wristDist;
+      const rShoulder = 15;
+      const rWrist = 10.6;
+      const pawRx = 14.8 * (1 + squash * 0.14);
+      const pawRy = 12 * (1 - squash * 0.12);
+      if (this.customSkin) {
+        this.drawCustomPlumpArm(ctx, this.customSkin, side, sx, sy, px, py, squash, withCrease, isSmear);
+        return;
+      }
+      const isRagdoll = this.catBreed === "ragdoll";
+      ctx.save();
+      const bowSide = side === "left" ? -1 : 1;
+      const bowAmp = Math.min(7.5, len * 0.052);
+      const midX = (sx + wx) * 0.5 + bowSide * bowAmp * Math.abs(uy);
+      const midY = (sy + wy) * 0.5 + bowAmp * 0.45 * Math.abs(ux);
+      if (isRagdoll) {
+        const armGrad = ctx.createLinearGradient(sx, sy, px, py);
+        if (isSmear) {
+          armGrad.addColorStop(0, "rgba(249, 246, 239, 0.0)");
+          armGrad.addColorStop(0.45, "rgba(249, 246, 239, 0.0)");
+          armGrad.addColorStop(0.75, "rgba(249, 246, 239, 0.58)");
+          armGrad.addColorStop(1, "rgba(252, 250, 244, 0.85)");
+        } else {
+          armGrad.addColorStop(0, "rgba(226, 219, 208, 0.0)");
+          armGrad.addColorStop(0.11, "rgba(232, 226, 216, 1.0)");
+          armGrad.addColorStop(0.32, "#f5f1e8");
+          armGrad.addColorStop(0.62, "#f9f6ef");
+          armGrad.addColorStop(1, "#fcfaf4");
+        }
+        ctx.fillStyle = armGrad;
+        const traceArmPath = () => {
+          ctx.beginPath();
+          ctx.moveTo(sx + nx * rShoulder, sy + ny * rShoulder);
+          ctx.quadraticCurveTo(
+            midX + nx * (rShoulder * 0.86),
+            midY + ny * (rShoulder * 0.86),
+            wx + nx * rWrist,
+            wy + ny * rWrist
+          );
+          ctx.lineTo(wx - nx * rWrist, wy - ny * rWrist);
+          ctx.quadraticCurveTo(
+            midX - nx * (rShoulder * 0.86),
+            midY - ny * (rShoulder * 0.86),
+            sx - nx * rShoulder,
+            sy - ny * rShoulder
+          );
+          ctx.closePath();
+        };
+        traceArmPath();
+        ctx.fill();
+        if (!isSmear && side === "right" && len > 26) {
+          ctx.save();
+          traceArmPath();
+          ctx.clip();
+          const spotX = sx + ux * (len * 0.64) + nx * 2;
+          const spotY = sy + uy * (len * 0.64) + ny * 2;
+          const armAngle = Math.atan2(dy, dx);
+          ctx.fillStyle = "rgba(134, 118, 102, 0.84)";
+          ctx.shadowColor = "rgba(134, 118, 102, 0.45)";
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.ellipse(spotX, spotY, Math.min(13.5, len * 0.16), 8.2, armAngle, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.save();
+        if (!isSmear && !this.chromaKeyBg) {
+          ctx.shadowColor = "rgba(46, 38, 30, 0.22)";
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 1.5;
+        }
+        ctx.fillStyle = "#fcfaf4";
+        ctx.beginPath();
+        ctx.ellipse(px, py, pawRx, pawRy, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        if (!isSmear) {
+          ctx.lineWidth = 1.65;
+          ctx.lineCap = "round";
+          const startFrac = withCrease ? 0.22 : 0.18;
+          for (const sgn of [-1, 1]) {
+            const p0x = sx + nx * sgn * rShoulder;
+            const p0y = sy + ny * sgn * rShoulder;
+            const p1x = midX + nx * sgn * (rShoulder * 0.86);
+            const p1y = midY + ny * sgn * (rShoulder * 0.86);
+            const p2x = wx + nx * sgn * rWrist;
+            const p2y = wy + ny * sgn * rWrist;
+            const q0x = p0x + (p1x - p0x) * startFrac;
+            const q0y = p0y + (p1y - p0y) * startFrac;
+            const q1x = p1x + (p2x - p1x) * startFrac;
+            const q1y = p1y + (p2y - p1y) * startFrac;
+            const esx = q0x + (q1x - q0x) * startFrac;
+            const esy = q0y + (q1y - q0y) * startFrac;
+            const edgeGrad = ctx.createLinearGradient(esx, esy, p2x, p2y);
+            edgeGrad.addColorStop(0, "rgba(93, 81, 72, 0.0)");
+            edgeGrad.addColorStop(0.28, "rgba(93, 81, 72, 0.74)");
+            edgeGrad.addColorStop(1, "rgba(93, 81, 72, 0.90)");
+            ctx.strokeStyle = edgeGrad;
+            ctx.beginPath();
+            ctx.moveTo(esx, esy);
+            ctx.quadraticCurveTo(q1x, q1y, p2x, p2y);
+            ctx.stroke();
+          }
+          const pawAng = Math.atan2(dy, dx);
+          ctx.strokeStyle = "rgba(93, 81, 72, 0.92)";
+          ctx.beginPath();
+          ctx.ellipse(px, py, pawRx, pawRy, 0, pawAng - Math.PI * 0.62, pawAng + Math.PI * 0.62);
+          ctx.stroke();
+        }
+        ctx.restore();
+        return;
+      }
+      if (isSmear) {
+        const smearGrad = ctx.createLinearGradient(sx, sy, px, py);
+        smearGrad.addColorStop(0, "rgba(20, 19, 20, 0.0)");
+        smearGrad.addColorStop(0.4, "rgba(20, 19, 20, 0.0)");
+        smearGrad.addColorStop(0.72, "rgba(20, 19, 20, 0.65)");
+        smearGrad.addColorStop(1, "rgba(20, 19, 20, 1.0)");
+        ctx.fillStyle = smearGrad;
+      } else {
+        ctx.fillStyle = "#141314";
+      }
+      ctx.beginPath();
+      ctx.moveTo(sx + nx * rShoulder, sy + ny * rShoulder);
+      ctx.quadraticCurveTo(
+        midX + nx * (rShoulder * 0.86),
+        midY + ny * (rShoulder * 0.86),
+        wx + nx * rWrist,
+        wy + ny * rWrist
+      );
+      ctx.lineTo(wx - nx * rWrist, wy - ny * rWrist);
+      ctx.quadraticCurveTo(
+        midX - nx * (rShoulder * 0.86),
+        midY - ny * (rShoulder * 0.86),
+        sx - nx * rShoulder,
+        sy - ny * rShoulder
+      );
+      ctx.closePath();
+      ctx.fill();
+      if (!isSmear) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, rShoulder, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#141314";
+      ctx.beginPath();
+      ctx.ellipse(px, py, pawRx, pawRy, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      if (!isSmear && withCrease && len > 28) {
+        const startFrac = 0.18;
+        const endFrac = 0.72;
+        for (const sgn of [-1, 1]) {
+          const csx = sx + ux * (len * startFrac) + nx * sgn * (rShoulder * 0.86);
+          const csy = sy + uy * (len * startFrac) + ny * sgn * (rShoulder * 0.86);
+          const cex = sx + ux * (len * endFrac) + nx * sgn * (rWrist * 1.02);
+          const cey = sy + uy * (len * endFrac) + ny * sgn * (rWrist * 1.02);
+          const creaseGrad = ctx.createLinearGradient(csx, csy, cex, cey);
+          creaseGrad.addColorStop(0, "rgba(216, 218, 222, 0.0)");
+          creaseGrad.addColorStop(0.22, "rgba(216, 218, 222, 0.65)");
+          creaseGrad.addColorStop(0.84, "rgba(216, 218, 222, 0.56)");
+          creaseGrad.addColorStop(1, "rgba(216, 218, 222, 0.0)");
+          ctx.strokeStyle = creaseGrad;
+          ctx.lineWidth = 1.3;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(csx, csy);
+          ctx.lineTo(cex, cey);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    /**
+     * Real 2-segment articulated bent kitten arm (shoulder -> elbow -> curled plump paw on chest!)
+     * Matches original video 8.3s (left paw), 10.6s (both paws), 23.2s, 26.2s!
+     */
+    drawBentCurledArm(ctx, paw, breath, alpha) {
+      const sh = this.getLiveShoulder(paw, breath);
+      const cp = this.getLiveCurledPawPos(paw, breath);
+      const sign = paw.side === "left" ? -1 : 1;
+      const elbowX = sh.x + sign * 8;
+      const elbowY = cp.y + 8;
+      if (this.customSkin) {
+        this.drawCustomBentArm(ctx, this.customSkin, paw, breath, alpha);
+        return;
+      }
+      const isRagdoll = this.catBreed === "ragdoll";
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = isRagdoll ? "#f6f2ea" : "#141314";
+      ctx.lineWidth = 20;
+      ctx.beginPath();
+      ctx.moveTo(sh.x, sh.y);
+      ctx.quadraticCurveTo(elbowX, elbowY, cp.x, cp.y);
+      ctx.stroke();
+      if (isRagdoll && paw.side === "right") {
+        ctx.save();
+        ctx.fillStyle = "rgba(134, 118, 102, 0.78)";
+        ctx.beginPath();
+        ctx.ellipse((elbowX + cp.x) * 0.5 + 2, (elbowY + cp.y) * 0.5 + 1, 7.5, 5.2, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = isRagdoll ? "#fcfaf4" : "#141314";
+      ctx.beginPath();
+      ctx.ellipse(cp.x, cp.y, 12.5, 11, sign * 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      const grad = ctx.createLinearGradient(elbowX, elbowY - 12, cp.x, cp.y + 12);
+      if (isRagdoll) {
+        grad.addColorStop(0, "rgba(93, 81, 72, 0.0)");
+        grad.addColorStop(0.28, "rgba(93, 81, 72, 0.68)");
+        grad.addColorStop(0.86, "rgba(93, 81, 72, 0.78)");
+        grad.addColorStop(1, "rgba(93, 81, 72, 0.35)");
+      } else {
+        grad.addColorStop(0, "rgba(214, 216, 220, 0.0)");
+        grad.addColorStop(0.3, "rgba(214, 216, 220, 0.65)");
+        grad.addColorStop(0.85, "rgba(220, 222, 226, 0.72)");
+        grad.addColorStop(1, "rgba(220, 222, 226, 0.25)");
+      }
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = isRagdoll ? 1.65 : 1.4;
+      ctx.beginPath();
+      ctx.moveTo(elbowX + sign * 8, elbowY - 16);
+      ctx.quadraticCurveTo(elbowX + sign * 4, elbowY + 12, cp.x + sign * 2, cp.y + 10);
+      ctx.quadraticCurveTo(cp.x - sign * 11, cp.y + 8, cp.x - sign * 12, cp.y - 4);
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawPaw(ctx, paw, breath) {
+      if (paw.idleWeight > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = paw.idleWeight;
+        if (paw.side === "right" && this.leftPaw.mode === "mouse") {
+          const sh = this.getLiveShoulder(paw, breath);
+          const baseSp = this.spinePoint(1, breath);
+          this.drawPlumpCatArm(ctx, "right", sh.x, sh.y + 4, baseSp.x + 30, baseSp.y - 2, 0, true);
+        } else {
+          const topSp = this.spinePoint(0.66, breath);
+          const midSp = this.spinePoint(0.84, breath);
+          const botSp = this.spinePoint(1, breath);
+          const sign = paw.side === "left" ? -1 : 1;
+          const outerTopX = topSp.x + sign * 41;
+          const outerBotX = botSp.x + sign * 35;
+          const innerTopX = topSp.x + sign * 6.5;
+          const innerBotX = botSp.x + sign * 9.5;
+          if (this.customSkin) {
+            this.drawCustomIdleLegDetails(ctx, this.customSkin, paw, topSp, midSp, botSp, sign, outerTopX, outerBotX, innerTopX, innerBotX);
+          } else {
+            const isRagdoll = this.catBreed === "ragdoll";
+            if (isRagdoll && paw.side === "right") {
+              ctx.save();
+              ctx.fillStyle = "rgba(134, 118, 102, 0.80)";
+              ctx.shadowColor = "rgba(134, 118, 102, 0.40)";
+              ctx.shadowBlur = 0;
+              ctx.beginPath();
+              ctx.ellipse(midSp.x + 21, midSp.y + 12, 9.5, 13.5, 0.22, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+            const lineGrad = ctx.createLinearGradient(topSp.x, topSp.y, botSp.x, botSp.y);
+            if (isRagdoll) {
+              lineGrad.addColorStop(0, "rgba(93, 81, 72, 0.0)");
+              lineGrad.addColorStop(0.18, "rgba(93, 81, 72, 0.62)");
+              lineGrad.addColorStop(0.92, "rgba(93, 81, 72, 0.68)");
+              lineGrad.addColorStop(1, "rgba(93, 81, 72, 0.28)");
+            } else {
+              lineGrad.addColorStop(0, "rgba(210, 212, 216, 0.0)");
+              lineGrad.addColorStop(0.18, "rgba(210, 212, 216, 0.64)");
+              lineGrad.addColorStop(0.92, "rgba(210, 212, 216, 0.62)");
+              lineGrad.addColorStop(1, "rgba(210, 212, 216, 0.25)");
+            }
+            ctx.strokeStyle = lineGrad;
+            ctx.lineWidth = isRagdoll ? 1.55 : 1.4;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(outerTopX, topSp.y);
+            ctx.quadraticCurveTo(midSp.x + sign * 41, midSp.y, outerBotX, botSp.y - 1);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(innerTopX, topSp.y + 10);
+            ctx.lineTo(innerBotX, botSp.y - 1);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+      if (paw.curlWeight > 0.05) {
+        this.drawBentCurledArm(ctx, paw, breath, paw.curlWeight);
+      }
+      const activeArmWeight = Math.max(0, 1 - paw.idleWeight - paw.curlWeight);
+      if (activeArmWeight > 0.05) {
+        const sh = this.getLiveShoulder(paw, breath);
+        const px = paw.pos.x;
+        const mouseClickDrop = paw.mode === "mouse" ? Math.max(this.mouseLeftPress, this.mouseRightPress, this.mouseMiddlePress) * 1.8 : 0;
+        const py = paw.pos.y + mouseClickDrop;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, activeArmWeight * 1.2);
+        if (paw.mode !== "idle" && paw.mode !== "curled") {
+          for (const sm of paw.smears) {
+            ctx.save();
+            const smearMult = this.customSkin || this.catBreed === "ragdoll" ? 0.58 : 1;
+            ctx.globalAlpha = Math.max(0, sm.alpha * activeArmWeight * smearMult);
+            this.drawPlumpCatArm(ctx, paw.side, sm.sx, sm.sy, sm.px, sm.py, 0, false, true);
+            ctx.restore();
+          }
+        }
+        if (paw.mode !== "peek") {
+          this.drawPlumpCatArm(
+            ctx,
+            paw.side,
+            sh.x,
+            sh.y,
+            px,
+            py,
+            paw.mode === "privacy" ? 0.24 : paw.impactSquash,
+            paw.mode !== "mouse",
+            false
+          );
+          if (paw.mode === "privacy") {
+            this.drawPrivacyPawCap(ctx, paw, px, py);
+          }
+        }
+        ctx.restore();
+      }
+    }
+    /** Crisp plush paw dome + cute curved toe-clefts when covering eyes in Privacy Mode (high contrast on both Black & Light coats!). */
+    drawPrivacyPawCap(ctx, paw, px, py) {
+      const sign = paw.side === "left" ? -1 : 1;
+      const isRagdoll = this.catBreed === "ragdoll";
+      const fill = this.customSkin ? this.customSkin.pawColor : isRagdoll ? "#fcfaf4" : "#141314";
+      const isDarkPaw = !isRagdoll && (!this.customSkin || fill.startsWith("#") && fill.length === 7 && parseInt(fill.slice(1, 3), 16) * 0.299 + parseInt(fill.slice(3, 5), 16) * 0.587 + parseInt(fill.slice(5, 7), 16) * 0.114 < 115);
+      const contourCol = isDarkPaw ? this.customSkin?.armCreaseColor || "rgba(218, 222, 232, 0.58)" : this.customSkin ? this.customSkin.pawOutlineColor || this.customSkin.outlineColor || "rgba(80, 68, 60, 0.72)" : "rgba(93, 81, 72, 0.78)";
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(-sign * 0.18);
+      const rx = 18.2;
+      const ry = 15.2;
+      ctx.fillStyle = isDarkPaw && !this.customSkin ? "#1c1c21" : fill;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = contourCol;
+      ctx.lineWidth = isDarkPaw ? 1.65 : 1.65;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, -Math.PI * 1.02, Math.PI * 0.02);
+      ctx.stroke();
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-5.2, -ry + 1.2);
+      ctx.lineTo(-4.2, -ry + 6.4);
+      ctx.moveTo(5.2, -ry + 1.2);
+      ctx.lineTo(4.2, -ry + 6.4);
+      ctx.stroke();
+      ctx.restore();
+    }
+    /** Renders two chubby 2D paws wrapped flush around the vertical screen border above & below the peeking cat head! */
+    drawScreenEdgePeekPaws(ctx, peekP) {
+      const { offsetX, offsetY, uniformScale } = this.getViewportTransform();
+      const s = Math.max(1e-3, uniformScale);
+      const leftEdge = -offsetX / s;
+      const rightEdge = (this.canvas.width - offsetX) / s;
+      const topEdge = -offsetY / s;
+      const bottomEdge = (this.canvas.height - offsetY) / s;
+      const midY = (topEdge + bottomEdge) * 0.5;
+      const isLeft = this.peekVisualEdge === "left";
+      const dir = isLeft ? 1 : -1;
+      const edgeX = isLeft ? leftEdge : rightEdge;
+      const alpha = Math.max(0, Math.min(1, (peekP - 0.22) / 0.38));
+      const slide = (1 - Math.min(1, peekP)) * 22;
+      const isRagdoll = this.catBreed === "ragdoll";
+      const fill = this.customSkin ? this.customSkin.pawColor : isRagdoll ? "#f9f6ef" : "#08080a";
+      const isDarkPaw = !isRagdoll && (!this.customSkin || fill.startsWith("#") && fill.length === 7 && parseInt(fill.slice(1, 3), 16) * 0.299 + parseInt(fill.slice(3, 5), 16) * 0.587 + parseInt(fill.slice(5, 7), 16) * 0.114 < 115);
+      const stroke = isDarkPaw ? this.customSkin?.armCreaseColor || "rgba(215, 218, 226, 0.36)" : this.customSkin ? this.customSkin.pawOutlineColor || this.customSkin.outlineColor || "rgba(72, 62, 56, 0.55)" : "rgba(93, 81, 72, 0.65)";
+      const toeInk = isDarkPaw ? this.customSkin?.armCreaseColor || "rgba(220, 224, 232, 0.38)" : this.customSkin ? this.customSkin.pawOutlineColor || this.customSkin.outlineColor || "rgba(92, 80, 70, 0.50)" : "rgba(110, 96, 86, 0.50)";
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      for (const side of [-1, 1]) {
+        const bob = Math.sin(this.elapsed * 2.4 + (side < 0 ? 0 : Math.PI)) * 1.1;
+        const py = midY + (side < 0 ? -53 : 63) + bob;
+        const anchorX = edgeX - dir * slide;
+        ctx.save();
+        ctx.translate(anchorX, py);
+        ctx.scale(dir, 1);
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.65;
+        ctx.beginPath();
+        ctx.moveTo(-18, -11.5);
+        ctx.lineTo(5.5, -11.5);
+        ctx.bezierCurveTo(14.5, -11.5, 17.5, -5.5, 17.5, 0);
+        ctx.bezierCurveTo(17.5, 5.5, 14.5, 11.5, 5.5, 11.5);
+        ctx.lineTo(-18, 11.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = toeInk;
+        ctx.lineWidth = 1.3;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(15.6, -4.2);
+        ctx.lineTo(10.6, -3.5);
+        ctx.moveTo(15.6, 4.2);
+        ctx.lineTo(10.6, 3.5);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    drawKeyBubbles(ctx) {
+      const now = performance.now();
+      for (const b of this.bubbles) {
+        const age = now - b.createdAt;
+        const t2 = Math.min(1, age / b.lifetime);
+        let scale = 1;
+        if (t2 < 0.11) {
+          const p = t2 / 0.11;
+          scale = 0.62 + Math.sin(p * Math.PI * 0.65) * 0.44;
+        } else if (t2 > 0.76) {
+          scale = 1 - (t2 - 0.76) / 0.24 * 0.1;
+        }
+        const alpha = t2 < 0.72 ? 1 : Math.max(0, 1 - (t2 - 0.72) / 0.28);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.scale(scale, scale);
+        ctx.font = '700 12px "Segoe UI", system-ui, sans-serif';
+        const textW = ctx.measureText(b.label).width;
+        const boxW = b.isSpace ? 40 : Math.max(24, textW + 13);
+        const boxH = 24;
+        const bx = -boxW / 2;
+        const by = -boxH / 2;
+        if (!this.chromaKeyBg) {
+          ctx.shadowColor = "rgba(0, 0, 0, 0.22)";
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 2;
+        }
+        ctx.fillStyle = "#c8cac6";
+        this.roundRect(ctx, bx, by + 2.2, boxW, boxH, 5.5);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "rgba(38, 40, 46, 0.42)";
+        ctx.lineWidth = 1.05;
+        this.roundRect(ctx, bx, by, boxW, boxH - 1.3, 5.5);
+        ctx.fill();
+        ctx.stroke();
+        if (b.isSpace) {
+          ctx.strokeStyle = "#222429";
+          ctx.lineWidth = 1.55;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          ctx.moveTo(-9, -1);
+          ctx.lineTo(-9, 2);
+          ctx.lineTo(9, 2);
+          ctx.lineTo(9, -1);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "#1e2025";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(b.label, 0, -0.5);
+        }
+        ctx.restore();
+      }
+    }
+    drawMouseBadges(ctx) {
+      const now = performance.now();
+      for (let i = 0; i < this.mouseBadges.length; i++) {
+        const b = this.mouseBadges[i];
+        const t2 = Math.min(1, (now - b.createdAt) / b.lifetime);
+        let scale = 1;
+        if (t2 < 0.14) {
+          scale = 0.65 + Math.sin(t2 / 0.14 * Math.PI * 0.65) * 0.42;
+        } else if (t2 > 0.72) {
+          scale = 1 - (t2 - 0.72) / 0.28 * 0.12;
+        }
+        const alpha = t2 < 0.68 ? 1 : Math.max(0, 1 - (t2 - 0.68) / 0.32);
+        const liftY = t2 * 14 + (this.mouseBadges.length - 1 - i) * 18;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(b.x, b.y - liftY);
+        ctx.scale(scale, scale);
+        const boxW = 34;
+        const boxH = 19;
+        const bx = -boxW / 2;
+        const by = -boxH / 2;
+        if (!this.chromaKeyBg) {
+          ctx.shadowColor = "rgba(0, 0, 0, 0.24)";
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 1.5;
+        }
+        ctx.fillStyle = "#22242a";
+        this.roundRect(ctx, bx, by + 1.6, boxW, boxH, 5);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = b.color;
+        ctx.strokeStyle = "rgba(20, 22, 28, 0.45)";
+        ctx.lineWidth = 1;
+        this.roundRect(ctx, bx, by, boxW, boxH - 1, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '800 9.5px "Segoe UI", system-ui, sans-serif';
+        ctx.fillStyle = b.label === "RMB" && b.color === "#ff7b3b" ? "#ffffff" : "#14161a";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(b.label, 0, -0.3);
+        ctx.restore();
+      }
+    }
+    drawCustomCatBody(ctx, s, breath, purrShift) {
+      const leftPts = [];
+      const rightPts = [];
+      const scruffSlim = Math.min(1, this.scruffAmount) * 0.14;
+      const bellySwell = 1 + this.typingHunch * 0.04 + this.sleepAmount * 0.085 - scruffSlim;
+      const headCenter = this.spinePoint(0.24, breath);
+      const hcx = headCenter.x + purrShift;
+      const hcy = headCenter.y;
+      const contour = s.contour;
+      const hwScale = contour.headWidth;
+      const jawSq = contour.jawSquareness;
+      const chubby = contour.bodyChubbiness;
+      const isFox = contour.faceShape === "fox";
+      const isOval = contour.faceShape === "oval";
+      for (const slice of BODY_SLICES) {
+        const sp = this.spinePoint(slice.t, breath);
+        let mult = 1;
+        if (slice.t <= 0.14) {
+          mult = hwScale * (1 + jawSq * 0.08) * (isOval ? 0.94 : 1);
+        } else if (slice.t <= 0.24) {
+          mult = hwScale * (1 + jawSq * 0.1) * (isOval ? 0.96 : 1);
+        } else if (slice.t <= 0.33) {
+          mult = hwScale * (1 + jawSq * 0.11) * (isFox ? 0.88 : 1);
+        } else if (slice.t <= 0.4) {
+          mult = (hwScale * 0.48 + chubby * 0.52) * (1 + jawSq * 0.08) * (isFox ? 0.9 : 1);
+        } else {
+          mult = chubby * (slice.t > 0.45 ? bellySwell : 1);
+        }
+        const hw = slice.hw * mult;
+        if (slice.t <= 0.38) {
+          const tiltW = slice.t <= 0.3 ? 1 : (0.42 - slice.t) / 0.12;
+          const ang = this.headTilt * tiltW;
+          const cosA = Math.cos(ang);
+          const sinA = Math.sin(ang);
+          const relY = sp.y - hcy;
+          const lx0 = sp.x + purrShift - hw - hcx;
+          const rx0 = sp.x + purrShift + hw - hcx;
+          leftPts.push({ x: hcx + lx0 * cosA - relY * sinA, y: hcy + lx0 * sinA + relY * cosA });
+          rightPts.push({ x: hcx + rx0 * cosA - relY * sinA, y: hcy + rx0 * sinA + relY * cosA });
+        } else {
+          leftPts.push({ x: sp.x + purrShift - hw, y: sp.y });
+          rightPts.push({ x: sp.x + purrShift + hw, y: sp.y });
+        }
+      }
+      const crownRelY = this.spinePoint(0.11, breath).y - hcy - jawSq * 1.5 - (isOval ? 6 : 0);
+      const crownPt = {
+        x: hcx - crownRelY * Math.sin(this.headTilt),
+        y: hcy + crownRelY * Math.cos(this.headTilt)
+      };
+      const basePt = this.spinePoint(1, breath);
+      ctx.save();
+      if (!this.chromaKeyBg) {
+        ctx.shadowColor = s.isDarkBase ? "rgba(18, 17, 18, 0.42)" : "rgba(30, 32, 42, 0.22)";
+        ctx.shadowBlur = 0;
+        if (!s.isDarkBase) ctx.shadowOffsetY = 2;
+      }
+      ctx.fillStyle = s.pawColor;
+      ctx.strokeStyle = s.pawOutlineColor || s.outlineColor || "transparent";
+      ctx.lineWidth = 1.85;
+      const scruffFootDrop = Math.min(1, this.scruffAmount) * 12;
+      const scruffFootSway = Math.min(1, this.scruffAmount) * this.scruffSwing * 14;
+      const scruffFootRot = Math.min(1, this.scruffAmount) * this.scruffSwing * 0.24;
+      const scruffFootScaleX = 1 - Math.min(1, this.scruffAmount) * 0.14;
+      const scruffFootScaleY = 1 + Math.min(1, this.scruffAmount) * 0.24;
+      for (const [fx, fy, rx, ry] of [
+        [basePt.x - 42 + scruffFootSway, basePt.y - 3 + scruffFootDrop, 14.5 * scruffFootScaleX, 11.5 * scruffFootScaleY],
+        [basePt.x + 32 + scruffFootSway, basePt.y - 1 + scruffFootDrop, 15 * scruffFootScaleX, 11.5 * scruffFootScaleY]
+      ]) {
+        ctx.beginPath();
+        ctx.ellipse(fx, fy, rx, ry, scruffFootRot, 0, Math.PI * 2);
+        ctx.fill();
+        if (s.pawOutlineColor || s.outlineColor) {
+          ctx.save();
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+      const traceBodyPath = () => {
+        ctx.beginPath();
+        const crownCos = Math.cos(this.headTilt);
+        const crownSin = Math.sin(this.headTilt);
+        const shoulderInset = 14 * (1 - jawSq * 0.35);
+        const shoulderLift = 6 * (1 - jawSq * 0.3) + (isOval ? 3 : 0);
+        const crownArch = -2 + jawSq * 1.4 - (isOval ? 4 : 0);
+        ctx.moveTo(
+          leftPts[0].x + shoulderInset * crownCos + shoulderLift * crownSin,
+          leftPts[0].y + shoulderInset * crownSin - shoulderLift * crownCos
+        );
+        ctx.quadraticCurveTo(
+          crownPt.x,
+          crownPt.y + crownArch,
+          rightPts[0].x - shoulderInset * crownCos + shoulderLift * crownSin,
+          rightPts[0].y - shoulderInset * crownSin - shoulderLift * crownCos
+        );
+        ctx.lineTo(rightPts[0].x, rightPts[0].y);
+        for (let i = 0; i < rightPts.length - 1; i++) {
+          const p0 = rightPts[i];
+          const p1 = rightPts[i + 1];
+          if (jawSq > 0.35 && i <= 2) {
+            const k = 0.5 + jawSq * 0.36;
+            ctx.quadraticCurveTo(p0.x, p0.y, p0.x + (p1.x - p0.x) * k, p0.y + (p1.y - p0.y) * k);
+          } else {
+            ctx.quadraticCurveTo(p0.x, p0.y, (p0.x + p1.x) * 0.5, (p0.y + p1.y) * 0.5);
+          }
+        }
+        ctx.lineTo(rightPts[rightPts.length - 1].x, rightPts[rightPts.length - 1].y);
+        ctx.quadraticCurveTo(basePt.x + purrShift, basePt.y + 6, leftPts[leftPts.length - 1].x, leftPts[leftPts.length - 1].y);
+        for (let i = leftPts.length - 1; i > 0; i--) {
+          const p0 = leftPts[i];
+          const p1 = leftPts[i - 1];
+          if (jawSq > 0.35 && i <= 3) {
+            const k = 0.5 + jawSq * 0.36;
+            ctx.quadraticCurveTo(p0.x, p0.y, p0.x + (p1.x - p0.x) * k, p0.y + (p1.y - p0.y) * k);
+          } else {
+            ctx.quadraticCurveTo(p0.x, p0.y, (p0.x + p1.x) * 0.5, (p0.y + p1.y) * 0.5);
+          }
+        }
+        ctx.lineTo(leftPts[0].x, leftPts[0].y);
+        ctx.closePath();
+      };
+      traceBodyPath();
+      const furGrad = ctx.createRadialGradient(hcx, hcy + 65, 18, basePt.x, basePt.y - 60, 150);
+      furGrad.addColorStop(0, s.furColor);
+      furGrad.addColorStop(1, s.furSecondaryColor);
+      ctx.fillStyle = furGrad;
+      ctx.fill();
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.clip();
+      const upperTorso = this.spinePoint(0.5, breath);
+      const lowerTorso = this.spinePoint(0.92, breath);
+      const torsoTilt = Math.atan2(upperTorso.x - lowerTorso.x, Math.max(1, lowerTorso.y - upperTorso.y));
+      const midTorso = this.spinePoint(0.7, breath);
+      const bibSp = this.spinePoint(0.74, breath);
+      if (s.flankColor) {
+        for (const sgn of [-1, 1]) {
+          ctx.save();
+          ctx.globalAlpha = 0.62;
+          ctx.fillStyle = s.flankColor;
+          ctx.shadowColor = s.flankColor;
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.ellipse(midTorso.x + purrShift + sgn * 62, midTorso.y + 6, 48, 82, sgn * -0.14 + torsoTilt, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      if (s.bellyBibColor) {
+        ctx.fillStyle = s.bellyBibColor;
+        ctx.beginPath();
+        ctx.ellipse(bibSp.x + purrShift, bibSp.y, 36, 62, torsoTilt, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (s.pattern === "tabby" && s.stripeColor) {
+        ctx.save();
+        ctx.translate(midTorso.x + purrShift, midTorso.y);
+        ctx.rotate(torsoTilt);
+        ctx.strokeStyle = s.stripeColor;
+        ctx.lineCap = "round";
+        ctx.lineWidth = 4.6;
+        ctx.globalAlpha = 0.65;
+        for (const sgn of [-1, 1]) {
+          for (let i = 0; i < 4; i++) {
+            const ty = -26 + i * 20;
+            ctx.beginPath();
+            ctx.moveTo(sgn * 74, ty);
+            ctx.quadraticCurveTo(sgn * 56, ty + 3, sgn * 42, ty + 7);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+      if (s.pattern === "calico") {
+        const orangePatch = s.maskColor || "#ea9446";
+        const darkPatch = s.calicoPatchColor || "#3c3634";
+        ctx.save();
+        ctx.shadowBlur = 0;
+        ctx.shadowColor = orangePatch;
+        ctx.fillStyle = orangePatch;
+        ctx.beginPath();
+        ctx.ellipse(midTorso.x + purrShift - 54, midTorso.y + 10, 38, 52, -0.2 + torsoTilt, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowColor = darkPatch;
+        ctx.fillStyle = darkPatch;
+        ctx.beginPath();
+        ctx.ellipse(midTorso.x + purrShift + 56, midTorso.y - 4, 36, 56, 0.18 + torsoTilt, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      for (const spot of s.spots) {
+        if (spot.part !== "body") continue;
+        const rx = Math.max(2, spot.rx);
+        const ry = Math.max(2, spot.ry);
+        const xf = computeBodySpotTransform({
+          spotX: spot.x,
+          spotY: spot.y,
+          spotRy: ry,
+          catHeight: this.catHeight,
+          purrShift,
+          bellySwell,
+          sampleSpine: (t2) => this.spinePoint(t2, breath)
+        });
+        ctx.save();
+        ctx.translate(xf.cx, xf.cy);
+        ctx.transform(xf.scaleX, 0, xf.shearX, xf.scaleY, 0, 0);
+        ctx.globalAlpha = spot.opacity ?? 0.85;
+        ctx.fillStyle = spot.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, spot.rotation || 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.translate(hcx, hcy);
+      ctx.rotate(this.headTilt);
+      const maskShift = this.faceTurnX * 0.72;
+      if (s.pattern === "bicolor" && s.maskColor) {
+        ctx.save();
+        ctx.fillStyle = s.maskColor;
+        ctx.shadowColor = s.maskColor;
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.moveTo(-74, -44);
+        ctx.lineTo(74, -44);
+        ctx.lineTo(70, 20);
+        ctx.quadraticCurveTo(maskShift + 42, 18, maskShift + 26, 9);
+        ctx.quadraticCurveTo(maskShift + 17, 0, maskShift + 13.5, -13);
+        ctx.quadraticCurveTo(maskShift + 7, -21.5, maskShift, -22.5);
+        ctx.quadraticCurveTo(maskShift - 7, -21.5, maskShift - 13.5, -13);
+        ctx.quadraticCurveTo(maskShift - 17, 0, maskShift - 26, 9);
+        ctx.quadraticCurveTo(maskShift - 42, 18, -70, 20);
+        ctx.closePath();
+        ctx.fill();
+        if (s.foreheadBridgeColor) {
+          ctx.fillStyle = s.foreheadBridgeColor;
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.ellipse(maskShift, -32, 18, 9, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      } else if (s.pattern === "tuxedo" && s.bellyBibColor) {
+        ctx.fillStyle = s.bellyBibColor;
+        ctx.beginPath();
+        ctx.ellipse(maskShift, 22, 26, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (s.pattern === "siamese" && s.maskColor) {
+        ctx.save();
+        ctx.fillStyle = s.maskColor;
+        ctx.shadowColor = s.maskColor;
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.ellipse(maskShift, 3, 42, 27, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (s.pattern === "calico") {
+        const orangePatch = s.maskColor || "#ea9446";
+        const darkPatch = s.calicoPatchColor || "#3c3634";
+        ctx.save();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = orangePatch;
+        ctx.shadowColor = orangePatch;
+        ctx.beginPath();
+        ctx.ellipse(-34 + maskShift * 0.4, -18, 34, 28, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = darkPatch;
+        ctx.shadowColor = darkPatch;
+        ctx.beginPath();
+        ctx.ellipse(36 + maskShift * 0.4, -16, 32, 26, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (s.pattern === "tabby" && s.stripeColor) {
+        ctx.strokeStyle = s.stripeColor;
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.globalAlpha = 0.78;
+        ctx.beginPath();
+        ctx.moveTo(maskShift - 11, -30);
+        ctx.lineTo(maskShift - 8, -19);
+        ctx.moveTo(maskShift, -32);
+        ctx.lineTo(maskShift, -18);
+        ctx.moveTo(maskShift + 11, -30);
+        ctx.lineTo(maskShift + 8, -19);
+        ctx.stroke();
+        ctx.lineWidth = 2.8;
+        for (const sgn of [-1, 1]) {
+          ctx.beginPath();
+          ctx.moveTo(sgn * 58, 6);
+          ctx.lineTo(sgn * 42, 9);
+          ctx.moveTo(sgn * 56, 14);
+          ctx.lineTo(sgn * 41, 16);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      for (const spot of s.spots) {
+        if (spot.part !== "head") continue;
+        ctx.save();
+        ctx.globalAlpha = spot.opacity ?? 0.85;
+        ctx.fillStyle = spot.color;
+        ctx.beginPath();
+        ctx.ellipse(
+          maskShift + spot.x * 52,
+          spot.y * 36,
+          Math.max(2, spot.rx),
+          Math.max(2, spot.ry),
+          spot.rotation || 0,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+      ctx.restore();
+      if (s.outlineColor) {
+        ctx.save();
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        traceBodyPath();
+        ctx.strokeStyle = s.outlineColor;
+        ctx.lineWidth = 1.8;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.translate(hcx, hcy);
+      ctx.rotate(this.headTilt);
+      const nowEar = performance.now();
+      const earAct = this.idleAct;
+      const earActU = earAct && earAct.kind === "ear" ? Math.max(0, Math.min(1, (nowEar - earAct.t0) / earAct.dur)) : 0;
+      const lFlick = earAct && earAct.kind === "ear" && earAct.side === -1 ? Math.sin(earActU * Math.PI * 3) * 0.24 * (1 - earActU) : 0;
+      const rFlick = earAct && earAct.kind === "ear" && earAct.side === 1 ? Math.sin(earActU * Math.PI * 3) * 0.24 * (1 - earActU) : 0;
+      const lTwitch = Math.sin(this.earTwitchLeft * Math.PI) * 0.12 + lFlick + this.groomEarPressLeft * 0.44;
+      const rTwitch = Math.sin(this.earTwitchRight * Math.PI) * 0.12 + rFlick + this.groomEarPressRight * 0.44;
+      const earPerk = this.earPerkSpring.x;
+      const airplaneDrop = Math.max(0, -earPerk) * 11;
+      const airplaneSpread = Math.max(0, -earPerk) * 6;
+      const earShape = contour.earShape;
+      const earScale = contour.earScale;
+      const earMountX = (33 * (0.45 + 0.55 * hwScale) + jawSq * 5 + (earShape === "floppy" ? 6.5 : earShape === "folded" ? 3.5 : 0)) * contour.earSpacing;
+      const earMountY = -28 - jawSq * 2.5 - (isOval ? 3.5 : 0) + (earShape === "floppy" ? 11.5 : earShape === "folded" ? 5.5 : 0);
+      const drawCustomEar = (sideSign, twitch) => {
+        ctx.save();
+        ctx.translate(sideSign * (earMountX + airplaneSpread) + this.faceTurnX * 0.18, earMountY + airplaneDrop);
+        const baseEarRot = earShape === "wide" ? 0.28 : earShape === "folded" ? 0.34 : earShape === "floppy" ? 0.14 : 0.08;
+        ctx.rotate(sideSign * (baseEarRot + contour.earTilt - earPerk + twitch));
+        ctx.scale(earScale, earScale);
+        const earPath = (strokeOnly = false) => {
+          ctx.beginPath();
+          if (earShape === "round") {
+            const r = 17.5;
+            ctx.arc(sideSign * 1, -2, r, Math.PI * 0.92, Math.PI * 2.08);
+            if (!strokeOnly) ctx.closePath();
+          } else if (earShape === "tall") {
+            ctx.moveTo(sideSign * 16, 18);
+            ctx.bezierCurveTo(sideSign * 18, -12, sideSign * 11, -38, sideSign * 2, -37);
+            ctx.bezierCurveTo(sideSign * -8, -34, sideSign * -15, -14, sideSign * -17, 10);
+            if (!strokeOnly) ctx.closePath();
+          } else if (earShape === "small") {
+            ctx.moveTo(sideSign * 14, 12);
+            ctx.bezierCurveTo(sideSign * 14, -4, sideSign * 9, -15, sideSign * 2, -14);
+            ctx.bezierCurveTo(sideSign * -6, -13, sideSign * -12, -3, sideSign * -14, 8);
+            if (!strokeOnly) ctx.closePath();
+          } else if (earShape === "wide") {
+            ctx.moveTo(sideSign * 24, 20);
+            ctx.bezierCurveTo(sideSign * 28, -8, sideSign * 20, -28, sideSign * 7, -27);
+            ctx.bezierCurveTo(sideSign * -8, -23, sideSign * -18, -8, sideSign * -22, 10);
+            if (!strokeOnly) ctx.closePath();
+          } else if (earShape === "folded") {
+            ctx.moveTo(sideSign * -15, 7);
+            ctx.bezierCurveTo(sideSign * -12, -8, sideSign * 2, -15, sideSign * 14, -6);
+            ctx.bezierCurveTo(sideSign * 23, 1, sideSign * 24, 15, sideSign * 13, 19);
+            ctx.bezierCurveTo(sideSign * 4, 21, sideSign * -7, 15, sideSign * -15, 7);
+            if (!strokeOnly) ctx.closePath();
+          } else if (earShape === "floppy") {
+            ctx.moveTo(sideSign * -10, -4);
+            ctx.bezierCurveTo(sideSign * 2, -12, sideSign * 16, -6, sideSign * 20, 10);
+            ctx.bezierCurveTo(sideSign * 25, 29, sideSign * 18, 46, sideSign * 7, 45);
+            ctx.bezierCurveTo(sideSign * -5, 44, sideSign * -12, 26, sideSign * -11, 8);
+            if (!strokeOnly) ctx.closePath();
+          } else {
+            ctx.moveTo(sideSign * 19, strokeOnly ? 17 : 20);
+            ctx.bezierCurveTo(sideSign * 19, -8, sideSign * 12, -23, sideSign * 3, -21);
+            ctx.bezierCurveTo(sideSign * -8, -18, sideSign * -16, -6, sideSign * (strokeOnly ? -19 : -21), strokeOnly ? 5 : 8);
+            if (!strokeOnly) ctx.closePath();
+          }
+        };
+        const baseEarCol = s.pattern === "calico" && sideSign === -1 ? s.maskColor || s.earOuterColor : s.earOuterColor;
+        const earGrad = ctx.createLinearGradient(
+          0,
+          earShape === "tall" ? -37 : earShape === "floppy" ? -10 : -23,
+          0,
+          earShape === "floppy" ? 46 : 18
+        );
+        earGrad.addColorStop(0, s.earTipColor || baseEarCol);
+        earGrad.addColorStop(1, baseEarCol);
+        ctx.fillStyle = earGrad;
+        earPath(false);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        if (s.outlineColor) {
+          ctx.strokeStyle = s.outlineColor;
+          ctx.lineWidth = 1.85 / Math.max(0.7, earScale);
+          ctx.lineCap = "round";
+          earPath(true);
+          ctx.stroke();
+        }
+        if (earShape === "folded") {
+          ctx.strokeStyle = s.outlineColor || "rgba(0, 0, 0, 0.24)";
+          ctx.lineWidth = 1.4 / Math.max(0.7, earScale);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(sideSign * -8, 1);
+          ctx.quadraticCurveTo(sideSign * 4, -3, sideSign * 14, 5);
+          ctx.stroke();
+        } else if (s.earInnerColor) {
+          ctx.fillStyle = s.earInnerColor;
+          ctx.beginPath();
+          if (earShape === "round") {
+            ctx.arc(sideSign * 1, -1, 10.2, Math.PI * 0.95, Math.PI * 2.05);
+          } else if (earShape === "tall") {
+            ctx.moveTo(sideSign * 9, 9);
+            ctx.bezierCurveTo(sideSign * 10, -8, sideSign * 6, -24, sideSign * 1.5, -23);
+            ctx.bezierCurveTo(sideSign * -4, -20, sideSign * -8, -6, sideSign * -9, 7);
+          } else if (earShape === "small") {
+            ctx.moveTo(sideSign * 8, 6);
+            ctx.bezierCurveTo(sideSign * 8, -2, sideSign * 5, -9, sideSign * 1, -8);
+            ctx.bezierCurveTo(sideSign * -3, -7, sideSign * -7, -1, sideSign * -7, 5);
+          } else if (earShape === "floppy") {
+            ctx.ellipse(sideSign * 4, 22, 6.2, 13.5, sideSign * -0.1, 0, Math.PI * 2);
+          } else {
+            ctx.moveTo(sideSign * 11, 10);
+            ctx.bezierCurveTo(sideSign * 11, -3, sideSign * 7, -13, sideSign * 2, -11);
+            ctx.bezierCurveTo(sideSign * -4, -9, sideSign * -9, -1, sideSign * -10, 8);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+        if (s.earTuftColor && earShape !== "folded" && earShape !== "floppy") {
+          ctx.strokeStyle = s.earTuftColor;
+          ctx.lineWidth = 1.5;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(sideSign * -6, 6);
+          ctx.quadraticCurveTo(sideSign * -1, 3, sideSign * 5, 6);
+          ctx.moveTo(sideSign * -3, 10);
+          ctx.quadraticCurveTo(sideSign * 2, 7.5, sideSign * 7, 10);
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+      this.drawHeadphonesBack(ctx);
+      drawCustomEar(-1, lTwitch);
+      drawCustomEar(1, rTwitch);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      const wShift = this.faceTurnX * 0.72;
+      const blushFloor = contour.blushAlways ? 0.62 : 0;
+      const customBlushAmt = Math.max(
+        blushFloor,
+        this.squintAmount,
+        this.chinAmount * 1.15,
+        this.kneadAmount * 0.85,
+        this.treatBlissAmt * 1.25
+      );
+      const blushX = 30 * (0.55 + 0.45 * contour.eyeSpacing);
+      const blushY = 13 + contour.eyeOffsetY * 6;
+      const bScale = contour.blushScale;
+      if (s.blushColor && customBlushAmt > 0.12) {
+        ctx.save();
+        ctx.globalAlpha = 0.42 * Math.min(1.25, customBlushAmt);
+        ctx.fillStyle = s.blushColor;
+        ctx.beginPath();
+        ctx.ellipse(wShift - blushX, blushY, 8.5 * bScale, 4.6 * bScale, -0.08, 0, Math.PI * 2);
+        ctx.ellipse(wShift + blushX, blushY, 8.5 * bScale, 4.6 * bScale, 0.08, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (this.chinAmount > 0.2 || this.treatBlissAmt > 0.16 || contour.blushAlways) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(contour.blushAlways ? 0.28 : 0, 0.24 * this.chinAmount, 0.34 * this.treatBlissAmt);
+        ctx.fillStyle = "#ffa8ba";
+        ctx.beginPath();
+        ctx.ellipse(wShift - blushX, blushY + 1, 7.5 * bScale, 4 * bScale, -0.08, 0, Math.PI * 2);
+        ctx.ellipse(wShift + blushX, blushY + 1, 7.5 * bScale, 4 * bScale, 0.08, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      const customMouthOpen = Math.max(this.yawnAmount, this.tailYowlAmount);
+      const customNoseWiggleY = -1.4 * this.boopCrossEye - 1.3 * Math.max(this.yawnAmount, this.tailYowlAmount * 0.85);
+      const noseBaseY = 11.4 + contour.noseOffsetY * 7 + customNoseWiggleY;
+      const nScale = contour.noseScale;
+      if (s.noseColor && contour.noseShape !== "none") {
+        ctx.save();
+        ctx.translate(wShift, noseBaseY);
+        ctx.scale(nScale, nScale);
+        ctx.fillStyle = s.noseColor;
+        ctx.beginPath();
+        if (contour.noseShape === "round") {
+          ctx.ellipse(0, 0, 4.3, 3.3, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.32)";
+          ctx.beginPath();
+          ctx.ellipse(-1.2, -1, 1.3, 0.8, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (contour.noseShape === "wide") {
+          ctx.moveTo(-6.2, -1.8);
+          ctx.quadraticCurveTo(0, -3.2, 6.2, -1.8);
+          ctx.quadraticCurveTo(5.2, 2.8, 0, 3.4);
+          ctx.quadraticCurveTo(-5.2, 2.8, -6.2, -1.8);
+          ctx.closePath();
+          ctx.fill();
+        } else if (contour.noseShape === "small") {
+          ctx.ellipse(0, 0, 2.6, 2, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.moveTo(-4.1, -1.8);
+          ctx.quadraticCurveTo(0, -2.9, 4.1, -1.8);
+          ctx.quadraticCurveTo(3.2, 2.4, 0, 2.9);
+          ctx.quadraticCurveTo(-3.2, 2.4, -4.1, -1.8);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      const mouthBaseY = 16.6 + contour.mouthOffsetY * 7;
+      const mScale = contour.mouthScale;
+      if (s.mouthColor && contour.mouthShape !== "none" && customMouthOpen < 0.12) {
+        ctx.save();
+        ctx.globalAlpha = 1 - customMouthOpen / 0.12;
+        ctx.translate(wShift, mouthBaseY);
+        ctx.scale(mScale, mScale);
+        ctx.strokeStyle = s.mouthColor;
+        ctx.lineWidth = 1.35 / Math.max(0.75, Math.sqrt(mScale));
+        ctx.lineCap = "round";
+        if (contour.mouthShape === "smile") {
+          ctx.beginPath();
+          ctx.moveTo(-6.2, -0.5);
+          ctx.quadraticCurveTo(0, 4.6, 6.2, -0.5);
+          ctx.stroke();
+        } else if (contour.mouthShape === "flat") {
+          ctx.beginPath();
+          ctx.moveTo(-5.8, 0.6);
+          ctx.quadraticCurveTo(0, 0.2, 5.8, 0.6);
+          ctx.stroke();
+        } else if (contour.mouthShape === "open") {
+          ctx.fillStyle = "#c85b6f";
+          ctx.beginPath();
+          ctx.ellipse(0, 1.5, 3.2, 3.8, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          if (contour.mouthShape === "blep") {
+            ctx.fillStyle = "#f489a0";
+            ctx.beginPath();
+            ctx.moveTo(-2.7, 0.6);
+            ctx.bezierCurveTo(-3, 5.6, 3, 5.6, 2.7, 0.6);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = "#d4667e";
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+            ctx.strokeStyle = s.mouthColor;
+            ctx.lineWidth = 1.35 / Math.max(0.75, Math.sqrt(mScale));
+          }
+          ctx.beginPath();
+          ctx.moveTo(-5.8, 0);
+          ctx.quadraticCurveTo(-2.9, 3, 0, -0.2);
+          ctx.quadraticCurveTo(2.9, 3, 5.8, 0);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      this.drawYawnOrLickMouth(ctx, wShift, s.mouthColor || s.outlineColor || "#3a232b");
+      if (contour.whiskerLength > 0.01) {
+        const whiskerAnchorX = 34 * (0.55 + 0.45 * hwScale);
+        ctx.strokeStyle = s.whiskerColor;
+        ctx.lineWidth = 1.1;
+        ctx.lineCap = "round";
+        const leftLen = Math.max(8, 12 - this.faceTurnX * 0.55) * contour.whiskerLength;
+        const rightLen = Math.max(8, 12 + this.faceTurnX * 0.55) * contour.whiskerLength;
+        for (let i = 0; i < 3; i++) {
+          const wy = 16 + i * 5;
+          const slant = (2 + i * 1.1) * Math.min(1.25, contour.whiskerLength);
+          ctx.beginPath();
+          ctx.moveTo(-whiskerAnchorX + wShift, wy);
+          ctx.lineTo(-whiskerAnchorX + wShift - leftLen, wy + slant);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(whiskerAnchorX + wShift, wy);
+          ctx.lineTo(whiskerAnchorX + wShift + rightLen, wy + slant);
+          ctx.stroke();
+        }
+      }
+      this.drawCustomEyes(ctx, s, wShift, -1 + contour.eyeOffsetY * 11);
+      this.drawHeadphonesFront(ctx);
+      ctx.restore();
+      ctx.restore();
+    }
+    drawCustomEyes(ctx, s, cx, eyeY) {
+      const nowEye = performance.now();
+      const slowBlinkVal = this.idleAct && this.idleAct.kind === "slowBlink" ? 0.92 * Math.sin(Math.max(0, Math.min(1, (nowEye - this.idleAct.t0) / this.idleAct.dur)) * Math.PI) : 0;
+      const blinkVal = Math.max(this.isBlinking ? 1 - Math.abs(this.blinkProgress - 1) : 0, slowBlinkVal);
+      const yawnClose = Math.min(1, this.yawnAmount * 1.45);
+      const stretchClose = Math.min(1, this.stretchAmount * 1.25);
+      const groomClose = Math.min(0.85, this.groomAmount * 0.95);
+      const closedness = Math.max(
+        blinkVal,
+        this.squintAmount * 0.85,
+        this.privacyClose,
+        this.sleepAmount,
+        this.dozeLidClose,
+        yawnClose,
+        stretchClose,
+        groomClose
+      );
+      const curious = Math.min(1, this.curiousAmount);
+      const scruff = Math.min(1, this.scruffAmount);
+      const cross = this.crossAmount;
+      const contour = s.contour;
+      const eScale = contour.eyeScale;
+      const eAspect = contour.eyeAspect;
+      const eyeXs = [cx - 23 * contour.eyeSpacing, cx + 23 * contour.eyeSpacing];
+      const rx = (14.8 * eScale + this.typingHunch * 1) * (1 + curious * 0.06 + scruff * 0.09);
+      const ry = (13.4 * eScale * eAspect - this.typingHunch * 0.5) * (1 + curious * 0.09 + scruff * 0.13);
+      for (let idx = 0; idx < 2; idx++) {
+        const side = idx === 0 ? -1 : 1;
+        ctx.save();
+        ctx.translate(eyeXs[idx], eyeY);
+        if (this.privacyClose > 0.45 || this.sleepAmount > 0.52) {
+          ctx.strokeStyle = s.squintColor;
+          ctx.lineWidth = 2.9;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-13.5 * eScale, -0.5);
+          ctx.quadraticCurveTo(0, 5.2 * eScale, 13.5 * eScale, -0.5);
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        const forceOpen = this.boopCrossEye > 0.05 || this.dizzyAmount > 0.05;
+        if (!forceOpen && (yawnClose > 0.48 || stretchClose > 0.52 || this.treatBlissAmt > 0.36 || this.chinAmount > 0.36 && blinkVal < 0.3)) {
+          ctx.strokeStyle = s.squintColor;
+          ctx.lineWidth = 2.9;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-12.5 * eScale, 2.2);
+          ctx.quadraticCurveTo(0, -4.8 * eScale, 12.5 * eScale, 2.2);
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        if (!forceOpen && (this.squintAmount > 0.38 || groomClose > 0.48) && blinkVal < 0.3) {
+          if (s.squintGlowColor) {
+            ctx.strokeStyle = s.squintGlowColor;
+            ctx.lineWidth = 4.4;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-12.5 * eScale, 0.2);
+            ctx.quadraticCurveTo(0, 2.2 * eScale, 12.5 * eScale, 1.8);
+            ctx.stroke();
+          }
+          ctx.strokeStyle = s.squintColor;
+          ctx.lineWidth = 2.8;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-13.5 * eScale, -0.5);
+          ctx.quadraticCurveTo(0, 1.4 * eScale, 13.5 * eScale, 1.2);
+          ctx.stroke();
+          ctx.restore();
+          continue;
+        }
+        const closednessEff = this.dizzyAmount > 0.05 ? 0 : closedness;
+        const openRy = Math.max(1.2, ry * (1 - closednessEff));
+        const curiousTilt = (idx === 0 ? -0.1 : 0.1) * (0.25 + this.typingHunch * 0.75) * (1 - scruff * 0.8);
+        ctx.rotate(curiousTilt - side * contour.eyeTilt);
+        const restSquint = this.dizzyAmount > 0.2 ? 0 : contour.eyeSquint;
+        const lidEff = this.dizzyAmount > 0.2 ? 0 : Math.max(cross, this.tailGlanceAmount * 0.45, this.treatImpatientAmt * 0.62);
+        const hasLid = lidEff > 0.04 || restSquint > 0.02;
+        const restDrop = -openRy + openRy * 1.12 * restSquint;
+        const innerDrop = Math.max(restDrop, -openRy + openRy * 0.9 * lidEff);
+        const outerDrop = Math.max(restDrop, -openRy + openRy * 0.56 * lidEff);
+        const leftDrop = idx === 0 ? outerDrop : innerDrop;
+        const rightDrop = idx === 0 ? innerDrop : outerDrop;
+        ctx.save();
+        if (hasLid) {
+          ctx.beginPath();
+          ctx.moveTo(-rx - 4, leftDrop);
+          ctx.lineTo(rx + 4, rightDrop);
+          ctx.lineTo(rx + 4, openRy + 4);
+          ctx.lineTo(-rx - 4, openRy + 4);
+          ctx.closePath();
+          ctx.clip();
+        }
+        const eyeTopCol = idx === 1 ? s.rightEyeColorTop : s.eyeColorTop;
+        const eyeBotCol = idx === 1 ? s.rightEyeColorBottom : s.eyeColorBottom;
+        const irisGrad = ctx.createLinearGradient(0, -openRy, 0, openRy);
+        irisGrad.addColorStop(0, eyeTopCol);
+        irisGrad.addColorStop(1, eyeBotCol);
+        ctx.fillStyle = irisGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, openRy, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.save();
+        ctx.clip();
+        if (openRy > 3.2) {
+          const normalAlpha = 1 - this.dizzyAmount;
+          if (normalAlpha > 0.02) {
+            ctx.save();
+            if (normalAlpha < 0.99) ctx.globalAlpha *= normalAlpha;
+            const boopShrink = 1 - this.boopCrossEye * 0.26;
+            const pMul = contour.pupilScale * eScale;
+            const pShape = contour.pupilShape;
+            let pupilRx;
+            let pupilRy;
+            if (pShape === "round") {
+              const rP = (7.4 + curious * 3.4 + scruff * 2.8 + this.typingEnergy * 0.6) * pMul * (1 - cross * 0.24) * boopShrink;
+              pupilRx = Math.min(rx - 2.2, rP);
+              pupilRy = Math.min(openRy - 1.4, rP);
+            } else if (pShape === "slit") {
+              pupilRx = Math.min(
+                rx - 2.4,
+                (2.8 + curious * 4.6 + scruff * 3.8 + this.typingEnergy * 0.4) * pMul * (1 - cross * 0.35) * boopShrink
+              );
+              pupilRy = Math.min(
+                openRy - 1,
+                (9.8 + curious * 1.4 + scruff * 1.6) * pMul * eAspect * boopShrink
+              );
+            } else if (pShape === "dot") {
+              const rDot = (4 + curious * 1.8 + scruff * 1.6) * pMul * boopShrink;
+              pupilRx = Math.min(rx - 2.4, rDot);
+              pupilRy = Math.min(openRy - 1.4, rDot);
+            } else {
+              pupilRx = Math.min(
+                rx - 2.4,
+                (6.2 + curious * 4.2 + scruff * 3.4 + this.typingEnergy * 0.8) * pMul * (1 - cross * 0.34) * boopShrink
+              );
+              pupilRy = Math.min(
+                openRy - 1.4,
+                (8.8 + curious * 1.9 + scruff * 2.2) * pMul * eAspect * (1 - cross * 0.08) * boopShrink
+              );
+            }
+            const maxTravelX = Math.max(2, rx - pupilRx - 1);
+            const maxTravelY = Math.max(1.8, openRy - pupilRy - 0.6);
+            const crossEyeDir = idx === 0 ? 1 : -1;
+            const gazeXEff = this.eyeLookX * (1 - this.boopCrossEye) + crossEyeDir * 1 * this.boopCrossEye;
+            const gazeYEff = this.eyeLookY * (1 - this.boopCrossEye) + 0.48 * this.boopCrossEye;
+            const px = Math.max(-maxTravelX, Math.min(maxTravelX, gazeXEff * maxTravelX));
+            const py = Math.max(-maxTravelY, Math.min(maxTravelY, gazeYEff * maxTravelY));
+            ctx.fillStyle = s.pupilColor;
+            ctx.beginPath();
+            if (pShape === "slit") {
+              ctx.moveTo(px, py - pupilRy);
+              ctx.quadraticCurveTo(px + pupilRx * 1.35, py, px, py + pupilRy);
+              ctx.quadraticCurveTo(px - pupilRx * 1.35, py, px, py - pupilRy);
+              ctx.closePath();
+            } else {
+              ctx.ellipse(px, py, pupilRx, pupilRy, 0, 0, Math.PI * 2);
+            }
+            ctx.fill();
+            if (pShape === "star") {
+              const sr = Math.max(2.6, Math.min(pupilRx, pupilRy) * 0.82);
+              ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+              ctx.beginPath();
+              for (let k = 0; k < 8; k++) {
+                const ang = k / 8 * Math.PI * 2 - Math.PI / 2;
+                const rad = k % 2 === 0 ? sr : sr * 0.32;
+                const sx = px + Math.cos(ang) * rad;
+                const sy = py + Math.sin(ang) * rad;
+                if (k === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+              }
+              ctx.closePath();
+              ctx.fill();
+            }
+            const sparkleBoost = Math.max(curious, scruff * 0.75, this.boopCrossEye * 0.65);
+            if (s.eyeCatchlight || sparkleBoost > 0.25) {
+              const ca = s.eyeCatchlight ? 0.94 : Math.min(0.92, sparkleBoost * 0.95);
+              ctx.fillStyle = `rgba(255, 255, 255, ${ca.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(
+                px - (3.6 + sparkleBoost * 0.8) * eScale,
+                py - (4 + sparkleBoost * 0.5) * eScale,
+                (2.5 + sparkleBoost * 0.7) * Math.max(0.7, eScale),
+                0,
+                Math.PI * 2
+              );
+              ctx.fill();
+              ctx.fillStyle = `rgba(255, 255, 255, ${(ca * 0.76).toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(px + 3.2 * eScale, py + 3.2 * eScale, (1.2 + sparkleBoost * 0.4) * Math.max(0.7, eScale), 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          if (this.dizzyAmount > 0.02) {
+            this.drawDizzySpiralEye(ctx, rx, openRy, side, s.pupilColor, this.dizzyAmount);
+          }
+        }
+        ctx.restore();
+        if (s.eyeRimColor && openRy > 2.2) {
+          ctx.strokeStyle = s.eyeRimColor;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, openRy, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+        if (hasLid && openRy > 2.2) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx + 0.9, openRy + 0.9, 0, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.strokeStyle = s.eyeRimColor || s.outlineColor || "#262426";
+          ctx.lineWidth = 1.9;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-rx - 2, leftDrop);
+          ctx.lineTo(rx + 2, rightDrop);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore();
+        if (contour.eyebrowStyle !== "none") {
+          ctx.save();
+          const browY = eyeY - ry - 5.5;
+          ctx.translate(eyeXs[idx], browY);
+          ctx.fillStyle = s.eyebrowColor;
+          ctx.strokeStyle = s.eyebrowColor;
+          ctx.lineCap = "round";
+          if (contour.eyebrowStyle === "thick") {
+            ctx.beginPath();
+            ctx.ellipse(side * -1.5, 0, 5.4 * eScale, 3.3 * eScale, side * -0.18, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (contour.eyebrowStyle === "angry") {
+            ctx.lineWidth = 2.6;
+            ctx.beginPath();
+            ctx.moveTo(side * -9.5 * eScale, 2.8);
+            ctx.lineTo(side * 9.5 * eScale, -3);
+            ctx.stroke();
+          } else if (contour.eyebrowStyle === "worried") {
+            ctx.lineWidth = 2.3;
+            ctx.beginPath();
+            ctx.moveTo(side * -9 * eScale, -2.6);
+            ctx.quadraticCurveTo(0, -1, side * 9.5 * eScale, 2.8);
+            ctx.stroke();
+          } else {
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(side * -9.5 * eScale, 1.2);
+            ctx.quadraticCurveTo(0, -3.4, side * 9.5 * eScale, 1.4);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+    }
+    drawCustomPlumpArm(ctx, s, side, sx, sy, px, py, squash, withCrease, isSmear = false) {
+      if (s.isDarkBase && s.bellyBibColor) {
+        sx += side === "left" ? -5 : 5;
+      }
+      const dx = px - sx;
+      const dy = py - sy;
+      const len = Math.max(1, Math.hypot(dx, dy));
+      const ux = dx / len;
+      const uy = dy / len;
+      const nx = -uy;
+      const ny = ux;
+      const wristDist = Math.max(6, len - 8);
+      const wx = sx + ux * wristDist;
+      const wy = sy + uy * wristDist;
+      const rShoulder = s.isDarkBase && s.bellyBibColor ? 13.8 : 15.2;
+      const rWrist = 10.8;
+      const pawRx = 14.8 * (1 + squash * 0.14);
+      const pawRy = 12 * (1 - squash * 0.12);
+      const bowSide = side === "left" ? -1 : 1;
+      const bowAmp = Math.min(7.5, len * 0.052);
+      const midX = (sx + wx) * 0.5 + bowSide * bowAmp * Math.abs(uy);
+      const midY = (sy + wy) * 0.5 + bowAmp * 0.45 * Math.abs(ux);
+      ctx.save();
+      const traceArmPath = () => {
+        ctx.beginPath();
+        ctx.moveTo(sx + nx * rShoulder, sy + ny * rShoulder);
+        ctx.quadraticCurveTo(
+          midX + nx * (rShoulder * 0.86),
+          midY + ny * (rShoulder * 0.86),
+          wx + nx * rWrist,
+          wy + ny * rWrist
+        );
+        ctx.lineTo(wx - nx * rWrist, wy - ny * rWrist);
+        ctx.quadraticCurveTo(
+          midX - nx * (rShoulder * 0.86),
+          midY - ny * (rShoulder * 0.86),
+          sx - nx * rShoulder,
+          sy - ny * rShoulder
+        );
+        ctx.closePath();
+      };
+      const calicoPatchTone = s.pattern === "calico" ? side === "left" ? s.maskColor || "#ea9446" : s.calicoPatchColor || "#3c3634" : null;
+      const flankTone = calicoPatchTone ? calicoPatchTone : s.flankColor ? blendHex(s.furSecondaryColor, s.flankColor, 0.45) : s.furColor;
+      const contrastingArm = s.armColor.toLowerCase() !== s.furColor.toLowerCase();
+      const armGrad = ctx.createLinearGradient(sx, sy, px, py);
+      if (isSmear) {
+        armGrad.addColorStop(0, colorWithAlpha(s.armColor, 0));
+        armGrad.addColorStop(0.45, colorWithAlpha(s.armColor, 0));
+        armGrad.addColorStop(0.75, colorWithAlpha(s.armColor, 0.56));
+        armGrad.addColorStop(1, colorWithAlpha(s.pawColor, 0.84));
+      } else if (calicoPatchTone) {
+        armGrad.addColorStop(0, colorWithAlpha(calicoPatchTone, 0));
+        armGrad.addColorStop(0.09, colorWithAlpha(calicoPatchTone, 1));
+        armGrad.addColorStop(0.28, colorWithAlpha(calicoPatchTone, 1));
+        armGrad.addColorStop(0.46, colorWithAlpha(s.armColor, 1));
+        armGrad.addColorStop(1, colorWithAlpha(s.armColor, 1));
+      } else if (contrastingArm) {
+        const midMocha = blendHex(flankTone, s.armColor, 0.55);
+        armGrad.addColorStop(0, colorWithAlpha(flankTone, 0));
+        armGrad.addColorStop(0.11, colorWithAlpha(flankTone, 1));
+        armGrad.addColorStop(0.24, colorWithAlpha(flankTone, 1));
+        armGrad.addColorStop(0.56, colorWithAlpha(midMocha, 1));
+        armGrad.addColorStop(0.84, colorWithAlpha(s.armColor, 1));
+        armGrad.addColorStop(1, colorWithAlpha(s.pawColor, 1));
+      } else if (s.isDarkBase) {
+        armGrad.addColorStop(0, colorWithAlpha(s.armColor, 0));
+        armGrad.addColorStop(0.04, colorWithAlpha(s.armColor, 1));
+        armGrad.addColorStop(1, colorWithAlpha(s.armColor, 1));
+      } else {
+        armGrad.addColorStop(0, colorWithAlpha(s.armColor, 0));
+        armGrad.addColorStop(0.1, colorWithAlpha(s.armColor, 1));
+        armGrad.addColorStop(1, colorWithAlpha(s.armColor, 1));
+      }
+      ctx.fillStyle = armGrad;
+      traceArmPath();
+      ctx.fill();
+      const armPart = side === "left" ? "leftArm" : "rightArm";
+      const armSpots = isSmear ? [] : s.spots.filter((sp) => sp.part === armPart);
+      if (armSpots.length > 0 && len > 24) {
+        const armAng = Math.atan2(dy, dx);
+        ctx.save();
+        traceArmPath();
+        ctx.clip();
+        for (const sp of armSpots) {
+          const frac = Math.max(0.1, Math.min(0.9, sp.x));
+          ctx.fillStyle = colorWithAlpha(sp.color, sp.opacity ?? 0.85);
+          ctx.beginPath();
+          ctx.ellipse(
+            sx + ux * (len * frac) + nx * sp.y,
+            sy + uy * (len * frac) + ny * sp.y,
+            Math.max(2, sp.rx),
+            Math.max(2, sp.ry),
+            armAng + (sp.rotation || 0),
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.save();
+      if (!isSmear && !s.isDarkBase && !this.chromaKeyBg) {
+        ctx.shadowColor = "rgba(36, 32, 30, 0.22)";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 1.5;
+      }
+      ctx.fillStyle = s.pawColor;
+      ctx.beginPath();
+      ctx.ellipse(px, py, pawRx, pawRy, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      const edgeColor = s.pawOutlineColor || s.outlineColor;
+      if (!isSmear && edgeColor) {
+        ctx.lineWidth = 1.65;
+        ctx.lineCap = "round";
+        const startFrac = withCrease ? 0.22 : 0.16;
+        for (const sgn of [-1, 1]) {
+          const p0x = sx + nx * sgn * rShoulder;
+          const p0y = sy + ny * sgn * rShoulder;
+          const p1x = midX + nx * sgn * (rShoulder * 0.86);
+          const p1y = midY + ny * sgn * (rShoulder * 0.86);
+          const p2x = wx + nx * sgn * rWrist;
+          const p2y = wy + ny * sgn * rWrist;
+          const q0x = p0x + (p1x - p0x) * startFrac;
+          const q0y = p0y + (p1y - p0y) * startFrac;
+          const q1x = p1x + (p2x - p1x) * startFrac;
+          const q1y = p1y + (p2y - p1y) * startFrac;
+          const esx = q0x + (q1x - q0x) * startFrac;
+          const esy = q0y + (q1y - q0y) * startFrac;
+          const edgeGrad = ctx.createLinearGradient(esx, esy, p2x, p2y);
+          edgeGrad.addColorStop(0, colorWithAlpha(edgeColor, 0));
+          edgeGrad.addColorStop(0.28, colorWithAlpha(edgeColor, 0.74));
+          edgeGrad.addColorStop(1, colorWithAlpha(edgeColor, 0.9));
+          ctx.strokeStyle = edgeGrad;
+          ctx.beginPath();
+          ctx.moveTo(esx, esy);
+          ctx.quadraticCurveTo(q1x, q1y, p2x, p2y);
+          ctx.stroke();
+        }
+        const pawAng = Math.atan2(dy, dx);
+        ctx.strokeStyle = colorWithAlpha(edgeColor, 0.92);
+        ctx.beginPath();
+        ctx.ellipse(px, py, pawRx, pawRy, 0, pawAng - Math.PI * 0.62, pawAng + Math.PI * 0.62);
+        ctx.stroke();
+      } else if (!isSmear && s.armCreaseColor && withCrease && len > 28) {
+        for (const sgn of [-1, 1]) {
+          const csx = sx + ux * (len * 0.2) + nx * sgn * (rShoulder * 0.86);
+          const csy = sy + uy * (len * 0.2) + ny * sgn * (rShoulder * 0.86);
+          const cex = sx + ux * (len * 0.78) + nx * sgn * (rWrist * 1.02);
+          const cey = sy + uy * (len * 0.78) + ny * sgn * (rWrist * 1.02);
+          const creaseGrad = ctx.createLinearGradient(csx, csy, cex, cey);
+          creaseGrad.addColorStop(0, colorWithAlpha(s.armCreaseColor, 0));
+          creaseGrad.addColorStop(0.26, colorWithAlpha(s.armCreaseColor, 0.85));
+          creaseGrad.addColorStop(0.84, colorWithAlpha(s.armCreaseColor, 0.72));
+          creaseGrad.addColorStop(1, colorWithAlpha(s.armCreaseColor, 0));
+          ctx.strokeStyle = creaseGrad;
+          ctx.lineWidth = 1.3;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(csx, csy);
+          ctx.lineTo(cex, cey);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    drawCustomBentArm(ctx, s, paw, breath, alpha) {
+      const sh = this.getLiveShoulder(paw, breath);
+      const cp = this.getLiveCurledPawPos(paw, breath);
+      const sign = paw.side === "left" ? -1 : 1;
+      const elbowX = sh.x + sign * 8;
+      const elbowY = cp.y + 8;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const calicoPatchTone = s.pattern === "calico" ? paw.side === "left" ? s.maskColor || "#ea9446" : s.calicoPatchColor || "#3c3634" : null;
+      const flankTone = calicoPatchTone ? calicoPatchTone : s.flankColor ? blendHex(s.furSecondaryColor, s.flankColor, 0.45) : s.furColor;
+      const contrastingArm = s.armColor.toLowerCase() !== s.furColor.toLowerCase();
+      const bentGrad = ctx.createLinearGradient(sh.x, sh.y, cp.x, cp.y);
+      if (calicoPatchTone) {
+        bentGrad.addColorStop(0, colorWithAlpha(calicoPatchTone, 0));
+        bentGrad.addColorStop(0.16, colorWithAlpha(calicoPatchTone, 1));
+        bentGrad.addColorStop(0.45, colorWithAlpha(s.armColor, 1));
+        bentGrad.addColorStop(1, colorWithAlpha(s.armColor, 1));
+      } else if (contrastingArm) {
+        const midMocha = blendHex(flankTone, s.armColor, 0.55);
+        bentGrad.addColorStop(0, colorWithAlpha(flankTone, 0));
+        bentGrad.addColorStop(0.18, colorWithAlpha(flankTone, 1));
+        bentGrad.addColorStop(0.56, colorWithAlpha(midMocha, 1));
+        bentGrad.addColorStop(0.86, colorWithAlpha(s.armColor, 1));
+        bentGrad.addColorStop(1, colorWithAlpha(s.pawColor, 1));
+      } else {
+        bentGrad.addColorStop(0, colorWithAlpha(s.armColor, 0));
+        bentGrad.addColorStop(0.16, colorWithAlpha(s.armColor, 1));
+        bentGrad.addColorStop(1, colorWithAlpha(s.armColor, 1));
+      }
+      ctx.strokeStyle = bentGrad;
+      ctx.lineWidth = 21;
+      ctx.beginPath();
+      ctx.moveTo(sh.x, sh.y);
+      ctx.quadraticCurveTo(elbowX, elbowY, cp.x, cp.y);
+      ctx.stroke();
+      const armPart = paw.side === "left" ? "leftArm" : "rightArm";
+      for (const sp of s.spots) {
+        if (sp.part !== armPart) continue;
+        ctx.save();
+        ctx.fillStyle = colorWithAlpha(sp.color, sp.opacity ?? 0.82);
+        ctx.beginPath();
+        ctx.ellipse((elbowX + cp.x) * 0.5, (elbowY + cp.y) * 0.5, Math.min(8, sp.rx), Math.min(6, sp.ry), -0.3 * sign, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = s.pawColor;
+      ctx.beginPath();
+      ctx.ellipse(cp.x, cp.y, 12.8, 11.2, sign * 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      const outlineCol = s.pawOutlineColor || s.legLineColor;
+      const outlineGrad = ctx.createLinearGradient(elbowX, elbowY - 12, cp.x, cp.y + 12);
+      outlineGrad.addColorStop(0, colorWithAlpha(outlineCol, 0));
+      outlineGrad.addColorStop(0.28, colorWithAlpha(outlineCol, 0.68));
+      outlineGrad.addColorStop(0.86, colorWithAlpha(outlineCol, 0.78));
+      outlineGrad.addColorStop(1, colorWithAlpha(outlineCol, 0.35));
+      ctx.strokeStyle = outlineGrad;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(elbowX + sign * 8, elbowY - 16);
+      ctx.quadraticCurveTo(elbowX + sign * 4, elbowY + 12, cp.x + sign * 2, cp.y + 10);
+      ctx.quadraticCurveTo(cp.x - sign * 11, cp.y + 8, cp.x - sign * 12, cp.y - 4);
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawCustomIdleLegDetails(ctx, s, paw, topSp, midSp, botSp, sign, outerTopX, outerBotX, innerTopX, innerBotX) {
+      const armPart = paw.side === "left" ? "leftArm" : "rightArm";
+      for (const sp of s.spots) {
+        if (sp.part !== armPart) continue;
+        ctx.save();
+        ctx.globalAlpha = sp.opacity ?? 0.82;
+        ctx.fillStyle = sp.color;
+        ctx.beginPath();
+        ctx.ellipse(midSp.x + sign * 21, midSp.y + (sp.x - 0.5) * 28, Math.max(3, sp.rx * 0.8), Math.max(3, sp.ry * 1.1), 0.2 * sign, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      if (s.pawColor !== s.furColor) {
+        ctx.save();
+        ctx.fillStyle = s.pawColor;
+        ctx.beginPath();
+        ctx.ellipse(botSp.x + sign * 22, botSp.y - 4, 13.5, 9.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.strokeStyle = s.legLineColor;
+      ctx.lineWidth = 1.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(outerTopX, topSp.y);
+      ctx.quadraticCurveTo(midSp.x + sign * 41, midSp.y, outerBotX, botSp.y - 1);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(innerTopX, topSp.y + 10);
+      ctx.lineTo(innerBotX, botSp.y - 1);
+      ctx.stroke();
+    }
+    roundRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+    trapezoidPath(ctx, topHalfW, botHalfW, topY, botY, r) {
+      ctx.beginPath();
+      ctx.moveTo(-topHalfW + r, topY);
+      ctx.lineTo(topHalfW - r, topY);
+      ctx.quadraticCurveTo(topHalfW, topY, topHalfW + 1, topY + r);
+      ctx.lineTo(botHalfW, botY - r);
+      ctx.quadraticCurveTo(botHalfW, botY, botHalfW - r, botY);
+      ctx.lineTo(-botHalfW + r, botY);
+      ctx.quadraticCurveTo(-botHalfW, botY, -botHalfW, botY - r);
+      ctx.lineTo(-topHalfW - 1, topY + r);
+      ctx.quadraticCurveTo(-topHalfW, topY, -topHalfW + r, topY);
+      ctx.closePath();
+    }
+  };
+
+  // src/renderer/kurocat/handoverLite/cast.ts
+  var castIds = ["black", "siamese", "ragdoll", "orange-tabby", "calico", "tuxedo"];
+  var castContact = 0.72;
+  var castDuration = 5;
+  function isCastSkin(skin) {
+    return skin?.builtin === true && castIds.some((id) => id === skin.id);
+  }
+
+  // src/renderer/kurocat/handoverLite/scene.ts
+  init_actors();
+
+  // src/renderer/kurocat/handoverLite/seated.ts
+  init_canvasPool();
+  async function prepareSeat(id, image, layout, slot = 0) {
+    const [coat, coverage, paws, { regions, patches }] = await Promise.all([
+      image("seats/" + id + ".webp"),
+      image("seats/coverage.webp"),
+      image("seats/tucked.webp"),
+      layout
+    ]);
+    const [sx, sy, w, h, x, y] = regions[0];
+    const bodyRole = slot === 0 ? "seat-body-0" : "seat-body-1";
+    const restRole = slot === 0 ? "seat-rest-0" : "seat-rest-1";
+    const { canvas: body, ctx } = acquirePooledCanvas(bodyRole, x + w, y + h, false);
+    ctx.drawImage(coverage, sx, sy, w, h, x, y, w, h);
+    for (const [px, py, pw, ph, left, top] of patches[id]) {
+      if (left < sx || left >= sx + w || top < sy || top >= sy + h) continue;
+      const dx = x + left - sx, dy = y + top - sy;
+      ctx.clearRect(dx, dy, pw, ph);
+      ctx.drawImage(coverage, px, py, pw, ph, dx, dy, pw, ph);
+    }
+    ctx.globalCompositeOperation = "source-in";
+    ctx.drawImage(coat, sx, sy, w, h, x, y, w, h);
+    ctx.globalCompositeOperation = "source-over";
+    const { canvas: rest, ctx: seated } = acquirePooledCanvas(restRole, body.width, body.height, false);
+    seated.drawImage(body, 0, 0);
+    const width = paws.width / castIds.length;
+    const sourceX = castIds.indexOf(id) * width;
+    seated.drawImage(paws, sourceX, 0, width, paws.height, 422, 529, width, paws.height);
+    function drawLiftingPaw(ctx2, progress) {
+      const lift = progress * progress * (3 - 2 * progress);
+      const w2 = width * (1 - 0.43 * lift), h2 = paws.height * (1 - lift);
+      ctx2.drawImage(
+        paws,
+        sourceX,
+        0,
+        width,
+        paws.height,
+        422 + (width - w2) / 2 + 7 * lift,
+        529 + paws.height - h2 - 11 * lift,
+        w2,
+        h2
+      );
+    }
+    return { body, rest, slot, drawLiftingPaw };
+  }
+
+  // src/renderer/kurocat/handoverLite/art/accessories/layout.json
+  var layout_default = { angles: [-45, -42, -36, -30, -24, -18, -12, -6, 0, 6, 12, 18, 24, 30, 36, 42, 45], cols: 5, parts: { headset: { x: 320, y: 80, w: 364, h: 228, sw: 302, sh: 189, top: 0 }, back: { x: 392, y: 81, w: 220, h: 81, sw: 183, sh: 67, top: 756 }, band: { x: 374, y: 250, w: 257, h: 69, sw: 213, sh: 57, top: 1024 }, bell: { x: 405, y: 292, w: 194, h: 54, sw: 161, sh: 45, top: 1081 } } };
+
+  // src/renderer/kurocat/handoverLite/accessories.ts
+  var collarColors = { red: "#d9483b", blue: "#3d7cc9", pink: "#e57b98", green: "#4fa368" };
+  async function prepareAccessories(load) {
+    const atlas = await load("accessories/gear.webp");
+    const { angles, cols, parts } = layout_default;
+    const collarFirst = angles.indexOf(-12);
+    const collarRows = Math.ceil((angles.indexOf(12) - collarFirst + 1) / cols);
+    const bands = /* @__PURE__ */ new Map();
+    function tintedBand(color) {
+      let band = bands.get(color);
+      if (!band) {
+        const p = parts.band;
+        band = document.createElement("canvas");
+        band.width = cols * p.sw;
+        band.height = collarRows * p.sh;
+        const g = band.getContext("2d");
+        g.drawImage(atlas, 0, p.top, band.width, band.height, 0, 0, band.width, band.height);
+        g.globalCompositeOperation = "source-in";
+        g.fillStyle = collarColors[color];
+        g.fillRect(0, 0, band.width, band.height);
+        bands.set(color, band);
+      }
+      return band;
+    }
+    const draw = (ctx, head, settings, behind = false) => {
+      function view(yaw) {
+        return angles.indexOf(angles.reduce((nearest, candidate) => Math.abs(candidate - yaw) < Math.abs(nearest - yaw) ? candidate : nearest));
+      }
+      const i = view(head.yaw);
+      const scale = head.width / 281.47;
+      function paint(part, source, top, offsetX = 0, offsetY = 0, horizontal = 1, vertical = 1, frame = i) {
+        const p = parts[part];
+        ctx.drawImage(
+          source,
+          frame % cols * p.sw,
+          top + Math.floor(frame / cols) * p.sh,
+          p.sw,
+          p.sh,
+          head.x + ((p.x - 504.54) * horizontal + offsetX) * scale,
+          head.y + (p.y - 190.37 + offsetY) * scale,
+          p.w * horizontal * scale,
+          p.h * vertical * scale
+        );
+      }
+      if (behind) {
+        if (settings.headphones) paint("back", atlas, parts.back.top);
+        return;
+      }
+      if (settings.collar !== "none") {
+        const signedTurn = Math.max(-1, Math.min(1, head.yaw / 45));
+        const turn = Math.abs(signedTurn);
+        const bandView = view(12 * signedTurn);
+        const stripFrame = bandView - collarFirst;
+        const width = 1 - 0.32 * turn;
+        const inset = 40 * signedTurn;
+        const height = 1 - 0.3 * turn;
+        const lower = 43 * turn;
+        const bandY = lower + (parts.band.y - 295) * (height - 1);
+        const bellY = lower + (308 - 295) * (height - 1);
+        const bellLateral = -120 * Math.sin(angles[bandView] * Math.PI / 180);
+        paint("band", tintedBand(settings.collar), 0, inset, bandY, width, height, stripFrame);
+        paint("bell", atlas, parts.bell.top, inset + bellLateral * (width - 1), bellY, 1, 1, stripFrame);
+      }
+      if (settings.headphones) paint("headset", atlas, parts.headset.top);
+    };
+    draw.dispose = () => {
+      for (const band of bands.values()) {
+        band.width = 1;
+        band.height = 1;
+      }
+      bands.clear();
+    };
+    return draw;
+  }
+
+  // src/renderer/kurocat/handoverLite/imageLoader.ts
+  function inferImageMime(name) {
+    const lower = name.toLowerCase();
+    if (lower.endsWith(".webp")) return "image/webp";
+    if (lower.endsWith(".png")) return "image/png";
+    if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+    return "";
+  }
+  function revokeObjectUrlSafe(objectUrl) {
+    if (!objectUrl) return;
+    if (typeof URL === "undefined" || typeof URL.revokeObjectURL !== "function") return;
+    try {
+      URL.revokeObjectURL(objectUrl);
+    } catch {
+    }
+  }
+  function loadImageElement(src, crossOrigin) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      if (crossOrigin) {
+        image.crossOrigin = crossOrigin;
+      }
+      let settled = false;
+      const cleanup = () => {
+        image.onload = null;
+        image.onerror = null;
+      };
+      const finishLoaded = () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        if (image.naturalWidth === 0 || image.naturalHeight === 0) {
+          reject(new Error("Decoded handover image has zero dimensions: " + src));
+          return;
+        }
+        if (typeof image.decode === "function") {
+          image.decode().then(
+            () => resolve({ image, decoded: true }),
+            () => resolve({ image, decoded: false })
+          );
+        } else {
+          resolve({ image, decoded: false });
+        }
+      };
+      image.onload = finishLoaded;
+      image.onerror = () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(new Error("Failed to load handover image: " + src));
+      };
+      image.src = src;
+      if (image.complete && image.naturalWidth > 0 && !settled) {
+        finishLoaded();
+      }
+    });
+  }
+  async function loadDirectFallback(assetUrl) {
+    try {
+      const { image } = await loadImageElement(assetUrl, "anonymous");
+      return image;
+    } catch {
+      const { image } = await loadImageElement(assetUrl);
+      return image;
+    }
+  }
+  function prefersDirectHttpImageLoad() {
+    if (typeof window === "undefined" || !window.location) return false;
+    const proto = window.location.protocol;
+    if (proto !== "http:" && proto !== "https:") return false;
+    const ua = typeof navigator !== "undefined" ? navigator.userAgent || "" : "";
+    const isChromium = /Chrome|Chromium|Edg\//i.test(ua);
+    return isChromium;
+  }
+  async function loadHandoverImage(name, assetUrl, onRetainObjectUrl) {
+    if (prefersDirectHttpImageLoad()) {
+      try {
+        const { image } = await loadImageElement(assetUrl, "anonymous");
+        return image;
+      } catch {
+      }
+    }
+    if (typeof fetch === "function" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+      let objectUrl = null;
+      try {
+        const response = await fetch(assetUrl);
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status + " fetching handover image " + name);
+        }
+        const inferredMime = inferImageMime(name);
+        let blob = typeof response.blob === "function" ? await response.blob() : new Blob([await response.arrayBuffer()], { type: inferredMime });
+        if (inferredMime && (!blob.type || blob.type === "application/octet-stream") && typeof blob.slice === "function") {
+          blob = blob.slice(0, blob.size, inferredMime);
+        }
+        objectUrl = URL.createObjectURL(blob);
+        const { image, decoded } = await loadImageElement(objectUrl);
+        const createdUrl = objectUrl;
+        objectUrl = null;
+        if (decoded || !onRetainObjectUrl) {
+          revokeObjectUrlSafe(createdUrl);
+        } else {
+          onRetainObjectUrl(createdUrl);
+        }
+        return image;
+      } catch (fetchErr) {
+        revokeObjectUrlSafe(objectUrl);
+        objectUrl = null;
+        try {
+          return await loadDirectFallback(assetUrl);
+        } catch (directErr) {
+          throw directErr instanceof Error ? directErr : fetchErr;
+        }
+      }
+    }
+    return loadDirectFallback(assetUrl);
+  }
+
+  // src/renderer/kurocat/handoverLite/scene.ts
+  init_canvasPool();
+  var HandoverCancelledError = class extends Error {
+    constructor() {
+      super("Handover preparation cancelled");
+      this.name = "HandoverCancelledError";
+    }
+  };
+  function url(name) {
+    return `stage-asset://handover/${name}`;
+  }
+  var WARM_IDLE_TTL_MS = 6e3;
+  var MAX_WARM_RESIDENTS = 1;
+  var MAX_WARM_GUESTS = 1;
+  var MAX_WARM_SEATS = 2;
+  var warmImages = /* @__PURE__ */ new Map();
+  var warmImageObjectUrls = /* @__PURE__ */ new Map();
+  var warmData = /* @__PURE__ */ new Map();
+  var warmSeats = /* @__PURE__ */ new Map();
+  var warmSeatSlots = /* @__PURE__ */ new Map();
+  var warmResidents = /* @__PURE__ */ new Map();
+  var warmGuests = /* @__PURE__ */ new Map();
+  var pinnedSeats = /* @__PURE__ */ new Map();
+  var pinnedResidents = /* @__PURE__ */ new Map();
+  var pinnedGuests = /* @__PURE__ */ new Map();
+  var warmGear;
+  var warmGearReady;
+  var activeScenes = 0;
+  var flushTimer = null;
+  var postFlushTrimTimer = null;
+  var onWarmCacheFlushed = null;
+  var onActorLayerFlush = null;
+  var onPrepareTrim = null;
+  var lastPrepareTrimAt = 0;
+  var prepareTrimTimer = null;
+  var prepareChain = Promise.resolve();
+  function schedulePostPrepareTrim() {
+    if (!onPrepareTrim) return;
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    if (now - lastPrepareTrimAt < 2e3 || prepareTrimTimer !== null) return;
+    prepareTrimTimer = setTimeout(() => {
+      prepareTrimTimer = null;
+      lastPrepareTrimAt = typeof performance !== "undefined" ? performance.now() : Date.now();
+      onPrepareTrim?.();
+    }, 600);
+  }
+  function pinKey(map, key) {
+    map.set(key, (map.get(key) ?? 0) + 1);
+  }
+  function unpinKey(map, key) {
+    const next = (map.get(key) ?? 0) - 1;
+    if (next <= 0) map.delete(key);
+    else map.set(key, next);
+  }
+  function disposeSeatPromise(sp) {
+    void sp.then((s) => {
+      if (!isPooledCanvas(s.body)) s.body.width = s.body.height = 1;
+      if (!isPooledCanvas(s.rest)) s.rest.width = s.rest.height = 1;
+    }).catch(() => {
+    });
+  }
+  function disposeActorPromise(ap) {
+    void ap.then((fn) => {
+      fn.dispose?.();
+    }).catch(() => {
+    });
+  }
+  function releaseSharedImageKey(name) {
+    const p = warmImages.get(name);
+    if (p) {
+      warmImages.delete(name);
+      void p.then((img) => {
+        img.src = "";
+      }).catch(() => {
+      });
+    }
+    const objUrl = warmImageObjectUrls.get(name);
+    if (objUrl) {
+      warmImageObjectUrls.delete(name);
+      revokeObjectUrlSafe(objUrl);
+    }
+  }
+  function isTransientSourceImage(name) {
+    if (name === "seats/coverage.webp") return true;
+    if (name.startsWith("seats/") && name !== "seats/tucked.webp") return true;
+    if (name === "cast-resident/coverage.webp") return true;
+    if (name.startsWith("cast-resident/") && name !== "cast-resident/ragdoll.webp" && name !== "cast-resident/ruff.webp") {
+      return true;
+    }
+    if (name === "cast-guest/head-coverage.webp") return true;
+    if (name.startsWith("cast-guest/") && (name.endsWith("/coat.webp") || name.endsWith("/coat-keys.webp") || name.endsWith("/face.webp"))) {
+      return true;
+    }
+    return false;
+  }
+  function createScopedArtLoader() {
+    const transientEntries = [];
+    const load = (name) => {
+      if (!isTransientSourceImage(name)) {
+        return loadSharedImage(name);
+      }
+      const entry = {
+        promise: Promise.resolve(null)
+      };
+      entry.promise = loadHandoverImage(name, url(name), (objectUrl) => {
+        entry.objectUrl = objectUrl;
+      });
+      transientEntries.push(entry);
+      return entry.promise;
+    };
+    const release = () => {
+      for (const entry of transientEntries) {
+        void entry.promise.then((img) => {
+          img.src = "";
+        }).catch(() => {
+        });
+        if (entry.objectUrl) {
+          revokeObjectUrlSafe(entry.objectUrl);
+          entry.objectUrl = void 0;
+        }
+      }
+      transientEntries.length = 0;
+    };
+    return { load, release };
+  }
+  function cancelWarmFlush() {
+    if (flushTimer !== null) {
+      clearTimeout(flushTimer);
+      flushTimer = null;
+    }
+    if (postFlushTrimTimer !== null) {
+      clearTimeout(postFlushTrimTimer);
+      postFlushTrimTimer = null;
+    }
+  }
+  function flushHandoverWarmCache() {
+    cancelWarmFlush();
+    for (const ap of warmResidents.values()) disposeActorPromise(ap);
+    warmResidents.clear();
+    for (const ap of warmGuests.values()) disposeActorPromise(ap);
+    warmGuests.clear();
+    for (const sp of warmSeats.values()) disposeSeatPromise(sp);
+    warmSeats.clear();
+    warmSeatSlots.clear();
+    warmGear?.dispose?.();
+    warmGear = void 0;
+    warmGearReady = void 0;
+    for (const key of Array.from(warmImages.keys())) {
+      releaseSharedImageKey(key);
+    }
+    warmData.clear();
+    releaseCanvasPool();
+    onActorLayerFlush?.();
+  }
+  function scheduleWarmFlush() {
+    cancelWarmFlush();
+    if (activeScenes > 0) return;
+    flushTimer = setTimeout(() => {
+      flushTimer = null;
+      if (activeScenes === 0) {
+        flushHandoverWarmCache();
+        if (onWarmCacheFlushed) {
+          postFlushTrimTimer = setTimeout(() => {
+            postFlushTrimTimer = null;
+            if (activeScenes === 0) {
+              onWarmCacheFlushed?.();
+            }
+          }, 500);
+        }
+      }
+    }, WARM_IDLE_TTL_MS);
+  }
+  function evictUnpinnedExcept(map, pinned, keep, max, onEvict) {
+    for (const key of Array.from(map.keys())) {
+      if (map.size <= max) break;
+      if (keep.has(key) || (pinned.get(key) ?? 0) > 0) continue;
+      const val = map.get(key);
+      map.delete(key);
+      if (val !== void 0) onEvict?.(val, key);
+    }
+  }
+  function touchLru(map, key, val) {
+    map.delete(key);
+    map.set(key, val);
+  }
+  function loadSharedImage(name) {
+    let ready = warmImages.get(name);
+    if (!ready) {
+      const assetUrl = url(name);
+      const task = loadHandoverImage(name, assetUrl, (objectUrl) => {
+        if (warmImages.get(name) === task) {
+          const prev = warmImageObjectUrls.get(name);
+          if (prev && prev !== objectUrl) revokeObjectUrlSafe(prev);
+          warmImageObjectUrls.set(name, objectUrl);
+        } else {
+          revokeObjectUrlSafe(objectUrl);
+        }
+      }).catch((err) => {
+        if (warmImages.get(name) === task) {
+          warmImages.delete(name);
+          const retained = warmImageObjectUrls.get(name);
+          if (retained) {
+            warmImageObjectUrls.delete(name);
+            revokeObjectUrlSafe(retained);
+          }
+        }
+        throw err;
+      });
+      ready = task;
+      warmImages.set(name, ready);
+    }
+    return ready;
+  }
+  function pruneUnusedSharedImages(from, to, keepGear) {
+    const keep = /* @__PURE__ */ new Set(["seats/tucked.webp"]);
+    if (from === "siamese") {
+      keep.add("resident-part/motion.webp");
+    } else {
+      if (from === "ragdoll") keep.add("cast-resident/ragdoll.webp");
+      if (from !== "black") keep.add("cast-resident/ruff.webp");
+    }
+    if (to === "black") {
+      keep.add("guest-part/lighting.webp");
+      keep.add("guest-part/face.webp");
+      keep.add("guest-part/neck.webp");
+      keep.add("guest-part/lids.webp");
+    } else {
+      keep.add("cast-guest/neck.webp");
+      keep.add(`cast-guest/${to}/eyes.webp`);
+    }
+    if (keepGear || warmGear) {
+      keep.add("accessories/gear.webp");
+    }
+    for (const key of Array.from(warmImages.keys())) {
+      if (!keep.has(key)) {
+        releaseSharedImageKey(key);
+      }
+    }
+  }
+  function loadSharedData(name) {
+    let ready = warmData.get(name);
+    if (!ready) {
+      ready = fetch(url(name)).then((response) => {
+        if (!response.ok) throw new Error("Unavailable handover data " + name);
+        return response.json();
+      }).catch((err) => {
+        if (warmData.get(name) === ready) warmData.delete(name);
+        throw err;
+      });
+      warmData.set(name, ready);
+    }
+    return ready;
+  }
+  function allocateSeatSlot() {
+    let slot0Used = false;
+    for (const s of warmSeatSlots.values()) {
+      if (s === 0) slot0Used = true;
+    }
+    return slot0Used ? 1 : 0;
+  }
+  function getSharedSeat(id, keepIds) {
+    let ready = warmSeats.get(id);
+    if (ready) {
+      touchLru(warmSeats, id, ready);
+      return ready;
+    }
+    evictUnpinnedExcept(warmSeats, pinnedSeats, keepIds, MAX_WARM_SEATS - 1, (sp, evictedId) => {
+      warmSeatSlots.delete(evictedId);
+      disposeSeatPromise(sp);
+    });
+    const slot = allocateSeatSlot();
+    warmSeatSlots.set(id, slot);
+    ready = (async () => {
+      const art = createScopedArtLoader();
+      try {
+        return await prepareSeat(id, art.load, loadSharedData("seats/layout.json"), slot);
+      } finally {
+        art.release();
+      }
+    })().catch((err) => {
+      if (warmSeats.get(id) === ready) {
+        warmSeats.delete(id);
+        warmSeatSlots.delete(id);
+      }
+      throw err;
+    });
+    warmSeats.set(id, ready);
+    return ready;
+  }
+  function getSharedResident(id, seat, isCancelled) {
+    let ready = warmResidents.get(id);
+    if (ready) {
+      touchLru(warmResidents, id, ready);
+      return ready;
+    }
+    evictUnpinnedExcept(warmResidents, pinnedResidents, /* @__PURE__ */ new Set([id]), 0, (ap) => {
+      disposeActorPromise(ap);
+    });
+    ready = (async () => {
+      if (isCancelled?.()) throw new HandoverCancelledError();
+      if (id === "siamese") {
+        const actors = installActors(
+          (path) => path === "base/siamese.webp" ? Promise.resolve(seat.rest) : loadSharedImage(path),
+          loadSharedData
+        );
+        await actors.prepareResident();
+        if (isCancelled?.()) {
+          actors.dispose?.();
+          throw new HandoverCancelledError();
+        }
+        const draw = actors.drawResident;
+        draw.dispose = () => actors.dispose?.();
+        return draw;
+      }
+      const art = createScopedArtLoader();
+      try {
+        const { prepareCastResident: prepareCastResident2 } = await Promise.resolve().then(() => (init_castResident(), castResident_exports));
+        if (isCancelled?.()) throw new HandoverCancelledError();
+        const draw = await prepareCastResident2(id, art.load, loadSharedData, seat.rest, isCancelled);
+        if (!draw || isCancelled?.()) throw new HandoverCancelledError();
+        return draw;
+      } finally {
+        art.release();
+      }
+    })().catch((err) => {
+      if (warmResidents.get(id) === ready) warmResidents.delete(id);
+      throw err;
+    });
+    warmResidents.set(id, ready);
+    return ready;
+  }
+  function getSharedGuest(id, seat, isCancelled) {
+    let ready = warmGuests.get(id);
+    if (ready) {
+      touchLru(warmGuests, id, ready);
+      return ready;
+    }
+    evictUnpinnedExcept(warmGuests, pinnedGuests, /* @__PURE__ */ new Set([id]), 0, (ap) => {
+      disposeActorPromise(ap);
+    });
+    ready = (async () => {
+      if (isCancelled?.()) throw new HandoverCancelledError();
+      if (id === "black") {
+        const actors = installActors(
+          (path) => path === "base/black.webp" ? Promise.resolve(seat.rest) : loadSharedImage(path),
+          loadSharedData
+        );
+        await actors.prepareGuest();
+        if (isCancelled?.()) {
+          actors.dispose?.();
+          throw new HandoverCancelledError();
+        }
+        const draw = actors.drawGuest;
+        draw.dispose = () => actors.dispose?.();
+        return draw;
+      }
+      const art = createScopedArtLoader();
+      let ownershipTransferred = false;
+      try {
+        const { prepareCastGuest: prepareCastGuest2 } = await Promise.resolve().then(() => (init_castGuest(), castGuest_exports));
+        if (isCancelled?.()) throw new HandoverCancelledError();
+        ownershipTransferred = true;
+        const draw = await prepareCastGuest2(
+          id,
+          art.load,
+          loadSharedData,
+          seat.body,
+          seat.rest,
+          isCancelled,
+          art.release
+        );
+        if (!draw || isCancelled?.()) {
+          draw?.dispose?.();
+          art.release();
+          throw new HandoverCancelledError();
+        }
+        return draw;
+      } catch (err) {
+        if (!ownershipTransferred) art.release();
+        throw err;
+      }
+    })().catch((err) => {
+      if (warmGuests.get(id) === ready) warmGuests.delete(id);
+      throw err;
+    });
+    warmGuests.set(id, ready);
+    return ready;
+  }
+  function loadSharedGear() {
+    return warmGearReady ??= prepareAccessories(loadSharedImage).then((paint) => {
+      warmGear = paint;
+    }).catch((err) => {
+      warmGearReady = void 0;
+      throw err;
+    });
+  }
+  async function prepareActorScene(from, to, accessories, isCancelled) {
+    cancelWarmFlush();
+    const prevTurn = prepareChain;
+    let releaseTurn;
+    prepareChain = new Promise((resolve) => {
+      releaseTurn = resolve;
+    });
+    await prevTurn;
+    if (isCancelled?.()) {
+      releaseTurn();
+      scheduleWarmFlush();
+      throw new HandoverCancelledError();
+    }
+    activeScenes++;
+    pinKey(pinnedResidents, from);
+    pinKey(pinnedGuests, to);
+    pinKey(pinnedSeats, from);
+    pinKey(pinnedSeats, to);
+    let released = false;
+    let drawResidentPose;
+    let drawGuest;
+    let opening;
+    const releasePins = () => {
+      unpinKey(pinnedResidents, from);
+      unpinKey(pinnedGuests, to);
+      unpinKey(pinnedSeats, from);
+      unpinKey(pinnedSeats, to);
+      if (drawResidentPose?.isComplete?.() === false && (pinnedResidents.get(from) ?? 0) === 0) {
+        const cached = warmResidents.get(from);
+        if (cached) {
+          warmResidents.delete(from);
+          disposeActorPromise(cached);
+        }
+      }
+      if (drawGuest?.isComplete?.() === false && (pinnedGuests.get(to) ?? 0) === 0) {
+        const cached = warmGuests.get(to);
+        if (cached) {
+          warmGuests.delete(to);
+          disposeActorPromise(cached);
+        }
+      }
+      evictUnpinnedExcept(warmResidents, pinnedResidents, /* @__PURE__ */ new Set(), MAX_WARM_RESIDENTS, (ap) => {
+        disposeActorPromise(ap);
+      });
+      evictUnpinnedExcept(warmGuests, pinnedGuests, /* @__PURE__ */ new Set(), MAX_WARM_GUESTS, (ap) => {
+        disposeActorPromise(ap);
+      });
+      evictUnpinnedExcept(warmSeats, pinnedSeats, /* @__PURE__ */ new Set(), MAX_WARM_SEATS, (sp, evictedId) => {
+        warmSeatSlots.delete(evictedId);
+        disposeSeatPromise(sp);
+      });
+    };
+    function activeGear() {
+      const gear = accessories?.();
+      return gear && (gear.headphones || gear.collar !== "none") ? gear : void 0;
+    }
+    try {
+      const keepSeats = /* @__PURE__ */ new Set([from, to]);
+      const fromSeat = await getSharedSeat(from, keepSeats);
+      if (isCancelled?.()) throw new HandoverCancelledError();
+      const toSeat = from === to ? fromSeat : await getSharedSeat(to, keepSeats);
+      if (isCancelled?.()) throw new HandoverCancelledError();
+      opening = fromSeat;
+      const gearNow = activeGear();
+      [drawResidentPose, drawGuest] = await Promise.all([
+        getSharedResident(from, fromSeat, isCancelled),
+        getSharedGuest(to, toSeat, isCancelled),
+        gearNow ? loadSharedGear() : void 0
+      ]);
+      if (isCancelled?.()) throw new HandoverCancelledError();
+      pruneUnusedSharedImages(from, to, Boolean(gearNow));
+      schedulePostPrepareTrim();
+    } catch (err) {
+      activeScenes = Math.max(0, activeScenes - 1);
+      releasePins();
+      scheduleWarmFlush();
+      throw err;
+    } finally {
+      releaseTurn();
+    }
+    const residentDraw = drawResidentPose;
+    const guestDraw = drawGuest;
+    function drawResident(ctx, seconds, behind) {
+      const pose = residentDraw(ctx, seconds, behind);
+      const lift = (seconds - castContact) / 0.06;
+      if (lift > 0 && lift < 1) opening.drawLiftingPaw(ctx, lift);
+      return pose;
+    }
+    function paintActor(ctx, time, draw, gear) {
+      ctx.save();
+      const paintGear = warmGear;
+      if (paintGear && gear) {
+        const behind = gear.headphones ? (head2) => paintGear(ctx, head2, gear, true) : void 0;
+        const head = draw(ctx, time, behind)?.head;
+        if (head) paintGear(ctx, head, gear);
+      } else {
+        draw(ctx, time);
+      }
+      ctx.restore();
+    }
+    return {
+      drawResident,
+      drawGuest: guestDraw,
+      paintCats(ctx, seconds) {
+        const gear = activeGear();
+        if (gear && !warmGearReady) void loadSharedGear().catch(() => {
+        });
+        paintActor(ctx, seconds, drawResident, gear);
+        paintActor(ctx, seconds, guestDraw, gear);
+      },
+      pumpWarmup(budgetMs) {
+        if (released) return;
+        const start = performance.now();
+        if (residentDraw.pump && residentDraw.isComplete?.() === false) {
+          residentDraw.pump(Math.min(budgetMs, 3));
+        }
+        const remaining = budgetMs - (performance.now() - start);
+        if (remaining > 0.4 && guestDraw.pump && guestDraw.isComplete?.() === false) {
+          guestDraw.pump(remaining);
+        }
+      },
+      dispose() {
+        if (released) return;
+        released = true;
+        activeScenes = Math.max(0, activeScenes - 1);
+        releasePins();
+        scheduleWarmFlush();
+      }
+    };
+  }
+
   // src/renderer/BongoCatWidget.tsx
   var import_jsx_runtime2 = __toESM(require_jsx_runtime());
   var ROTATE_MS = 6e3;
+  var HANDOVER_STAGE_W = 1536;
+  var HANDOVER_STAGE_H = 592;
+  var HANDOVER_SCALE = 0.5;
+  function resolveKuroCatSkin(skinId) {
+    return SELECTABLE_KURO_CATS.find((s) => s.id === skinId) ?? SELECTABLE_KURO_CATS[0];
+  }
   function BongoCatWidget({
     todos,
     todoIntervalMinutes,
@@ -7575,61 +20576,169 @@
     stageOpen,
     selectedTodoIndex,
     previewSignal,
+    catSkin,
+    resolvedTheme,
+    onChangeCatSkin,
     onSelectTodoIndex,
     onToggleStage
   }) {
     const [cardHovered, setCardHovered] = (0, import_react.useState)(false);
     const [holoPulse, setHoloPulse] = (0, import_react.useState)(false);
-    const [leftPawDown, setLeftPawDown] = (0, import_react.useState)(false);
-    const [rightPawDown, setRightPawDown] = (0, import_react.useState)(false);
-    const [mousePos, setMousePos] = (0, import_react.useState)({ nx: 0.5, ny: 0.5 });
-    const [keyPulseIdx, setKeyPulseIdx] = (0, import_react.useState)(0);
-    const leftTimerRef = (0, import_react.useRef)(null);
-    const rightTimerRef = (0, import_react.useRef)(null);
+    const canvasRef = (0, import_react.useRef)(null);
+    const handoverCanvasRef = (0, import_react.useRef)(null);
+    const engineRef = (0, import_react.useRef)(null);
+    const prevSkinIdRef = (0, import_react.useRef)(resolveKuroCatSkin(catSkin).id);
+    const handoverSeqRef = (0, import_react.useRef)(0);
     const pulseTimerRef = (0, import_react.useRef)(null);
-    const pendingTodos = (0, import_react.useMemo)(() => todos.filter((t) => !t.done), [todos]);
+    const pendingTodos = (0, import_react.useMemo)(() => todos.filter((t2) => !t2.done), [todos]);
     const pendingCount = pendingTodos.length;
     (0, import_react.useEffect)(() => {
-      const triggerHand = (hand) => {
-        if (hand === "left" || hand === "both") {
-          setLeftPawDown(true);
-          if (leftTimerRef.current !== null) window.clearTimeout(leftTimerRef.current);
-          leftTimerRef.current = window.setTimeout(() => {
-            setLeftPawDown(false);
-            leftTimerRef.current = null;
-          }, 115);
-        }
-        if (hand === "right" || hand === "both") {
-          setRightPawDown(true);
-          if (rightTimerRef.current !== null) window.clearTimeout(rightTimerRef.current);
-          rightTimerRef.current = window.setTimeout(() => {
-            setRightPawDown(false);
-            rightTimerRef.current = null;
-          }, 115);
-        }
-        setKeyPulseIdx((n) => (n + 1) % 7);
-      };
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const engine = new KuroCatEngine(canvas, { embedded: true });
+      engineRef.current = engine;
+      engine.setFpsCap(60);
+      engine.setEyeGazeMode("screen");
+      engine.setMouseVisible(true);
+      engine.setKeyboardConfig("65", "viewer", resolvedTheme === "light");
+      const initialSkin = resolveKuroCatSkin(catSkin);
+      prevSkinIdRef.current = initialSkin.id;
+      engine.setCatAppearance(initialSkin.id, initialSkin);
+      engine.resize();
+      engine.start();
       const offInput = window.stageApi.onInputActivity((evt) => {
-        if (evt.type === "key") {
-          triggerHand(evt.hand);
-        } else {
-          setMousePos({ nx: evt.nx, ny: evt.ny });
+        switch (evt.type) {
+          case "keyDown":
+            engine.onKeyDown(evt.vk, evt.repeat);
+            break;
+          case "keyUp":
+            engine.onKeyUp(evt.vk);
+            break;
+          case "mouseDown":
+            engine.onMouseDown(evt.button);
+            break;
+          case "mouseUp":
+            engine.onMouseUp(evt.button);
+            break;
+          case "mouse":
+            engine.onGlobalMouseMove(evt.nx, evt.ny);
+            break;
         }
       });
-      const onLocalKeyDown = (e) => {
-        if (e.repeat) return;
-        const rightKeys = /* @__PURE__ */ new Set(["y", "u", "i", "o", "p", "h", "j", "k", "l", "n", "m", "Enter", "Backspace", "Shift", "Control"]);
-        triggerHand(rightKeys.has(e.key) ? "right" : "left");
-      };
-      window.addEventListener("keydown", onLocalKeyDown);
       return () => {
         offInput();
-        window.removeEventListener("keydown", onLocalKeyDown);
-        if (leftTimerRef.current !== null) window.clearTimeout(leftTimerRef.current);
-        if (rightTimerRef.current !== null) window.clearTimeout(rightTimerRef.current);
-        if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current);
+        handoverSeqRef.current += 1;
+        engine.setHideCatForHandover(false);
+        engine.stop();
+        engine.releaseCachedResources();
+        if (engineRef.current === engine) {
+          engineRef.current = null;
+        }
+        if (pulseTimerRef.current !== null) {
+          window.clearTimeout(pulseTimerRef.current);
+          pulseTimerRef.current = null;
+        }
       };
     }, []);
+    (0, import_react.useEffect)(() => {
+      const engine = engineRef.current;
+      if (!engine) return;
+      const nextSkin = resolveKuroCatSkin(catSkin);
+      const fromId = prevSkinIdRef.current;
+      const toId = nextSkin.id;
+      if (fromId === toId) return;
+      prevSkinIdRef.current = toId;
+      const prevSkin = resolveKuroCatSkin(fromId);
+      if (!isCastSkin(prevSkin) || !isCastSkin(nextSkin)) {
+        engine.setHideCatForHandover(false);
+        engine.setCatAppearance(nextSkin.id, nextSkin);
+        return;
+      }
+      const seq = ++handoverSeqRef.current;
+      let cancelled = false;
+      let rafId = 0;
+      let scene = null;
+      const cleanupOverlay = () => {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        const hc = handoverCanvasRef.current;
+        if (hc) {
+          const ctx = hc.getContext("2d");
+          if (ctx) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, hc.width, hc.height);
+          }
+          hc.style.display = "none";
+        }
+        if (scene) {
+          scene.dispose();
+          scene = null;
+        }
+      };
+      void prepareActorScene(prevSkin.id, nextSkin.id, void 0, () => cancelled || handoverSeqRef.current !== seq).then((prepared) => {
+        if (cancelled || handoverSeqRef.current !== seq) {
+          prepared.dispose();
+          return;
+        }
+        scene = prepared;
+        const hc = handoverCanvasRef.current;
+        if (!hc) {
+          engine.setHideCatForHandover(false);
+          engine.setCatAppearance(nextSkin.id, nextSkin);
+          cleanupOverlay();
+          return;
+        }
+        hc.width = Math.ceil(HANDOVER_STAGE_W * HANDOVER_SCALE);
+        hc.height = Math.ceil(HANDOVER_STAGE_H * HANDOVER_SCALE);
+        hc.style.display = "block";
+        const ctx = hc.getContext("2d");
+        if (!ctx) {
+          engine.setHideCatForHandover(false);
+          engine.setCatAppearance(nextSkin.id, nextSkin);
+          cleanupOverlay();
+          return;
+        }
+        engine.setHideCatForHandover(true);
+        const startAt = performance.now();
+        const tick = (now) => {
+          if (cancelled || handoverSeqRef.current !== seq || !scene) {
+            cleanupOverlay();
+            return;
+          }
+          const elapsed = (now - startAt) / 1e3;
+          if (elapsed >= castDuration) {
+            cleanupOverlay();
+            engine.setCatAppearance(nextSkin.id, nextSkin);
+            engine.setHideCatForHandover(false);
+            return;
+          }
+          ctx.setTransform(HANDOVER_SCALE, 0, 0, HANDOVER_SCALE, 0, 0);
+          ctx.clearRect(0, 0, HANDOVER_STAGE_W, HANDOVER_STAGE_H);
+          scene.pumpWarmup?.(2);
+          scene.paintCats(ctx, elapsed);
+          rafId = window.requestAnimationFrame(tick);
+        };
+        rafId = window.requestAnimationFrame(tick);
+      }).catch((err) => {
+        console.warn("[KuroCat] Handover failed:", err);
+        if (!cancelled && handoverSeqRef.current === seq) {
+          cleanupOverlay();
+          engine.setCatAppearance(nextSkin.id, nextSkin);
+          engine.setHideCatForHandover(false);
+        }
+      });
+      return () => {
+        cancelled = true;
+        cleanupOverlay();
+      };
+    }, [catSkin]);
+    (0, import_react.useEffect)(() => {
+      const engine = engineRef.current;
+      if (!engine) return;
+      engine.setKeyboardConfig("65", "viewer", resolvedTheme === "light");
+    }, [resolvedTheme]);
     const triggerHoloFlash = () => {
       setHoloPulse(true);
       if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current);
@@ -7663,9 +20772,7 @@
     }, [previewSignal, pendingCount, selectedTodoIndex, onSelectTodoIndex]);
     const safeIdx = pendingCount > 0 ? selectedTodoIndex % pendingCount : 0;
     const currentTodo = pendingTodos[safeIdx] ?? null;
-    const isTyping = leftPawDown || rightPawDown;
-    const eyeDx = (mousePos.nx - 0.5) * 2.2;
-    const eyeDy = (mousePos.ny - 0.5) * 1.6;
+    const activeSkin = resolveKuroCatSkin(catSkin);
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-cat-dock", "data-player": playerVisible ? "true" : "false", children: [
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "stg-holo-rail", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
         "div",
@@ -7698,219 +20805,34 @@
           ]
         }
       ) }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
         "button",
         {
           type: "button",
           className: "stg-cat-trigger",
           "data-interactive": "true",
-          title: "\u952E\u76D8\u5C0F\u732B \xB7 \u70B9\u51FB\u5C55\u5F00\u6216\u6536\u8D77\u9762\u524D\u5168\u606F\u5F85\u529E\u5361\u7247",
-          onClick: onToggleStage,
-          children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { className: "stg-cat-svg", viewBox: "0 0 92 78", width: "84", height: "71", "aria-hidden": "true", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("linearGradient", { id: "stg-cat-desk-grad", x1: "0", y1: "0", x2: "1", y2: "1", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("stop", { offset: "0%", stopColor: "#ffffff" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("stop", { offset: "100%", stopColor: "#eef2f8" })
-            ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              "path",
-              {
-                d: "M16 45 C20 30, 29 21, 38 17 L36 6 C36 4, 39 4, 41 7 L47 14 C55 12, 65 13, 73 17 L80 9 C82 7, 85 8, 84 12 L81 24 C87 30, 90 40, 89 54 L14 45 Z",
-                fill: "#ffffff",
-                stroke: "#16181d",
-                strokeWidth: "2.5",
-                strokeLinecap: "round",
-                strokeLinejoin: "round"
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("g", { transform: `translate(${eyeDx}, ${eyeDy})`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "46", cy: "31", r: "2.6", fill: "#16181d" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "66", cy: "34.5", r: "2.6", fill: "#16181d" })
-            ] }),
-            isTyping ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              "path",
-              {
-                d: "M50.5 32.8 Q53 36.8 55.8 33.4 Q57.8 37.6 61.2 34.2",
-                fill: "none",
-                stroke: "#16181d",
-                strokeWidth: "2.1",
-                strokeLinecap: "round",
-                strokeLinejoin: "round"
-              }
-            ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              "path",
-              {
-                d: "M50.5 32.5 Q53.2 35.8 55.8 33.2 Q58 36.4 61.2 33.8",
-                fill: "none",
-                stroke: "#16181d",
-                strokeWidth: "2.0",
-                strokeLinecap: "round",
-                strokeLinejoin: "round"
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-              "path",
-              {
-                d: "M3 40 L90 53 L90 77 L3 77 Z",
-                fill: "url(#stg-cat-desk-grad)",
-                stroke: "#16181d",
-                strokeWidth: "2.3",
-                strokeLinejoin: "round"
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-              "g",
-              {
-                className: "stg-cat-paw",
-                transform: leftPawDown ? "translate(-3, 10) rotate(-14 27 40)" : "translate(0, 0)",
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                    "path",
-                    {
-                      d: "M17 44 C15 31, 22 24, 29 25 C36 26, 39 34, 36 47 Z",
-                      fill: "#ffffff",
-                      stroke: "#16181d",
-                      strokeWidth: "2.3",
-                      strokeLinejoin: "round"
-                    }
-                  ),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("ellipse", { cx: "27", cy: "38.2", rx: "3.1", ry: "2.4", fill: "#ff9eb5" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "23", cy: "32.6", r: "1.35", fill: "#ff9eb5" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "27.2", cy: "31", r: "1.35", fill: "#ff9eb5" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "31.2", cy: "32.9", r: "1.35", fill: "#ff9eb5" })
-                ]
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-              "g",
-              {
-                className: "stg-cat-paw",
-                transform: rightPawDown ? "translate(-4, 10) rotate(12 72 47)" : "translate(0, 0)",
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                    "path",
-                    {
-                      d: "M62 50 C61 36, 68 30, 75 32 C82 34, 84 42, 80 53 Z",
-                      fill: "#ffffff",
-                      stroke: "#16181d",
-                      strokeWidth: "2.3",
-                      strokeLinejoin: "round"
-                    }
-                  ),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("ellipse", { cx: "72", cy: "44.8", rx: "3.1", ry: "2.4", fill: "#ff9eb5" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "68", cy: "39.2", r: "1.35", fill: "#ff9eb5" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "72.4", cy: "37.7", r: "1.35", fill: "#ff9eb5" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "76.5", cy: "39.8", r: "1.35", fill: "#ff9eb5" })
-                ]
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("g", { transform: "translate(5, 44) rotate(8.5)", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "rect",
-                {
-                  x: "13",
-                  y: "2",
-                  width: "9.5",
-                  height: "7",
-                  rx: "1.8",
-                  fill: leftPawDown && keyPulseIdx === 0 ? "rgba(56, 189, 248, 0.38)" : "#ffffff",
-                  stroke: "#16181d",
-                  strokeWidth: "1.3"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "rect",
-                {
-                  x: "2",
-                  y: "10.2",
-                  width: "9.5",
-                  height: "7",
-                  rx: "1.8",
-                  fill: leftPawDown && keyPulseIdx === 1 ? "rgba(56, 189, 248, 0.38)" : "#ffffff",
-                  stroke: "#16181d",
-                  strokeWidth: "1.3"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "rect",
-                {
-                  x: "13",
-                  y: "10.2",
-                  width: "9.5",
-                  height: "7",
-                  rx: "1.8",
-                  fill: leftPawDown && keyPulseIdx === 2 ? "rgba(56, 189, 248, 0.38)" : "#ffffff",
-                  stroke: "#16181d",
-                  strokeWidth: "1.3"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "rect",
-                {
-                  x: "24",
-                  y: "10.2",
-                  width: "9.5",
-                  height: "7",
-                  rx: "1.8",
-                  fill: leftPawDown && keyPulseIdx === 3 ? "rgba(56, 189, 248, 0.38)" : "#ffffff",
-                  stroke: "#16181d",
-                  strokeWidth: "1.3"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "ellipse",
-                {
-                  cx: "45.5",
-                  cy: "11.5",
-                  rx: "7.6",
-                  ry: "5.8",
-                  fill: isTyping && keyPulseIdx === 4 ? "rgba(56, 189, 248, 0.38)" : "#ffffff",
-                  stroke: "#16181d",
-                  strokeWidth: "1.4"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "text",
-                {
-                  x: "45.5",
-                  y: "14",
-                  textAnchor: "middle",
-                  fontSize: "7.4",
-                  fontWeight: "800",
-                  fill: "#16181d",
-                  fontFamily: "Segoe UI, sans-serif",
-                  children: "R"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "rect",
-                {
-                  x: "57.5",
-                  y: "4.2",
-                  width: "19",
-                  height: "7.2",
-                  rx: "1.8",
-                  fill: rightPawDown && keyPulseIdx === 5 ? "rgba(56, 189, 248, 0.38)" : "#ffffff",
-                  stroke: "#16181d",
-                  strokeWidth: "1.3"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("text", { x: "67", y: "9.8", textAnchor: "middle", fontSize: "5.4", fontWeight: "700", fill: "#16181d", fontFamily: "Segoe UI, sans-serif", children: "ctrl" }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "rect",
-                {
-                  x: "57.5",
-                  y: "13",
-                  width: "21.5",
-                  height: "7.2",
-                  rx: "1.8",
-                  fill: rightPawDown && keyPulseIdx === 6 ? "rgba(56, 189, 248, 0.38)" : "#ffffff",
-                  stroke: "#16181d",
-                  strokeWidth: "1.3"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("text", { x: "68.2", y: "18.5", textAnchor: "middle", fontSize: "5.2", fontWeight: "700", fill: "#16181d", fontFamily: "Segoe UI, sans-serif", children: "shift" })
-            ] })
-          ] })
+          title: `KuroCat (${activeSkin.emoji ?? "\u{1F431}"} ${activeSkin.name}) \xB7 \u5DE6\u952E\u5C55\u5F00\u5F85\u529E\uFF0C\u53F3\u952E\u6362\u732B\uFF08\u542B\u4EA4\u63A5\u52A8\u753B\uFF09`,
+          onPointerMove: (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            engineRef.current?.onWindowCursor(e.clientX - rect.left, e.clientY - rect.top, true);
+          },
+          onPointerLeave: () => {
+            engineRef.current?.onWindowCursor(0, 0, false);
+          },
+          onClick: (e) => {
+            engineRef.current?.onCatTapAtClientPoint(e.clientX, e.clientY);
+            onToggleStage();
+          },
+          onContextMenu: (e) => {
+            e.preventDefault();
+            const idx = SELECTABLE_KURO_CATS.findIndex((s) => s.id === activeSkin.id);
+            const next = SELECTABLE_KURO_CATS[(idx + 1) % SELECTABLE_KURO_CATS.length];
+            onChangeCatSkin(next.id);
+          },
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("canvas", { ref: handoverCanvasRef, className: "stg-kurocat-handover" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("canvas", { ref: canvasRef, className: "stg-kurocat-canvas" })
+          ]
         }
       )
     ] });
@@ -7924,7 +20846,7 @@
     onClose
   }) {
     const [newTodoText, setNewTodoText] = (0, import_react.useState)("");
-    const pendingCount = (0, import_react.useMemo)(() => todos.filter((t) => !t.done).length, [todos]);
+    const pendingCount = (0, import_react.useMemo)(() => todos.filter((t2) => !t2.done).length, [todos]);
     (0, import_react.useEffect)(() => {
       const onKeyDown = (e) => {
         if (e.key === "Escape") onClose();
@@ -8008,7 +20930,7 @@
                       title: item.done ? "\u6807\u4E3A\u672A\u5B8C\u6210" : "\u6807\u4E3A\u5DF2\u5B8C\u6210",
                       onClick: (e) => {
                         e.stopPropagation();
-                        onUpdateTodos(todos.map((t) => t.id === item.id ? { ...t, done: !t.done } : t));
+                        onUpdateTodos(todos.map((t2) => t2.id === item.id ? { ...t2, done: !t2.done } : t2));
                       },
                       children: item.done && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CheckIcon, {})
                     }
@@ -8023,7 +20945,7 @@
                       title: "\u5220\u9664",
                       onClick: (e) => {
                         e.stopPropagation();
-                        onUpdateTodos(todos.filter((t) => t.id !== item.id));
+                        onUpdateTodos(todos.filter((t2) => t2.id !== item.id));
                       },
                       children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(TrashIcon, {})
                     }
@@ -8489,8 +21411,8 @@
     if (tailMatch) return `#${tailMatch[1]}`;
     return trimmed.slice(-7);
   }
-  function getStatusTone(row) {
-    const text = row.cells.join(" ");
+  function getStatusTone(row2) {
+    const text = row2.cells.join(" ");
     if (/已完成|已关闭|已解决|done|closed|resolved/i.test(text)) return "ok";
     if (/p0|p1|紧急|严重|critical|urgent|blocker/i.test(text)) return "err";
     if (/p2|高|待处理|待确认|high|pending/i.test(text)) return "warn";
@@ -8499,12 +21421,12 @@
   function collectDirtyEdits(snapshot, drafts) {
     if (!snapshot) return [];
     const edits = [];
-    for (const row of snapshot.rows) {
-      for (let colOffset = 0; colOffset < row.cells.length; colOffset += 1) {
+    for (const row2 of snapshot.rows) {
+      for (let colOffset = 0; colOffset < row2.cells.length; colOffset += 1) {
         const colIndex = colOffset + 2;
-        const key = cellKey(row.rowNumber, colIndex);
-        if (Object.hasOwn(drafts, key) && drafts[key] !== row.cells[colOffset]) {
-          edits.push({ rowNumber: row.rowNumber, colIndex, value: drafts[key] });
+        const key = cellKey(row2.rowNumber, colIndex);
+        if (Object.hasOwn(drafts, key) && drafts[key] !== row2.cells[colOffset]) {
+          edits.push({ rowNumber: row2.rowNumber, colIndex, value: drafts[key] });
         }
       }
     }
@@ -8568,6 +21490,7 @@
       hidden: false,
       stageWidth: 344,
       showCat: true,
+      catSkin: "black",
       showPlayer: true,
       musicSource: "smtc",
       musicFolder: "",
@@ -8747,11 +21670,14 @@
       setBannerError(null);
       setActiveRowNumber((prev) => prev !== null && next.rows.some((r) => r.rowNumber === prev) ? prev : null);
     }, []);
-    const loadData = (0, import_react3.useCallback)(async (sheetName) => {
+    const loadData = (0, import_react3.useCallback)(async (sheetName, preferToday = false) => {
       setLoading(true);
       setBannerError(null);
       try {
-        const next = await window.stageApi.invoke("load", sheetName ? { sheetName } : {});
+        const next = await window.stageApi.invoke("load", {
+          ...sheetName ? { sheetName } : {},
+          ...preferToday ? { preferToday: true } : {}
+        });
         applySnapshot(next);
       } catch (err) {
         setBannerError(err instanceof Error ? err.message : "\u52A0\u8F7D\u4E8B\u4EF6\u5355\u5931\u8D25");
@@ -8766,7 +21692,7 @@
         setWebMusicUrlInput(p.musicWebUrl);
         setShortcutDrafts(p.trafficLights.map((item) => ({ ...item })));
       });
-      void loadData();
+      void loadData(void 0, true);
       const offPrefs = window.stageApi.onPrefsChanged((p) => {
         setPrefs(p);
         setStageWidth(p.stageWidth);
@@ -8782,7 +21708,7 @@
         }
       });
       const offRefresh = window.stageApi.onTriggerRefresh(() => {
-        void loadData(snapshotRef.current?.activeSheet ?? void 0);
+        void loadData(snapshotRef.current?.activeSheet ?? void 0, true);
       });
       return () => {
         offPrefs();
@@ -8793,10 +21719,13 @@
     const checkStatus = (0, import_react3.useCallback)(async () => {
       if (loading || !snapshotRef.current?.exists) return;
       try {
+        const now = /* @__PURE__ */ new Date();
+        const currentTodayStr = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+        const dateChanged = snapshotRef.current.todaySheetName !== currentTodayStr;
         const res = await window.stageApi.invoke("check-status", {
           knownVersion: versionRef.current
         });
-        if (res.stale) {
+        if (res.stale || dateChanged) {
           setStale(true);
           if (collectDirtyEdits(snapshotRef.current, draftsRef.current).length > 0) {
             setConflict(true);
@@ -8866,11 +21795,11 @@
             versionRef.current = res.version;
             setSnapshot((prev) => {
               if (!prev) return prev;
-              const updatedRows = prev.rows.map((row) => {
-                if (row.rowNumber !== rowNumber) return row;
-                const nextCells = [...row.cells];
+              const updatedRows = prev.rows.map((row2) => {
+                if (row2.rowNumber !== rowNumber) return row2;
+                const nextCells = [...row2.cells];
                 nextCells[colIndex - 2] = value;
-                return { ...row, cells: nextCells };
+                return { ...row2, cells: nextCells };
               });
               return { ...prev, rows: updatedRows, version: res.version };
             });
@@ -8933,18 +21862,18 @@
             const editMap = new Map(edits.map((e) => [cellKey(e.rowNumber, e.colIndex), e.value]));
             setSnapshot((prev) => {
               if (!prev) return prev;
-              const updatedRows = prev.rows.map((row) => {
-                const nextCells = [...row.cells];
+              const updatedRows = prev.rows.map((row2) => {
+                const nextCells = [...row2.cells];
                 let touched = false;
-                for (let colOffset = 0; colOffset < row.cells.length; colOffset += 1) {
-                  const k = cellKey(row.rowNumber, colOffset + 2);
+                for (let colOffset = 0; colOffset < row2.cells.length; colOffset += 1) {
+                  const k = cellKey(row2.rowNumber, colOffset + 2);
                   const v = editMap.get(k);
                   if (v !== void 0) {
                     nextCells[colOffset] = v;
                     touched = true;
                   }
                 }
-                return touched ? { ...row, cells: nextCells } : row;
+                return touched ? { ...row2, cells: nextCells } : row2;
               });
               return { ...prev, rows: updatedRows, version: res.version };
             });
@@ -8994,14 +21923,14 @@
       });
     }, [enqueueSave, markFieldSaved, triggerGlobalSavedPulse]);
     const nowDate = (0, import_react3.useMemo)(() => new Date(nowTick), [nowTick]);
-    const getCellDisplayValue = (0, import_react3.useCallback)((row, colOffset) => {
-      if (colOffset < 0 || colOffset >= row.cells.length) return "";
-      const k = cellKey(row.rowNumber, colOffset + 2);
-      return Object.hasOwn(drafts, k) ? drafts[k] : row.cells[colOffset] ?? "";
+    const getCellDisplayValue = (0, import_react3.useCallback)((row2, colOffset) => {
+      if (colOffset < 0 || colOffset >= row2.cells.length) return "";
+      const k = cellKey(row2.rowNumber, colOffset + 2);
+      return Object.hasOwn(drafts, k) ? drafts[k] : row2.cells[colOffset] ?? "";
     }, [drafts]);
-    const getRowSla = (0, import_react3.useCallback)((row) => {
+    const getRowSla = (0, import_react3.useCallback)((row2) => {
       if (slaColOffset < 0) return null;
-      return evaluateSla(getCellDisplayValue(row, slaColOffset), nowDate);
+      return evaluateSla(getCellDisplayValue(row2, slaColOffset), nowDate);
     }, [getCellDisplayValue, nowDate, slaColOffset]);
     const saveEditsBatch = (0, import_react3.useCallback)((edits) => {
       if (edits.length === 0) return Promise.resolve(true);
@@ -9079,7 +22008,7 @@
         setConfirmRefresh(true);
         return;
       }
-      void loadData(snapshotRef.current?.activeSheet ?? void 0);
+      void loadData(snapshotRef.current?.activeSheet ?? void 0, true);
     }, [hasDirty, loadData, stale]);
     const handleToggleHidden = (0, import_react3.useCallback)((nextHidden) => {
       setSettingsOpen(false);
@@ -9195,10 +22124,10 @@
       setTodoStageOpen(false);
       setActiveRowNumber((prev) => prev === rowNumber ? null : rowNumber);
     }, [clearHoverTimers]);
-    const handleOpenHyperlink = (0, import_react3.useCallback)((e, url) => {
+    const handleOpenHyperlink = (0, import_react3.useCallback)((e, url2) => {
       e.stopPropagation();
-      if (!url) return;
-      void window.stageApi.openExternal(url);
+      if (!url2) return;
+      void window.stageApi.openExternal(url2);
     }, []);
     const handleStartResize = (0, import_react3.useCallback)((e) => {
       if (e.button !== 0) return;
@@ -9326,7 +22255,7 @@
       statusDotTone = stale ? "warn" : "ok";
       statusLabel = snapshot.activeSheet;
     }
-    const railBottomOffset = prefs.showCat && prefs.showPlayer ? 212 : prefs.showCat ? 134 : prefs.showPlayer ? 92 : 18;
+    const railBottomOffset = prefs.showCat && prefs.showPlayer ? 268 : prefs.showCat ? 192 : prefs.showPlayer ? 92 : 18;
     const rootVars = {
       "--stg-stage-width": `${stageWidth}px`,
       "--stg-rail-bottom": `${railBottomOffset}px`
@@ -9449,7 +22378,7 @@
                 "data-primary": "true",
                 onClick: () => {
                   setConfirmRefresh(false);
-                  void loadData(snapshot?.activeSheet ?? void 0);
+                  void loadData(snapshot?.activeSheet ?? void 0, true);
                 },
                 children: "\u5237\u65B0"
               }
@@ -9475,7 +22404,7 @@
                 type: "button",
                 className: "stg-mini-pill",
                 "data-primary": !conflict,
-                onClick: () => void loadData(snapshot?.activeSheet ?? void 0),
+                onClick: () => void loadData(snapshot?.activeSheet ?? void 0, true),
                 children: conflict ? "\u653E\u5F03\u5E76\u5237\u65B0" : "\u5237\u65B0"
               }
             ),
@@ -9639,6 +22568,18 @@
                 ]
               }
             ),
+            prefs.showCat && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "stg-settings-section", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "stg-settings-label", children: "KuroCat \u684C\u5BA0\u76AE\u80A4\uFF08\u4E5F\u53EF\u53F3\u952E\u732B\u732B\u5FEB\u6377\u5207\u6362\uFF09" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                "select",
+                {
+                  className: "stg-select",
+                  value: prefs.catSkin,
+                  onChange: (e) => void window.stageApi.updatePrefs({ catSkin: e.target.value }),
+                  children: SELECTABLE_KURO_CATS.map((skin) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: skin.id, children: (skin.emoji ? `${skin.emoji} ` : "") + skin.name }, skin.id))
+                }
+              )
+            ] }),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
               "div",
               {
@@ -9931,7 +22872,7 @@
                     type: "button",
                     className: "stg-todo-check",
                     "data-done": item.done ? "true" : void 0,
-                    onClick: () => handleUpdateTodos(prefs.todos.map((t) => t.id === item.id ? { ...t, done: !t.done } : t)),
+                    onClick: () => handleUpdateTodos(prefs.todos.map((t2) => t2.id === item.id ? { ...t2, done: !t2.done } : t2)),
                     children: item.done && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CheckIcon, {})
                   }
                 ),
@@ -9941,7 +22882,7 @@
                   {
                     type: "button",
                     className: "stg-bubble-icon-btn",
-                    onClick: () => handleUpdateTodos(prefs.todos.filter((t) => t.id !== item.id)),
+                    onClick: () => handleUpdateTodos(prefs.todos.filter((t2) => t2.id !== item.id)),
                     children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TrashIcon, {})
                   }
                 )
@@ -10009,19 +22950,19 @@
             )
           ] })
         ] }),
-        (snapshot?.rows ?? []).map((row, idx) => {
-          const isActive = activeRowNumber === row.rowNumber;
-          const isHovered = hoveredRow === row.rowNumber;
-          const rowSla = getRowSla(row);
-          const rowHasDirty = row.cells.some((cellVal, colOffset) => {
-            const k = cellKey(row.rowNumber, colOffset + 2);
+        (snapshot?.rows ?? []).map((row2, idx) => {
+          const isActive = activeRowNumber === row2.rowNumber;
+          const isHovered = hoveredRow === row2.rowNumber;
+          const rowSla = getRowSla(row2);
+          const rowHasDirty = row2.cells.some((cellVal, colOffset) => {
+            const k = cellKey(row2.rowNumber, colOffset + 2);
             return Object.hasOwn(drafts, k) && drafts[k] !== cellVal;
           });
-          const badgeTone = rowSla ? rowSla.tone : rowHasDirty ? "accent" : getStatusTone(row);
-          const previewText = row.cells.find((c) => c.trim() !== "") ?? "\uFF08\u70B9\u51FB\u5C55\u5F00\u7F16\u8F91\u8BE6\u60C5\uFF09";
-          const hoverTip = rowSla ? `${row.idText}
+          const badgeTone = rowSla ? rowSla.tone : rowHasDirty ? "accent" : getStatusTone(row2);
+          const previewText = row2.cells.find((c) => c.trim() !== "") ?? "\uFF08\u70B9\u51FB\u5C55\u5F00\u7F16\u8F91\u8BE6\u60C5\uFF09";
+          const hoverTip = rowSla ? `${row2.idText}
 ${previewText}
-SLA: ${rowSla.label}` : `${row.idText}
+SLA: ${rowSla.label}` : `${row2.idText}
 ${previewText}`;
           return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
             "div",
@@ -10030,9 +22971,9 @@ ${previewText}`;
               "data-interactive": "true",
               "data-active": isActive ? "true" : void 0,
               "data-hovered": isHovered ? "true" : void 0,
-              onMouseEnter: () => handleRailMouseEnter(row.rowNumber),
-              onMouseLeave: () => handleRailMouseLeave(row.rowNumber),
-              onClick: () => handleSelectStage(row.rowNumber),
+              onMouseEnter: () => handleRailMouseEnter(row2.rowNumber),
+              onMouseLeave: () => handleRailMouseLeave(row2.rowNumber),
+              onClick: () => handleSelectStage(row2.rowNumber),
               title: isHovered ? void 0 : hoverTip,
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
@@ -10046,13 +22987,13 @@ ${previewText}`;
                 ),
                 isHovered && rowSla && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "stg-mini-sla", "data-tone": rowSla.tone, children: rowSla.shortLabel }),
                 /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "stg-mini-top", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "stg-mini-id", children: isHovered || isActive ? row.idText : shortenTicketId(row.idText) }),
-                  row.hyperlink && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "stg-mini-link", title: "\u5305\u542B\u8D85\u94FE\u63A5", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ExternalLinkIcon, {}) })
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "stg-mini-id", children: isHovered || isActive ? row2.idText : shortenTicketId(row2.idText) }),
+                  row2.hyperlink && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "stg-mini-link", title: "\u5305\u542B\u8D85\u94FE\u63A5", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(ExternalLinkIcon, {}) })
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "stg-mini-preview", children: previewText })
               ]
             },
-            row.rowNumber
+            row2.rowNumber
           );
         })
       ] }),
@@ -10282,6 +23223,9 @@ ${previewText}`;
           stageOpen: todoStageOpen,
           selectedTodoIndex,
           previewSignal: bubblePreviewSignal,
+          catSkin: prefs.catSkin,
+          resolvedTheme: prefs.resolvedTheme,
+          onChangeCatSkin: (nextId) => void window.stageApi.updatePrefs({ catSkin: nextId }),
           onSelectTodoIndex: setSelectedTodoIndex,
           onToggleStage: handleToggleTodoStage
         }
@@ -10952,8 +23896,8 @@ html, body, #root {
   top: 76px;
   right: 0;
   bottom: var(--stg-rail-bottom, 180px);
-  width: 256px;
-  padding: 8px 12px 18px 34px;
+  width: 304px;
+  padding: 8px 12px 18px 16px;
   overflow-y: auto;
   overflow-x: visible;
   display: flex;
@@ -11359,6 +24303,8 @@ html, body, #root {
 .stg-empty-card {
   pointer-events: auto;
   width: 268px;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 12px 14px;
   border-radius: 14px;
   border: 1px solid var(--stg-border);
@@ -11557,7 +24503,7 @@ html, body, #root {
   -webkit-box-orient: vertical;
 }
 
-/* Stationary Bongo Cat: never rotates or shifts on hover/click */
+/* KuroCat Canvas 2D Pet */
 .stg-cat-trigger {
   pointer-events: auto;
   position: relative;
@@ -11565,15 +24511,26 @@ html, body, #root {
   border: none;
   background: transparent;
   cursor: pointer;
+  margin-top: -6px;
   filter: drop-shadow(-3px 6px 10px rgba(0, 0, 0, 0.24));
 }
 
-.stg-cat-svg {
+.stg-kurocat-canvas {
   display: block;
+  width: 152px;
+  height: 158px;
+  background: transparent;
 }
 
-.stg-cat-paw {
-  transition: transform 70ms ease-out;
+.stg-kurocat-handover {
+  display: none;
+  position: absolute;
+  right: -12px;
+  bottom: 22px;
+  width: 392px;
+  height: 151px;
+  pointer-events: none;
+  z-index: 2;
 }
 
 /* Foreground Holographic Todo Stage Card (same position as .stg-stage-card) */

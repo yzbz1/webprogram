@@ -28,6 +28,7 @@ import type {
 import {
   ConfigStore,
   DesktopPrefsStore,
+  sanitizeCatSkin,
   sanitizeMusicSource,
   sanitizeMusicVolume,
   sanitizeMusicWebUrl,
@@ -55,6 +56,15 @@ protocol.registerSchemesAsPrivileged([
       secure: true,
       supportFetchAPI: true,
       stream: true,
+      corsEnabled: true,
+    },
+  },
+  {
+    scheme: 'stage-asset',
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
       corsEnabled: true,
     },
   },
@@ -470,6 +480,7 @@ function registerIpcHandlers(): void {
       cleanPatch.stageWidth = Math.round(patch.stageWidth)
     }
     if (typeof patch.showCat === 'boolean') cleanPatch.showCat = patch.showCat
+    if (typeof patch.catSkin === 'string') cleanPatch.catSkin = sanitizeCatSkin(patch.catSkin)
     if (typeof patch.showPlayer === 'boolean') cleanPatch.showPlayer = patch.showPlayer
     if (typeof patch.musicFolder === 'string') {
       cleanPatch.musicFolder = patch.musicFolder.trim().slice(0, 512)
@@ -709,10 +720,15 @@ function registerIpcHandlers(): void {
     switch (endpoint) {
       case 'load': {
         const req = (payload && typeof payload === 'object' ? payload : {}) as LoadRequest
+        const preferToday = Boolean(req.preferToday)
         const sheetName = typeof req.sheetName === 'string' && req.sheetName.trim() !== ''
           ? req.sheetName.trim()
           : cfg.preferredSheet
-        return excelStore.loadWorkbookData(cfg.excelPath, sheetName)
+        const snap = await excelStore.loadWorkbookData(cfg.excelPath, sheetName, new Date(), preferToday)
+        if (preferToday && snap.matchedToday && cfg.preferredSheet && cfg.preferredSheet !== snap.activeSheet) {
+          configStore.write({ excelPath: cfg.excelPath })
+        }
+        return snap
       }
 
       case 'check-status': {
@@ -776,6 +792,27 @@ function registerIpcHandlers(): void {
 }
 
 void app.whenReady().then(() => {
+  protocol.handle('stage-asset', (request) => {
+    try {
+      const parsed = new URL(request.url)
+      if (parsed.hostname !== 'handover') {
+        return new Response('Not found', { status: 404 })
+      }
+      const relPath = decodeURIComponent(parsed.pathname.replace(/^\/+/, ''))
+      if (!relPath || relPath.includes('..')) {
+        return new Response('Forbidden', { status: 403 })
+      }
+      const artRoot = resolve(appRoot, 'dist-app', 'handover-art')
+      const fullPath = resolve(artRoot, relPath)
+      if (!fullPath.startsWith(artRoot)) {
+        return new Response('Forbidden', { status: 403 })
+      }
+      return net.fetch(pathToFileURL(fullPath).toString())
+    } catch {
+      return new Response('Bad asset URL', { status: 400 })
+    }
+  })
+
   protocol.handle('stage-audio', (request) => {
     try {
       const parsed = new URL(request.url)

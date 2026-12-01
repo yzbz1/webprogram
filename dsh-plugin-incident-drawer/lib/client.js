@@ -464,11 +464,14 @@ function IncidentDrawer({ rpcCall }) {
     setBannerError(null);
     setExpandedRow((prev) => prev !== null && next.rows.some((r) => r.rowNumber === prev) ? prev : null);
   }, []);
-  const loadData = (0, import_react.useCallback)(async (sheetName) => {
+  const loadData = (0, import_react.useCallback)(async (sheetName, preferToday = false) => {
     setLoading(true);
     setBannerError(null);
     try {
-      const next = await rpcCall("load", sheetName ? { sheetName } : {});
+      const next = await rpcCall("load", {
+        ...sheetName ? { sheetName } : {},
+        ...preferToday ? { preferToday: true } : {}
+      });
       applySnapshot(next);
     } catch (err) {
       setBannerError(err instanceof Error ? err.message : "\u52A0\u8F7D\u4E8B\u4EF6\u5355\u5931\u8D25");
@@ -477,7 +480,7 @@ function IncidentDrawer({ rpcCall }) {
     }
   }, [applySnapshot, rpcCall]);
   (0, import_react.useEffect)(() => {
-    void loadData();
+    void loadData(void 0, true);
   }, [loadData]);
   const checkStatus = (0, import_react.useCallback)(async () => {
     if (loading || !snapshotRef.current?.exists) return;
@@ -760,7 +763,7 @@ function IncidentDrawer({ rpcCall }) {
       setConfirmRefresh(true);
       return;
     }
-    void loadData(snapshotRef.current?.activeSheet ?? void 0);
+    void loadData(snapshotRef.current?.activeSheet ?? void 0, true);
   }, [hasDirty, loadData, stale]);
   const handleToggleHidden = (0, import_react.useCallback)((nextHidden) => {
     setHidden(nextHidden);
@@ -1012,7 +1015,7 @@ function IncidentDrawer({ rpcCall }) {
             "data-primary": "true",
             onClick: () => {
               setConfirmRefresh(false);
-              void loadData(snapshot?.activeSheet ?? void 0);
+              void loadData(snapshot?.activeSheet ?? void 0, true);
             },
             children: "\u5237\u65B0"
           }
@@ -1038,7 +1041,7 @@ function IncidentDrawer({ rpcCall }) {
             type: "button",
             className: "idw-mini-pill",
             "data-primary": !conflict,
-            onClick: () => void loadData(snapshot?.activeSheet ?? void 0),
+            onClick: () => void loadData(snapshot?.activeSheet ?? void 0, true),
             children: conflict ? "\u653E\u5F03\u5E76\u5237\u65B0" : "\u5237\u65B0"
           }
         ),

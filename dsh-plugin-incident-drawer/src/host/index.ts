@@ -119,10 +119,19 @@ export function apply(ctx: HostContext, pluginConfig?: PluginConfig): void {
             switch (endpoint) {
               case 'load': {
                 const req = (payload && typeof payload === 'object' ? payload : {}) as LoadRequest
+                const preferToday = Boolean(req.preferToday)
                 const sheetName = typeof req.sheetName === 'string' && req.sheetName.trim() !== ''
                   ? req.sheetName.trim()
                   : cfg.preferredSheet
-                const snapshot: DrawerSnapshot = await excelStore.loadWorkbookData(cfg.excelPath, sheetName)
+                const snapshot: DrawerSnapshot = await excelStore.loadWorkbookData(
+                  cfg.excelPath,
+                  sheetName,
+                  new Date(),
+                  preferToday,
+                )
+                if (preferToday && snapshot.matchedToday && cfg.preferredSheet && cfg.preferredSheet !== snapshot.activeSheet) {
+                  configStore.write({ excelPath: cfg.excelPath })
+                }
                 currentVersion = snapshot.version
                 return jsonOk(snapshot)
               }

@@ -22,6 +22,7 @@ export interface StoredDesktopPrefs {
   hidden: boolean
   stageWidth: number
   showCat: boolean
+  catSkin: string
   showPlayer: boolean
   musicSource: MusicSourceMode
   musicFolder: string
@@ -72,6 +73,7 @@ export const DEFAULT_DESKTOP_PREFS: StoredDesktopPrefs = {
   hidden: false,
   stageWidth: 344,
   showCat: true,
+  catSkin: 'black',
   showPlayer: true,
   musicSource: 'smtc',
   musicFolder: '',
@@ -133,6 +135,12 @@ export function sanitizeTodos(input: unknown): TodoItem[] {
     })
   }
   return result
+}
+
+export function sanitizeCatSkin(input: unknown): string {
+  if (typeof input !== 'string') return DEFAULT_DESKTOP_PREFS.catSkin
+  const trimmed = input.trim().slice(0, 48)
+  return trimmed || DEFAULT_DESKTOP_PREFS.catSkin
 }
 
 export function sanitizeMusicSource(input: unknown, fallbackFolder = ''): MusicSourceMode {
@@ -272,6 +280,7 @@ export class DesktopPrefsStore {
               ? raw.stageWidth
               : DEFAULT_DESKTOP_PREFS.stageWidth,
           showCat: typeof raw.showCat === 'boolean' ? raw.showCat : DEFAULT_DESKTOP_PREFS.showCat,
+          catSkin: sanitizeCatSkin(raw.catSkin),
           showPlayer: typeof raw.showPlayer === 'boolean' ? raw.showPlayer : DEFAULT_DESKTOP_PREFS.showPlayer,
           musicFolder: typeof raw.musicFolder === 'string' ? raw.musicFolder.trim().slice(0, 512) : '',
           musicSource: sanitizeMusicSource(

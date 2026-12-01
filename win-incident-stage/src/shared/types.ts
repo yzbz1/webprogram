@@ -47,6 +47,7 @@ export interface SaveResult {
 
 export interface LoadRequest {
   readonly sheetName?: string
+  readonly preferToday?: boolean
 }
 
 export interface StatusCheckRequest {
@@ -106,7 +107,10 @@ export interface TodoItem {
 }
 
 export type InputActivityEvent =
-  | { readonly type: 'key'; readonly hand: 'left' | 'right' | 'both' }
+  | { readonly type: 'keyDown'; readonly vk: number; readonly repeat: boolean }
+  | { readonly type: 'keyUp'; readonly vk: number }
+  | { readonly type: 'mouseDown'; readonly button: 'left' | 'right' | 'middle' }
+  | { readonly type: 'mouseUp'; readonly button: 'left' | 'right' | 'middle' }
   | { readonly type: 'mouse'; readonly nx: number; readonly ny: number }
 
 export type MediaPlaybackStatus = 'playing' | 'paused' | 'idle'
@@ -143,6 +147,7 @@ export interface DesktopPreferences {
   readonly hidden: boolean
   readonly stageWidth: number
   readonly showCat: boolean
+  readonly catSkin: string
   readonly showPlayer: boolean
   readonly musicSource: MusicSourceMode
   readonly musicFolder: string

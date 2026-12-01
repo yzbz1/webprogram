@@ -63,6 +63,7 @@ var DEFAULT_DESKTOP_PREFS = {
   hidden: false,
   stageWidth: 344,
   showCat: true,
+  catSkin: "black",
   showPlayer: true,
   musicSource: "smtc",
   musicFolder: "",
@@ -116,6 +117,11 @@ function sanitizeTodos(input) {
     });
   }
   return result;
+}
+function sanitizeCatSkin(input) {
+  if (typeof input !== "string") return DEFAULT_DESKTOP_PREFS.catSkin;
+  const trimmed = input.trim().slice(0, 48);
+  return trimmed || DEFAULT_DESKTOP_PREFS.catSkin;
 }
 function sanitizeMusicSource(input, fallbackFolder = "") {
   if (input === "smtc" || input === "local" || input === "web") return input;
@@ -235,6 +241,7 @@ var DesktopPrefsStore = class {
           hidden: typeof raw.hidden === "boolean" ? raw.hidden : false,
           stageWidth: typeof raw.stageWidth === "number" && raw.stageWidth >= 300 && raw.stageWidth <= 540 ? raw.stageWidth : DEFAULT_DESKTOP_PREFS.stageWidth,
           showCat: typeof raw.showCat === "boolean" ? raw.showCat : DEFAULT_DESKTOP_PREFS.showCat,
+          catSkin: sanitizeCatSkin(raw.catSkin),
           showPlayer: typeof raw.showPlayer === "boolean" ? raw.showPlayer : DEFAULT_DESKTOP_PREFS.showPlayer,
           musicFolder: typeof raw.musicFolder === "string" ? raw.musicFolder.trim().slice(0, 512) : "",
           musicSource: sanitizeMusicSource(
@@ -490,84 +497,91 @@ async function sendHotkeyCombo(combo) {
 }
 
 // src/main/input-monitor.ts
-var LEFT_HAND_VKS = [
+var TRACKED_VKS = [
   27,
   9,
   20,
+  32,
+  8,
+  13,
+  // Esc, Tab, Caps, Space, Backspace, Enter
   160,
+  161,
   162,
+  163,
   164,
-  // Esc, Tab, Caps, LShift, LCtrl, LAlt
+  165,
+  91,
+  92,
+  // L/R Shift, L/R Ctrl, L/R Alt, L/R Win
+  45,
+  46,
+  36,
+  35,
+  33,
+  34,
+  // Ins, Del, Home, End, PgUp, PgDn
+  37,
+  38,
+  39,
+  40,
+  // Left, Up, Right, Down
+  // 0-9
+  48,
   49,
   50,
   51,
   52,
   53,
-  // 1-5
-  81,
-  87,
-  69,
-  82,
-  84,
-  // Q W E R T
-  65,
-  83,
-  68,
-  70,
-  71,
-  // A S D F G
-  90,
-  88,
-  67,
-  86,
-  66
-  // Z X C V B
-];
-var RIGHT_HAND_VKS = [
   54,
   55,
   56,
   57,
-  48,
-  // 6-0
-  8,
-  13,
-  161,
-  163,
-  165,
-  // Backspace, Enter, RShift, RCtrl, RAlt
-  37,
-  38,
-  39,
-  40,
-  // Arrow keys
-  89,
-  85,
-  73,
-  79,
-  80,
-  // Y U I O P
+  // A-Z
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
   72,
+  73,
   74,
   75,
   76,
-  // H J K L
-  78,
   77,
-  // N M
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  // Punctuation
   186,
   187,
   188,
   189,
   190,
   191,
+  192,
   219,
   220,
   221,
   222
-  // Punctuation
 ];
-var VK_SPACE = 32;
+var MOUSE_BUTTONS = [
+  { vk: 1, button: "left" },
+  { vk: 2, button: "right" },
+  { vk: 4, button: "middle" }
+];
 var InputMonitor = class {
   enabled = false;
   mouseTimer = null;
@@ -577,7 +591,6 @@ var InputMonitor = class {
   lastMouseY = -9999;
   prevDown = new Uint8Array(256);
   keySweepInitialized = false;
-  alternateHand = "right";
   start(listener) {
     this.listener = listener;
     if (this.enabled) {
@@ -629,54 +642,47 @@ var InputMonitor = class {
           this.listener({ type: "mouse", nx, ny });
         } catch {
         }
-      }, 65);
+      }, 50);
     }
     if (!this.keyTimer && isWin32Available()) {
       this.keySweepInitialized = false;
       this.prevDown.fill(0);
       this.keyTimer = setInterval(() => {
         if (!this.enabled || !this.listener) return;
-        let leftHit = false;
-        let rightHit = false;
-        const sampleGroup = (vks) => {
-          let hit = false;
-          for (let i = 0; i < vks.length; i += 1) {
-            const vk = vks[i];
-            const state = getAsyncKeyState(vk);
-            const isDown = (state & 32768) !== 0;
-            const toggledSinceLast = (state & 1) !== 0;
-            const wasDown = this.prevDown[vk] === 1;
-            this.prevDown[vk] = isDown ? 1 : 0;
-            if (this.keySweepInitialized && (isDown && !wasDown || toggledSinceLast && !wasDown)) {
-              hit = true;
-            }
+        for (let i = 0; i < TRACKED_VKS.length; i += 1) {
+          const vk = TRACKED_VKS[i];
+          const state = getAsyncKeyState(vk);
+          const isDown = (state & 32768) !== 0;
+          const toggledSinceLast = (state & 1) !== 0;
+          const wasDown = this.prevDown[vk] === 1;
+          this.prevDown[vk] = isDown ? 1 : 0;
+          if (!this.keySweepInitialized) continue;
+          if (isDown && !wasDown) {
+            this.listener({ type: "keyDown", vk, repeat: false });
+          } else if (!isDown && wasDown) {
+            this.listener({ type: "keyUp", vk });
+          } else if (!isDown && toggledSinceLast) {
+            this.listener({ type: "keyDown", vk, repeat: false });
+            this.listener({ type: "keyUp", vk });
           }
-          return hit;
-        };
-        if (sampleGroup(LEFT_HAND_VKS)) leftHit = true;
-        if (sampleGroup(RIGHT_HAND_VKS)) rightHit = true;
-        const spaceState = getAsyncKeyState(VK_SPACE);
-        const spaceDown = (spaceState & 32768) !== 0;
-        const spaceToggled = (spaceState & 1) !== 0;
-        const spaceWasDown = this.prevDown[VK_SPACE] === 1;
-        this.prevDown[VK_SPACE] = spaceDown ? 1 : 0;
-        if (this.keySweepInitialized && (spaceDown && !spaceWasDown || spaceToggled && !spaceWasDown)) {
-          this.alternateHand = this.alternateHand === "left" ? "right" : "left";
-          if (this.alternateHand === "left") leftHit = true;
-          else rightHit = true;
+        }
+        for (let i = 0; i < MOUSE_BUTTONS.length; i += 1) {
+          const { vk, button } = MOUSE_BUTTONS[i];
+          const state = getAsyncKeyState(vk);
+          const isDown = (state & 32768) !== 0;
+          const wasDown = this.prevDown[vk] === 1;
+          this.prevDown[vk] = isDown ? 1 : 0;
+          if (!this.keySweepInitialized) continue;
+          if (isDown && !wasDown) {
+            this.listener({ type: "mouseDown", button });
+          } else if (!isDown && wasDown) {
+            this.listener({ type: "mouseUp", button });
+          }
         }
         if (!this.keySweepInitialized) {
           this.keySweepInitialized = true;
-          return;
         }
-        if (leftHit && rightHit) {
-          this.listener({ type: "key", hand: "both" });
-        } else if (leftHit) {
-          this.listener({ type: "key", hand: "left" });
-        } else if (rightHit) {
-          this.listener({ type: "key", hand: "right" });
-        }
-      }, 55);
+      }, 35);
     }
   }
 };
@@ -1666,6 +1672,15 @@ import_electron3.protocol.registerSchemesAsPrivileged([
       stream: true,
       corsEnabled: true
     }
+  },
+  {
+    scheme: "stage-asset",
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      corsEnabled: true
+    }
   }
 ]);
 var isSmokeTest = process.env.STAGE_SMOKE_TEST === "1";
@@ -2030,6 +2045,7 @@ function registerIpcHandlers() {
       cleanPatch.stageWidth = Math.round(patch.stageWidth);
     }
     if (typeof patch.showCat === "boolean") cleanPatch.showCat = patch.showCat;
+    if (typeof patch.catSkin === "string") cleanPatch.catSkin = sanitizeCatSkin(patch.catSkin);
     if (typeof patch.showPlayer === "boolean") cleanPatch.showPlayer = patch.showPlayer;
     if (typeof patch.musicFolder === "string") {
       cleanPatch.musicFolder = patch.musicFolder.trim().slice(0, 512);
@@ -2243,8 +2259,13 @@ function registerIpcHandlers() {
     switch (endpoint) {
       case "load": {
         const req = payload && typeof payload === "object" ? payload : {};
+        const preferToday = Boolean(req.preferToday);
         const sheetName = typeof req.sheetName === "string" && req.sheetName.trim() !== "" ? req.sheetName.trim() : cfg.preferredSheet;
-        return excelStore.loadWorkbookData(cfg.excelPath, sheetName);
+        const snap = await excelStore.loadWorkbookData(cfg.excelPath, sheetName, /* @__PURE__ */ new Date(), preferToday);
+        if (preferToday && snap.matchedToday && cfg.preferredSheet && cfg.preferredSheet !== snap.activeSheet) {
+          configStore.write({ excelPath: cfg.excelPath });
+        }
+        return snap;
       }
       case "check-status": {
         const req = payload && typeof payload === "object" ? payload : {};
@@ -2295,6 +2316,26 @@ function registerIpcHandlers() {
   });
 }
 void import_electron3.app.whenReady().then(() => {
+  import_electron3.protocol.handle("stage-asset", (request) => {
+    try {
+      const parsed = new URL(request.url);
+      if (parsed.hostname !== "handover") {
+        return new Response("Not found", { status: 404 });
+      }
+      const relPath = decodeURIComponent(parsed.pathname.replace(/^\/+/, ""));
+      if (!relPath || relPath.includes("..")) {
+        return new Response("Forbidden", { status: 403 });
+      }
+      const artRoot = (0, import_node_path5.resolve)(appRoot, "dist-app", "handover-art");
+      const fullPath = (0, import_node_path5.resolve)(artRoot, relPath);
+      if (!fullPath.startsWith(artRoot)) {
+        return new Response("Forbidden", { status: 403 });
+      }
+      return import_electron3.net.fetch((0, import_node_url.pathToFileURL)(fullPath).toString());
+    } catch {
+      return new Response("Bad asset URL", { status: 400 });
+    }
+  });
   import_electron3.protocol.handle("stage-audio", (request) => {
     try {
       const parsed = new URL(request.url);
