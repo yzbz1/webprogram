@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import type {
+  CatSize,
   MusicSourceMode,
   ShortcutActionType,
   ThemePreference,
@@ -23,6 +24,7 @@ export interface StoredDesktopPrefs {
   stageWidth: number
   showCat: boolean
   catSkin: string
+  catSize: CatSize
   showPlayer: boolean
   musicSource: MusicSourceMode
   musicFolder: string
@@ -74,6 +76,7 @@ export const DEFAULT_DESKTOP_PREFS: StoredDesktopPrefs = {
   stageWidth: 344,
   showCat: true,
   catSkin: 'black',
+  catSize: 'medium',
   showPlayer: true,
   musicSource: 'smtc',
   musicFolder: '',
@@ -111,6 +114,18 @@ export function sanitizeTrafficLights(input: unknown): TrafficLightShortcut[] {
   return VALID_LIGHT_IDS.map(id => byId.get(id)!)
 }
 
+function sanitizeTodoDueAt(input: unknown): string | undefined {
+  if (typeof input !== 'string') return undefined
+  const trimmed = input.trim().slice(0, 32)
+  if (!trimmed) return undefined
+  const normalized = trimmed.replace(' ', 'T')
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(normalized)
+  if (!match) return undefined
+  const candidate = `${match[1]}T${match[2]}`
+  const ts = Date.parse(candidate)
+  return Number.isFinite(ts) ? candidate : undefined
+}
+
 export function sanitizeTodos(input: unknown): TodoItem[] {
   if (!Array.isArray(input)) {
     return DEFAULT_TODOS.map(item => ({ ...item }))
@@ -128,13 +143,20 @@ export function sanitizeTodos(input: unknown): TodoItem[] {
       id = `${id}-${i + 1}`
     }
     seen.add(id)
+    const dueAt = sanitizeTodoDueAt(rec.dueAt)
     result.push({
       id,
       text,
       done: Boolean(rec.done),
+      ...(dueAt ? { dueAt } : {}),
     })
   }
   return result
+}
+
+export function sanitizeCatSize(input: unknown): CatSize {
+  if (input === 'small' || input === 'medium' || input === 'large') return input
+  return DEFAULT_DESKTOP_PREFS.catSize
 }
 
 export function sanitizeCatSkin(input: unknown): string {
@@ -281,6 +303,7 @@ export class DesktopPrefsStore {
               : DEFAULT_DESKTOP_PREFS.stageWidth,
           showCat: typeof raw.showCat === 'boolean' ? raw.showCat : DEFAULT_DESKTOP_PREFS.showCat,
           catSkin: sanitizeCatSkin(raw.catSkin),
+          catSize: sanitizeCatSize(raw.catSize),
           showPlayer: typeof raw.showPlayer === 'boolean' ? raw.showPlayer : DEFAULT_DESKTOP_PREFS.showPlayer,
           musicFolder: typeof raw.musicFolder === 'string' ? raw.musicFolder.trim().slice(0, 512) : '',
           musicSource: sanitizeMusicSource(

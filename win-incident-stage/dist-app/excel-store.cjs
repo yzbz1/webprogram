@@ -72036,8 +72036,18 @@ async function loadWorkbookData(excelPath, requestedSheetName, now = /* @__PURE_
     }
     const headerRow = ws.getRow(1);
     const probeUpperCol = Math.min(Math.max(ws.columnCount, headerRow.cellCount, 2), MAX_SCAN_COLS);
+    let fzlColIndex = -1;
+    for (let c = 2; c <= probeUpperCol; c += 1) {
+      const h = formatCellValue(headerRow.getCell(c).value).trim();
+      if (/fzl/i.test(h)) {
+        fzlColIndex = c;
+        break;
+      }
+    }
+    const monthlyFzl = fzlColIndex > 0 ? formatCellValue(ws.getRow(2).getCell(fzlColIndex).value).trim() || null : null;
+    const ticketUpperCol = fzlColIndex > 0 ? Math.max(2, fzlColIndex - 1) : probeUpperCol;
     let colCount = 0;
-    for (let c = 1; c <= probeUpperCol; c += 1) {
+    for (let c = 1; c <= ticketUpperCol; c += 1) {
       if (formatCellValue(headerRow.getCell(c).value).trim() !== "") {
         colCount = c;
       }
@@ -72047,7 +72057,7 @@ async function loadWorkbookData(excelPath, requestedSheetName, now = /* @__PURE_
     for (let r = 2; r <= ws.rowCount; r += 1) {
       const row = ws.getRow(r);
       const ticket = parseTicketCell(row.getCell(1));
-      const rowUpper = Math.min(Math.max(probeUpperCol, row.cellCount), MAX_SCAN_COLS);
+      const rowUpper = Math.min(Math.max(ticketUpperCol, row.cellCount), ticketUpperCol);
       const values = [];
       let lastNonEmptyCol = ticket.idText !== "" || ticket.hyperlink !== null ? 1 : 0;
       for (let c = 2; c <= rowUpper; c += 1) {
@@ -72100,6 +72110,7 @@ async function loadWorkbookData(excelPath, requestedSheetName, now = /* @__PURE_
       rows,
       version: version2,
       totalDataRows,
+      monthlyFzl,
       categoryOptions: extractCategoryOptions(workbook)
     };
   } catch (error) {
@@ -72279,7 +72290,9 @@ async function createSampleWorkbook(excelPath, now = /* @__PURE__ */ new Date())
     { width: 34 },
     { width: 19 },
     { width: 12 },
-    { width: 22 }
+    { width: 22 },
+    { width: 4 },
+    { width: 14 }
   ];
   const headerRow = wsToday.addRow([...SAMPLE_HEADERS]);
   headerRow.font = { bold: true };
@@ -72370,10 +72383,21 @@ async function createSampleWorkbook(excelPath, now = /* @__PURE__ */ new Date())
     }
   }
   applyCategoryDictionary(workbook, wsToday, 4, 5, 30);
+  const fzlHeaderToday = wsToday.getRow(1).getCell(11);
+  fzlHeaderToday.value = "\u672C\u6708FZL";
+  fzlHeaderToday.font = { bold: true };
+  fzlHeaderToday.fill = {
+    type: "pattern",
+    pattern: "solid",
+    fgColor: { argb: "FFEFF3FA" }
+  };
+  wsToday.getRow(2).getCell(11).value = "5H";
   const wsPrev = workbook.addWorksheet(yesterday);
   wsPrev.addRow([...SAMPLE_HEADERS]);
   wsPrev.addRow([`INC-${yesterday}-01`, "\u6628\u65E5\u5386\u53F2\u9057\u7559\u5355\u636E 1", "\u5386\u53F2\u8BB0\u5F55\u5F52\u6863", "\u5E94\u7528\u7CFB\u7EDF", "OA\u4E0E\u5BA1\u6279\u6D41", "\u5DF2\u5F52\u6863", sla(10), "\u5F20\u4F1F", "\u529E\u516C\u5E73\u53F0\u652F\u6301\u7FA4"]);
   wsPrev.addRow([`INC-${yesterday}-02`, "\u6628\u65E5\u5386\u53F2\u9057\u7559\u5355\u636E 2", "\u5386\u53F2\u8BB0\u5F55\u5F52\u6863", "\u57FA\u7840\u67B6\u6784", "\u7F51\u7EDC\u4E0E\u7F51\u5173", "\u5DF2\u5F52\u6863", sla(12), "\u674E\u654F", "\u6838\u5FC3\u7F51\u7EDC\u4FDD\u969C\u7FA4"]);
+  wsPrev.getRow(1).getCell(11).value = "\u672C\u6708FZL";
+  wsPrev.getRow(2).getCell(11).value = "5H";
   await workbook.xlsx.writeFile(resolvedPath);
   return resolvedPath;
 }

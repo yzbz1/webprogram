@@ -64,6 +64,7 @@ var DEFAULT_DESKTOP_PREFS = {
   stageWidth: 344,
   showCat: true,
   catSkin: "black",
+  catSize: "medium",
   showPlayer: true,
   musicSource: "smtc",
   musicFolder: "",
@@ -93,6 +94,17 @@ function sanitizeTrafficLights(input) {
   }
   return VALID_LIGHT_IDS.map((id) => byId.get(id));
 }
+function sanitizeTodoDueAt(input) {
+  if (typeof input !== "string") return void 0;
+  const trimmed = input.trim().slice(0, 32);
+  if (!trimmed) return void 0;
+  const normalized = trimmed.replace(" ", "T");
+  const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(normalized);
+  if (!match) return void 0;
+  const candidate = `${match[1]}T${match[2]}`;
+  const ts = Date.parse(candidate);
+  return Number.isFinite(ts) ? candidate : void 0;
+}
 function sanitizeTodos(input) {
   if (!Array.isArray(input)) {
     return DEFAULT_TODOS.map((item) => ({ ...item }));
@@ -110,13 +122,19 @@ function sanitizeTodos(input) {
       id = `${id}-${i + 1}`;
     }
     seen.add(id);
+    const dueAt = sanitizeTodoDueAt(rec.dueAt);
     result.push({
       id,
       text,
-      done: Boolean(rec.done)
+      done: Boolean(rec.done),
+      ...dueAt ? { dueAt } : {}
     });
   }
   return result;
+}
+function sanitizeCatSize(input) {
+  if (input === "small" || input === "medium" || input === "large") return input;
+  return DEFAULT_DESKTOP_PREFS.catSize;
 }
 function sanitizeCatSkin(input) {
   if (typeof input !== "string") return DEFAULT_DESKTOP_PREFS.catSkin;
@@ -242,6 +260,7 @@ var DesktopPrefsStore = class {
           stageWidth: typeof raw.stageWidth === "number" && raw.stageWidth >= 300 && raw.stageWidth <= 540 ? raw.stageWidth : DEFAULT_DESKTOP_PREFS.stageWidth,
           showCat: typeof raw.showCat === "boolean" ? raw.showCat : DEFAULT_DESKTOP_PREFS.showCat,
           catSkin: sanitizeCatSkin(raw.catSkin),
+          catSize: sanitizeCatSize(raw.catSize),
           showPlayer: typeof raw.showPlayer === "boolean" ? raw.showPlayer : DEFAULT_DESKTOP_PREFS.showPlayer,
           musicFolder: typeof raw.musicFolder === "string" ? raw.musicFolder.trim().slice(0, 512) : "",
           musicSource: sanitizeMusicSource(
@@ -1785,6 +1804,8 @@ function updatePrefs(patch) {
     void webMusic.setVolume(storedPrefs.musicVolume);
   }
   if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.removeMenu();
+    mainWindow.setMenuBarVisibility(false);
     applyAlwaysOnTop(mainWindow);
     positionOverlayWindow(mainWindow);
     if (storedPrefs.hidden) {
@@ -1973,6 +1994,9 @@ function createWindow() {
     height,
     transparent: true,
     frame: false,
+    thickFrame: false,
+    autoHideMenuBar: true,
+    title: "",
     hasShadow: false,
     resizable: false,
     movable: false,
@@ -1990,6 +2014,8 @@ function createWindow() {
       sandbox: false
     }
   });
+  mainWindow.removeMenu();
+  mainWindow.setMenuBarVisibility(false);
   applyAlwaysOnTop(mainWindow);
   mainWindow.setIgnoreMouseEvents(true, { forward: true });
   lastInteractive = false;
@@ -2046,6 +2072,7 @@ function registerIpcHandlers() {
     }
     if (typeof patch.showCat === "boolean") cleanPatch.showCat = patch.showCat;
     if (typeof patch.catSkin === "string") cleanPatch.catSkin = sanitizeCatSkin(patch.catSkin);
+    if (patch.catSize !== void 0) cleanPatch.catSize = sanitizeCatSize(patch.catSize);
     if (typeof patch.showPlayer === "boolean") cleanPatch.showPlayer = patch.showPlayer;
     if (typeof patch.musicFolder === "string") {
       cleanPatch.musicFolder = patch.musicFolder.trim().slice(0, 512);

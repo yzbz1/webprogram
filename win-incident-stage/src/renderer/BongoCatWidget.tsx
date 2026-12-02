@@ -1,10 +1,50 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { InputActivityEvent, TodoItem } from '../shared/types.ts'
+import type { CatSize, InputActivityEvent, TodoItem } from '../shared/types.ts'
 import { CheckIcon, CloseIcon, PlusIcon, TrashIcon } from './icons.tsx'
 import { SELECTABLE_KURO_CATS } from './kurocat/builtinCats.ts'
 import { KuroCatEngine } from './kurocat/catEngine.ts'
 import { castDuration, isCastSkin } from './kurocat/handoverLite/cast.ts'
 import { prepareActorScene, type ActorScene } from './kurocat/handoverLite/scene.ts'
+
+export const TODO_URGENT_THRESHOLD_MS = 30 * 60_000
+
+export function parseTodoDueMs(dueAt?: string): number | null {
+  if (!dueAt) return null
+  const normalized = dueAt.trim().replace(' ', 'T')
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(normalized)
+  if (!match) return null
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+  const hour = Number(match[4])
+  const minute = Number(match[5])
+  const dt = new Date(year, month - 1, day, hour, minute, 0, 0)
+  return Number.isFinite(dt.getTime()) ? dt.getTime() : null
+}
+
+export function formatTodoRemaining(dueMs: number, nowMs: number): {
+  urgent: boolean
+  shortLabel: string
+  badgeLabel: string
+} {
+  const diffMs = dueMs - nowMs
+  const urgent = diffMs < TODO_URGENT_THRESHOLD_MS
+  if (diffMs <= 0) {
+    return { urgent: true, shortLabel: '已超时', badgeLabel: '已超时' }
+  }
+  const remainMin = Math.max(1, Math.ceil(diffMs / 60_000))
+  if (remainMin < 60) {
+    return { urgent, shortLabel: `剩 ${remainMin}m`, badgeLabel: `剩 ${remainMin}m` }
+  }
+  const remainHours = diffMs / 3_600_000
+  if (remainHours < 24) {
+    const label = `剩 ${remainHours.toFixed(1)}h`
+    return { urgent: false, shortLabel: label, badgeLabel: label }
+  }
+  const days = Math.floor(remainHours / 24)
+  const label = `剩 ${days}d`
+  return { urgent: false, shortLabel: label, badgeLabel: label }
+}
 
 interface BongoCatWidgetProps {
   readonly todos: readonly TodoItem[]
@@ -14,6 +54,8 @@ interface BongoCatWidgetProps {
   readonly selectedTodoIndex: number
   readonly previewSignal: number
   readonly catSkin: string
+  readonly catSize: CatSize
+  readonly monthlyFzl?: string | null
   readonly resolvedTheme: 'light' | 'dark'
   readonly onChangeCatSkin: (skinId: string) => void
   readonly onSelectTodoIndex: (idx: number) => void
@@ -46,6 +88,8 @@ export function BongoCatWidget({
   selectedTodoIndex,
   previewSignal,
   catSkin,
+  catSize,
+  monthlyFzl,
   resolvedTheme,
   onChangeCatSkin,
   onSelectTodoIndex,
@@ -53,6 +97,7 @@ export function BongoCatWidget({
 }: BongoCatWidgetProps) {
   const [cardHovered, setCardHovered] = useState(false)
   const [holoPulse, setHoloPulse] = useState(false)
+  const [nowMs, setNowMs] = useState(() => Date.now())
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const handoverCanvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -61,8 +106,40 @@ export function BongoCatWidget({
   const handoverSeqRef = useRef(0)
   const pulseTimerRef = useRef<number | null>(null)
 
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowMs(Date.now()), 15_000)
+    return () => window.clearInterval(timer)
+  }, [])
+
   const pendingTodos = useMemo(() => todos.filter(t => !t.done), [todos])
   const pendingCount = pendingTodos.length
+
+  const urgentInfo = useMemo(() => {
+    let best: {
+      todo: TodoItem
+      pendingIndex: number
+      dueMs: number
+      remaining: ReturnType<typeof formatTodoRemaining>
+    } | null = null
+    for (let i = 0; i < pendingTodos.length; i += 1) {
+      const todo = pendingTodos[i]
+      const dueMs = parseTodoDueMs(todo.dueAt)
+      if (dueMs === null) continue
+      const remaining = formatTodoRemaining(dueMs, nowMs)
+      if (!remaining.urgent) continue
+      if (!best || dueMs < best.dueMs) {
+        best = { todo, pendingIndex: i, dueMs, remaining }
+      }
+    }
+    return best
+  }, [pendingTodos, nowMs])
+
+  // Auto-switch selected index to the urgent todo and pause rotation
+  useEffect(() => {
+    if (urgentInfo && selectedTodoIndex !== urgentInfo.pendingIndex) {
+      onSelectTodoIndex(urgentInfo.pendingIndex)
+    }
+  }, [urgentInfo, selectedTodoIndex, onSelectTodoIndex])
 
   // Mount KuroCat Canvas 2D engine & bind global Win32 key/mouse tracking
   useEffect(() => {
@@ -78,6 +155,7 @@ export function BongoCatWidget({
     const initialSkin = resolveKuroCatSkin(catSkin)
     prevSkinIdRef.current = initialSkin.id
     engine.setCatAppearance(initialSkin.id, initialSkin)
+    engine.setKeyboardDisplayText(monthlyFzl ? `FZL:${monthlyFzl}` : null)
     engine.resize()
     engine.start()
 
@@ -116,6 +194,14 @@ export function BongoCatWidget({
       }
     }
   }, [])
+
+  // Resize KuroCat canvas crisply when catSize changes
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      engineRef.current?.resize()
+    })
+    return () => window.cancelAnimationFrame(raf)
+  }, [catSize])
 
   // Play KuroCat's two-cat shift-change handover animation when switching skins
   useEffect(() => {
@@ -228,6 +314,13 @@ export function BongoCatWidget({
     engine.setKeyboardConfig('65', 'viewer', resolvedTheme === 'light')
   }, [resolvedTheme])
 
+  // Sync keyboard mini OLED display readout (FZL)
+  useEffect(() => {
+    const engine = engineRef.current
+    if (!engine) return
+    engine.setKeyboardDisplayText(monthlyFzl ? `FZL:${monthlyFzl}` : null)
+  }, [monthlyFzl])
+
   const triggerHoloFlash = () => {
     setHoloPulse(true)
     if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current)
@@ -237,20 +330,20 @@ export function BongoCatWidget({
     }, 3200)
   }
 
-  // Hourly auto-rotate highlight across pending todos
+  // Hourly auto-rotate highlight across pending todos (paused automatically when an urgent todo <30m exists)
   useEffect(() => {
-    if (todoIntervalMinutes <= 0 || pendingCount === 0) return
+    if (urgentInfo || todoIntervalMinutes <= 0 || pendingCount === 0) return
     const ms = todoIntervalMinutes * 60_000
     const timer = window.setInterval(() => {
       onSelectTodoIndex((selectedTodoIndex + 1) % pendingCount)
       triggerHoloFlash()
     }, ms)
     return () => window.clearInterval(timer)
-  }, [todoIntervalMinutes, pendingCount, selectedTodoIndex, onSelectTodoIndex])
+  }, [urgentInfo, todoIntervalMinutes, pendingCount, selectedTodoIndex, onSelectTodoIndex])
 
-  // Gentle rotation when user triggers preview from settings
+  // Gentle rotation when user triggers preview from settings (paused when urgent)
   useEffect(() => {
-    if (previewSignal <= 0) return
+    if (previewSignal <= 0 || urgentInfo) return
     triggerHoloFlash()
     if (pendingCount > 1) {
       const rot = window.setInterval(() => {
@@ -262,14 +355,21 @@ export function BongoCatWidget({
         window.clearTimeout(stop)
       }
     }
-  }, [previewSignal, pendingCount, selectedTodoIndex, onSelectTodoIndex])
+  }, [previewSignal, urgentInfo, pendingCount, selectedTodoIndex, onSelectTodoIndex])
 
-  const safeIdx = pendingCount > 0 ? selectedTodoIndex % pendingCount : 0
-  const currentTodo = pendingTodos[safeIdx] ?? null
+  const safeIdx = urgentInfo
+    ? urgentInfo.pendingIndex
+    : pendingCount > 0
+      ? selectedTodoIndex % pendingCount
+      : 0
+  const currentTodo = urgentInfo ? urgentInfo.todo : (pendingTodos[safeIdx] ?? null)
+  const currentDueMs = currentTodo ? parseTodoDueMs(currentTodo.dueAt) : null
+  const currentDueMeta = currentDueMs !== null ? formatTodoRemaining(currentDueMs, nowMs) : null
+  const isUrgent = Boolean(urgentInfo)
   const activeSkin = resolveKuroCatSkin(catSkin)
 
   return (
-    <div className="stg-cat-dock" data-player={playerVisible ? 'true' : 'false'}>
+    <div className="stg-cat-dock" data-player={playerVisible ? 'true' : 'false'} data-size={catSize}>
       {/* Stage-Manager Holographic Mini Todo Card right above KuroCat */}
       <div className="stg-holo-rail">
         <div
@@ -278,9 +378,14 @@ export function BongoCatWidget({
           tabIndex={0}
           data-interactive="true"
           data-active={stageOpen ? 'true' : undefined}
-          data-hovered={cardHovered ? 'true' : undefined}
+          data-hovered={cardHovered || isUrgent ? 'true' : undefined}
+          data-urgent={isUrgent ? 'true' : undefined}
           data-pulse={holoPulse ? 'true' : undefined}
-          title={currentTodo ? `待办 (${safeIdx + 1}/${pendingCount}): ${currentTodo.text}\n点击展开全息待办面板` : '点击添加或管理待办事项'}
+          title={
+            currentTodo
+              ? `待办 (${safeIdx + 1}/${pendingCount}): ${currentTodo.text}${currentDueMeta ? ` (${currentDueMeta.shortLabel})` : ''}\n点击展开全息待办面板`
+              : '点击添加或管理待办事项'
+          }
           onMouseEnter={() => setCardHovered(true)}
           onMouseLeave={() => setCardHovered(false)}
           onClick={onToggleStage}
@@ -292,12 +397,16 @@ export function BongoCatWidget({
           }}
         >
           <span className="stg-holo-corner-badge">
-            {pendingCount > 0 ? pendingCount : '0'}
+            {isUrgent ? '!' : (pendingCount > 0 ? pendingCount : '0')}
           </span>
 
           <div className="stg-holo-mini-top">
             <span className="stg-holo-mini-tag">
-              {pendingCount > 0 ? `待办 ${safeIdx + 1}/${pendingCount}` : '待办清单'}
+              {isUrgent
+                ? `即将到期 · ${urgentInfo!.remaining.shortLabel}`
+                : pendingCount > 0
+                  ? `待办 ${safeIdx + 1}/${pendingCount}${currentDueMeta ? ` · ${currentDueMeta.shortLabel}` : ''}`
+                  : '待办清单'}
             </span>
             <span className="stg-holo-mini-dot" />
           </div>
@@ -348,7 +457,14 @@ export function HoloTodoStageCard({
   onClose,
 }: HoloTodoStageCardProps) {
   const [newTodoText, setNewTodoText] = useState('')
+  const [newTodoDueAt, setNewTodoDueAt] = useState('')
+  const [nowMs, setNowMs] = useState(() => Date.now())
   const pendingCount = useMemo(() => todos.filter(t => !t.done).length, [todos])
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowMs(Date.now()), 15_000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -361,11 +477,18 @@ export function HoloTodoStageCard({
   const handleAdd = () => {
     const trimmed = newTodoText.trim()
     if (!trimmed) return
+    const cleanDue = newTodoDueAt.trim()
     onUpdateTodos([
       ...todos,
-      { id: `todo-${Date.now().toString(36)}`, text: trimmed.slice(0, 120), done: false },
+      {
+        id: `todo-${Date.now().toString(36)}`,
+        text: trimmed.slice(0, 120),
+        done: false,
+        ...(cleanDue ? { dueAt: cleanDue } : {}),
+      },
     ])
     setNewTodoText('')
+    setNewTodoDueAt('')
   }
 
   let pendingCursor = -1
@@ -390,16 +513,24 @@ export function HoloTodoStageCard({
       </div>
 
       <div className="stg-holo-stage-body">
-        <div className="stg-settings-input-row">
+        <div className="stg-settings-input-row" style={{ flexWrap: 'wrap' }}>
           <input
             type="text"
             className="stg-input"
+            style={{ flex: '1 1 160px' }}
             value={newTodoText}
-            placeholder="输入新的待办事项，回车投射到全息卡片..."
+            placeholder="输入待办事项，回车添加..."
             onChange={e => setNewTodoText(e.target.value)}
             onKeyDown={e => {
               if (e.key === 'Enter') handleAdd()
             }}
+          />
+          <input
+            type="datetime-local"
+            className="stg-input stg-todo-due-input"
+            title="可选结束时间（剩余 <30 分钟时自动标红展开提醒）"
+            value={newTodoDueAt}
+            onChange={e => setNewTodoDueAt(e.target.value)}
           />
           <button type="button" className="stg-btn" data-primary="true" onClick={handleAdd}>
             <PlusIcon />
@@ -409,12 +540,14 @@ export function HoloTodoStageCard({
 
         <div className="stg-holo-todo-list">
           {todos.length === 0 && (
-            <div className="stg-todo-empty">暂无待办事项，添加一条就会显示在小猫面前的全息小卡上</div>
+            <div className="stg-todo-empty">暂无待办事项，添加一条就会显示在小猫上方的全息小卡上</div>
           )}
           {todos.map((item) => {
             if (!item.done) pendingCursor += 1
             const idxForPending = !item.done ? pendingCursor : -1
             const isPinned = idxForPending >= 0 && pendingCount > 0 && idxForPending === selectedTodoIndex % pendingCount
+            const dueMs = !item.done ? parseTodoDueMs(item.dueAt) : null
+            const dueMeta = dueMs !== null ? formatTodoRemaining(dueMs, nowMs) : null
 
             return (
               <div
@@ -422,6 +555,7 @@ export function HoloTodoStageCard({
                 className="stg-holo-todo-row"
                 data-done={item.done ? 'true' : undefined}
                 data-pinned={isPinned ? 'true' : undefined}
+                data-urgent={dueMeta?.urgent ? 'true' : undefined}
                 onClick={() => {
                   if (idxForPending >= 0) onSelectTodoIndex(idxForPending)
                 }}
@@ -441,7 +575,26 @@ export function HoloTodoStageCard({
                 <span className="stg-todo-text" title={item.text}>
                   {item.text}
                 </span>
-                {isPinned && <span className="stg-holo-Pin">当前展示</span>}
+                <input
+                  type="datetime-local"
+                  className="stg-todo-row-due"
+                  data-urgent={dueMeta?.urgent ? 'true' : undefined}
+                  title={dueMeta ? `结束时间 (${dueMeta.badgeLabel})，清空可取消定时` : '点击设置结束时间'}
+                  value={item.dueAt ?? ''}
+                  onClick={(e) => e.stopPropagation()}
+                  onChange={(e) => {
+                    const nextVal = e.target.value.trim()
+                    onUpdateTodos(
+                      todos.map(t => (t.id === item.id ? { ...t, dueAt: nextVal || undefined } : t)),
+                    )
+                  }}
+                />
+                {dueMeta && (
+                  <span className="stg-todo-due-badge" data-urgent={dueMeta.urgent ? 'true' : undefined}>
+                    {dueMeta.badgeLabel}
+                  </span>
+                )}
+                {isPinned && !dueMeta?.urgent && <span className="stg-holo-Pin">当前展示</span>}
                 <button
                   type="button"
                   className="stg-bubble-icon-btn"
@@ -459,7 +612,7 @@ export function HoloTodoStageCard({
         </div>
 
         <div className="stg-holo-stage-foot">
-          <span className="stg-holo-hint">点击未完成项可切换小猫面前小卡展示</span>
+          <span className="stg-holo-hint">结束时间 &lt;30m 自动标红置顶并暂停轮播</span>
           <select
             className="stg-select"
             style={{ width: 136 }}

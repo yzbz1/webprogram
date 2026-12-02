@@ -97,6 +97,7 @@ async function runTests() {
     assert.equal(snap.activeSheet, todaySheet)
     assert.equal(snap.rows.length, 10)
     assert.equal(snap.headers.length, 9)
+    assert.equal(snap.monthlyFzl, '5H')
     assert.equal(snap.headers[3], '服务分类')
     assert.equal(snap.headers[4], '服务子分类')
     assert.equal(snap.headers[6], 'SLA 到期时间')

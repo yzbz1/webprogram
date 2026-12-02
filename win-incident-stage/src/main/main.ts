@@ -28,6 +28,7 @@ import type {
 import {
   ConfigStore,
   DesktopPrefsStore,
+  sanitizeCatSize,
   sanitizeCatSkin,
   sanitizeMusicSource,
   sanitizeMusicVolume,
@@ -192,7 +193,9 @@ function updatePrefs(patch: Partial<StoredDesktopPrefs>): DesktopPreferences {
   }
 
   if (mainWindow && !mainWindow.isDestroyed()) {
-    applyAlwaysOnTop(mainWindow)
+    mainWindow.removeMenu()
+  mainWindow.setMenuBarVisibility(false)
+  applyAlwaysOnTop(mainWindow)
     positionOverlayWindow(mainWindow)
     if (storedPrefs.hidden) {
       setMousePassThrough(mainWindow, false)
@@ -390,6 +393,9 @@ function createWindow(): void {
     height,
     transparent: true,
     frame: false,
+    thickFrame: false,
+    autoHideMenuBar: true,
+    title: '',
     hasShadow: false,
     resizable: false,
     movable: false,
@@ -408,6 +414,8 @@ function createWindow(): void {
     },
   })
 
+  mainWindow.removeMenu()
+  mainWindow.setMenuBarVisibility(false)
   applyAlwaysOnTop(mainWindow)
   mainWindow.setIgnoreMouseEvents(true, { forward: true })
   lastInteractive = false
@@ -481,6 +489,7 @@ function registerIpcHandlers(): void {
     }
     if (typeof patch.showCat === 'boolean') cleanPatch.showCat = patch.showCat
     if (typeof patch.catSkin === 'string') cleanPatch.catSkin = sanitizeCatSkin(patch.catSkin)
+    if (patch.catSize !== undefined) cleanPatch.catSize = sanitizeCatSize(patch.catSize)
     if (typeof patch.showPlayer === 'boolean') cleanPatch.showPlayer = patch.showPlayer
     if (typeof patch.musicFolder === 'string') {
       cleanPatch.musicFolder = patch.musicFolder.trim().slice(0, 512)

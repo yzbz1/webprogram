@@ -1200,6 +1200,74 @@ html, body, #root {
     0 0 28px rgba(34, 211, 238, 0.65);
 }
 
+.stg-holo-mini-card[data-urgent='true'] {
+  width: 212px;
+  border-color: rgba(244, 63, 94, 0.92);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(244, 63, 94, 0.08) 0px,
+      rgba(244, 63, 94, 0.08) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(150deg, rgba(255, 241, 242, 0.88), rgba(254, 205, 211, 0.78));
+  box-shadow:
+    -14px 16px 34px rgba(225, 29, 72, 0.34),
+    0 0 26px rgba(244, 63, 94, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transform: translateX(-16px) rotateY(-4deg) scale(1.04);
+  opacity: 1;
+  z-index: 28;
+}
+
+.stg-root[data-theme='dark'] .stg-holo-mini-card[data-urgent='true'] {
+  border-color: rgba(251, 113, 133, 0.92);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(244, 63, 94, 0.14) 0px,
+      rgba(244, 63, 94, 0.14) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(150deg, rgba(69, 10, 20, 0.88), rgba(127, 29, 29, 0.78));
+  box-shadow:
+    -14px 16px 34px rgba(225, 29, 72, 0.44),
+    0 0 28px rgba(244, 63, 94, 0.62),
+    inset 0 1px 0 rgba(255, 228, 230, 0.28);
+}
+
+.stg-holo-mini-card[data-urgent='true']::after {
+  background: linear-gradient(to bottom, rgba(244, 63, 94, 0.45), transparent);
+}
+
+.stg-holo-mini-card[data-urgent='true'] .stg-holo-corner-badge {
+  background: rgb(225, 29, 72);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.75);
+}
+
+.stg-holo-mini-card[data-urgent='true'] .stg-holo-mini-tag {
+  color: rgb(190, 18, 60);
+}
+
+.stg-root[data-theme='dark'] .stg-holo-mini-card[data-urgent='true'] .stg-holo-mini-tag {
+  color: rgb(253, 164, 175);
+}
+
+.stg-holo-mini-card[data-urgent='true'] .stg-holo-mini-dot {
+  background: rgb(244, 63, 94);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.98);
+}
+
+.stg-holo-mini-card[data-urgent='true'] .stg-holo-mini-preview {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
 .stg-holo-corner-badge {
   position: absolute;
   left: -6px;
@@ -1276,7 +1344,7 @@ html, body, #root {
 .stg-kurocat-canvas {
   display: block;
   width: 152px;
-  height: 158px;
+  height: 167px;
   background: transparent;
 }
 
@@ -1289,6 +1357,86 @@ html, body, #root {
   height: 151px;
   pointer-events: none;
   z-index: 2;
+}
+
+.stg-cat-dock[data-size='small'] .stg-kurocat-canvas {
+  width: 118px;
+  height: 130px;
+}
+
+.stg-cat-dock[data-size='small'] .stg-kurocat-handover {
+  right: -9px;
+  bottom: 17px;
+  width: 304px;
+  height: 117px;
+}
+
+.stg-cat-dock[data-size='large'] .stg-kurocat-canvas {
+  width: 194px;
+  height: 213px;
+}
+
+.stg-cat-dock[data-size='large'] .stg-kurocat-handover {
+  right: -16px;
+  bottom: 28px;
+  width: 500px;
+  height: 193px;
+}
+
+.stg-todo-due-input {
+  width: 146px;
+  flex: none;
+  font-size: 11px;
+  padding: 4px 6px;
+}
+
+.stg-todo-row-due {
+  width: 126px;
+  flex: none;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 6px;
+  border: 1px solid var(--stg-border);
+  background: var(--stg-field-bg);
+  color: var(--stg-label-2);
+  font-size: 10px;
+  font-family: inherit;
+  outline: none;
+}
+
+.stg-todo-row-due[data-urgent='true'] {
+  border-color: rgba(244, 63, 94, 0.72);
+  color: rgb(225, 29, 72);
+}
+
+.stg-root[data-theme='dark'] .stg-todo-row-due[data-urgent='true'] {
+  color: rgb(253, 164, 175);
+}
+
+.stg-todo-due-badge {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--stg-label-2);
+  white-space: nowrap;
+}
+
+.stg-todo-due-badge[data-urgent='true'] {
+  background: rgba(244, 63, 94, 0.18);
+  color: rgb(225, 29, 72);
+}
+
+.stg-root[data-theme='dark'] .stg-todo-due-badge[data-urgent='true'] {
+  background: rgba(244, 63, 94, 0.24);
+  color: rgb(253, 164, 175);
+}
+
+.stg-holo-todo-row[data-urgent='true'] {
+  border-color: rgba(244, 63, 94, 0.72);
+  background: rgba(244, 63, 94, 0.08);
 }
 
 /* Foreground Holographic Todo Stage Card (same position as .stg-stage-card) */

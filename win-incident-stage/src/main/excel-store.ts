@@ -361,8 +361,21 @@ export async function loadWorkbookData(
 
     const headerRow = ws.getRow(1)
     const probeUpperCol = Math.min(Math.max(ws.columnCount, headerRow.cellCount, 2), MAX_SCAN_COLS)
+    let fzlColIndex = -1
+    for (let c = 2; c <= probeUpperCol; c += 1) {
+      const h = formatCellValue(headerRow.getCell(c).value).trim()
+      if (/fzl/i.test(h)) {
+        fzlColIndex = c
+        break
+      }
+    }
+    const monthlyFzl = fzlColIndex > 0
+      ? (formatCellValue(ws.getRow(2).getCell(fzlColIndex).value).trim() || null)
+      : null
+    const ticketUpperCol = fzlColIndex > 0 ? Math.max(2, fzlColIndex - 1) : probeUpperCol
+
     let colCount = 0
-    for (let c = 1; c <= probeUpperCol; c += 1) {
+    for (let c = 1; c <= ticketUpperCol; c += 1) {
       if (formatCellValue(headerRow.getCell(c).value).trim() !== '') {
         colCount = c
       }
@@ -379,7 +392,7 @@ export async function loadWorkbookData(
     for (let r = 2; r <= ws.rowCount; r += 1) {
       const row = ws.getRow(r)
       const ticket = parseTicketCell(row.getCell(1))
-      const rowUpper = Math.min(Math.max(probeUpperCol, row.cellCount), MAX_SCAN_COLS)
+      const rowUpper = Math.min(Math.max(ticketUpperCol, row.cellCount), ticketUpperCol)
       const values: string[] = []
       let lastNonEmptyCol = ticket.idText !== '' || ticket.hyperlink !== null ? 1 : 0
 
@@ -439,6 +452,7 @@ export async function loadWorkbookData(
       rows,
       version,
       totalDataRows,
+      monthlyFzl,
       categoryOptions: extractCategoryOptions(workbook),
     }
   } catch (error) {
@@ -659,6 +673,8 @@ export async function createSampleWorkbook(excelPath: string, now: Date = new Da
     { width: 19 },
     { width: 12 },
     { width: 22 },
+    { width: 4 },
+    { width: 14 },
   ]
 
   const headerRow = wsToday.addRow([...SAMPLE_HEADERS])
@@ -760,10 +776,22 @@ export async function createSampleWorkbook(excelPath: string, now: Date = new Da
 
   applyCategoryDictionary(workbook, wsToday, 4, 5, 30)
 
+  const fzlHeaderToday = wsToday.getRow(1).getCell(11)
+  fzlHeaderToday.value = '本月FZL'
+  fzlHeaderToday.font = { bold: true }
+  fzlHeaderToday.fill = {
+    type: 'pattern',
+    pattern: 'solid',
+    fgColor: { argb: 'FFEFF3FA' },
+  }
+  wsToday.getRow(2).getCell(11).value = '5H'
+
   const wsPrev = workbook.addWorksheet(yesterday)
   wsPrev.addRow([...SAMPLE_HEADERS])
   wsPrev.addRow([`INC-${yesterday}-01`, '昨日历史遗留单据 1', '历史记录归档', '应用系统', 'OA与审批流', '已归档', sla(10.0), '张伟', '办公平台支持群'])
   wsPrev.addRow([`INC-${yesterday}-02`, '昨日历史遗留单据 2', '历史记录归档', '基础架构', '网络与网关', '已归档', sla(12.0), '李敏', '核心网络保障群'])
+  wsPrev.getRow(1).getCell(11).value = '本月FZL'
+  wsPrev.getRow(2).getCell(11).value = '5H'
 
   await workbook.xlsx.writeFile(resolvedPath)
   return resolvedPath

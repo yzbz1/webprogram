@@ -18,6 +18,7 @@ export interface DrawerSnapshot {
   readonly rows: readonly IncidentRow[]
   readonly version: string | null
   readonly totalDataRows: number
+  readonly monthlyFzl?: string | null
   readonly categoryOptions?: Readonly<Record<string, readonly string[]>>
   readonly error?: string
 }
@@ -104,7 +105,10 @@ export interface TodoItem {
   readonly id: string
   readonly text: string
   readonly done: boolean
+  readonly dueAt?: string
 }
+
+export type CatSize = 'small' | 'medium' | 'large'
 
 export type InputActivityEvent =
   | { readonly type: 'keyDown'; readonly vk: number; readonly repeat: boolean }
@@ -148,6 +152,7 @@ export interface DesktopPreferences {
   readonly stageWidth: number
   readonly showCat: boolean
   readonly catSkin: string
+  readonly catSize: CatSize
   readonly showPlayer: boolean
   readonly musicSource: MusicSourceMode
   readonly musicFolder: string

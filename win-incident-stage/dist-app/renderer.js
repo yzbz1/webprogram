@@ -11937,6 +11937,7 @@
     customSkin = null;
     whiteKeyboard = false;
     hideCatForHandover = false;
+    keyboardDisplayText = null;
     pad = new Trackpad();
     padWidth = 80;
     get padDepth() {
@@ -13216,6 +13217,10 @@
     }
     setHideCatForHandover(hide) {
       this.hideCatForHandover = hide;
+    }
+    setKeyboardDisplayText(text) {
+      const clean = typeof text === "string" ? text.trim().slice(0, 24) : "";
+      this.keyboardDisplayText = clean || null;
     }
     setCatAppearance(breedId, skin) {
       if (breedId !== "dafeiyu" && this.catBreed === "dafeiyu") {
@@ -18099,6 +18104,86 @@
         ctx.fillText(label + dots, 0, 0, Math.max(80, topHalfW * 1.88));
         ctx.restore();
       }
+      if (this.keyboardDisplayText) {
+        this.drawKeyboardOledDisplay(ctx, halfH, botHalfW);
+      }
+      ctx.restore();
+    }
+    drawKeyboardOledDisplay(ctx, kbHalfH, kbBotHalfW) {
+      const text = this.keyboardDisplayText;
+      if (!text) return;
+      ctx.save();
+      ctx.font = '800 32px "Cascadia Mono", "Consolas", "Segoe UI", monospace';
+      const textW = ctx.measureText(text).width;
+      const minW = 148;
+      const maxW = Math.max(minW, kbBotHalfW * 1.65);
+      const boxW = Math.min(maxW, Math.max(minW, textW + 48));
+      const boxH = 58;
+      const x = -boxW / 2;
+      const y = kbHalfH + 1;
+      const r = 11;
+      const isLightKb = this.whiteKeyboard;
+      const housingTop = isLightKb ? "#e8ecf4" : "#252c3b";
+      const housingBot = isLightKb ? "#c7cfde" : "#131823";
+      const housingStroke = isLightKb ? "rgba(71, 85, 105, 0.55)" : "rgba(148, 163, 184, 0.34)";
+      ctx.fillStyle = isLightKb ? "#9aa5ba" : "#090d16";
+      ctx.beginPath();
+      ctx.roundRect(x, y + 4, boxW, boxH, r);
+      ctx.fill();
+      const frameGrad = ctx.createLinearGradient(0, y, 0, y + boxH);
+      frameGrad.addColorStop(0, housingTop);
+      frameGrad.addColorStop(1, housingBot);
+      ctx.fillStyle = frameGrad;
+      ctx.strokeStyle = housingStroke;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(x, y, boxW, boxH, r);
+      ctx.fill();
+      ctx.stroke();
+      const pad = 4.5;
+      const sx = x + pad;
+      const sy = y + pad;
+      const sw = boxW - pad * 2;
+      const sh = boxH - pad * 2;
+      ctx.fillStyle = "#070d18";
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.52)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(sx, sy, sw, sh, r - 3.5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(sx, sy, sw, sh, r - 3.5);
+      ctx.clip();
+      ctx.fillStyle = "rgba(56, 189, 248, 0.06)";
+      for (let ly = sy + 3; ly < sy + sh; ly += 5) {
+        ctx.fillRect(sx, ly, sw, 1.2);
+      }
+      const sheen = ctx.createLinearGradient(sx, sy, sx, sy + sh * 0.52);
+      sheen.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+      sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(sx, sy, sw, sh * 0.52);
+      ctx.restore();
+      const dotX = sx + 16;
+      const dotY = sy + sh / 2;
+      ctx.save();
+      ctx.shadowColor = "rgba(56, 189, 248, 0.95)";
+      ctx.shadowBlur = 9;
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.save();
+      ctx.shadowColor = "rgba(56, 189, 248, 0.72)";
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = "#e0f2fe";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, sx + sw / 2 + 8, dotY + 1, sw - 34);
+      ctx.restore();
       ctx.restore();
     }
     /**
@@ -20562,6 +20647,39 @@
 
   // src/renderer/BongoCatWidget.tsx
   var import_jsx_runtime2 = __toESM(require_jsx_runtime());
+  var TODO_URGENT_THRESHOLD_MS = 30 * 6e4;
+  function parseTodoDueMs(dueAt) {
+    if (!dueAt) return null;
+    const normalized = dueAt.trim().replace(" ", "T");
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(normalized);
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const hour = Number(match[4]);
+    const minute = Number(match[5]);
+    const dt = new Date(year, month - 1, day, hour, minute, 0, 0);
+    return Number.isFinite(dt.getTime()) ? dt.getTime() : null;
+  }
+  function formatTodoRemaining(dueMs, nowMs) {
+    const diffMs = dueMs - nowMs;
+    const urgent = diffMs < TODO_URGENT_THRESHOLD_MS;
+    if (diffMs <= 0) {
+      return { urgent: true, shortLabel: "\u5DF2\u8D85\u65F6", badgeLabel: "\u5DF2\u8D85\u65F6" };
+    }
+    const remainMin = Math.max(1, Math.ceil(diffMs / 6e4));
+    if (remainMin < 60) {
+      return { urgent, shortLabel: `\u5269 ${remainMin}m`, badgeLabel: `\u5269 ${remainMin}m` };
+    }
+    const remainHours = diffMs / 36e5;
+    if (remainHours < 24) {
+      const label2 = `\u5269 ${remainHours.toFixed(1)}h`;
+      return { urgent: false, shortLabel: label2, badgeLabel: label2 };
+    }
+    const days = Math.floor(remainHours / 24);
+    const label = `\u5269 ${days}d`;
+    return { urgent: false, shortLabel: label, badgeLabel: label };
+  }
   var ROTATE_MS = 6e3;
   var HANDOVER_STAGE_W = 1536;
   var HANDOVER_STAGE_H = 592;
@@ -20577,6 +20695,8 @@
     selectedTodoIndex,
     previewSignal,
     catSkin,
+    catSize,
+    monthlyFzl,
     resolvedTheme,
     onChangeCatSkin,
     onSelectTodoIndex,
@@ -20584,14 +20704,38 @@
   }) {
     const [cardHovered, setCardHovered] = (0, import_react.useState)(false);
     const [holoPulse, setHoloPulse] = (0, import_react.useState)(false);
+    const [nowMs, setNowMs] = (0, import_react.useState)(() => Date.now());
     const canvasRef = (0, import_react.useRef)(null);
     const handoverCanvasRef = (0, import_react.useRef)(null);
     const engineRef = (0, import_react.useRef)(null);
     const prevSkinIdRef = (0, import_react.useRef)(resolveKuroCatSkin(catSkin).id);
     const handoverSeqRef = (0, import_react.useRef)(0);
     const pulseTimerRef = (0, import_react.useRef)(null);
+    (0, import_react.useEffect)(() => {
+      const timer = window.setInterval(() => setNowMs(Date.now()), 15e3);
+      return () => window.clearInterval(timer);
+    }, []);
     const pendingTodos = (0, import_react.useMemo)(() => todos.filter((t2) => !t2.done), [todos]);
     const pendingCount = pendingTodos.length;
+    const urgentInfo = (0, import_react.useMemo)(() => {
+      let best = null;
+      for (let i = 0; i < pendingTodos.length; i += 1) {
+        const todo = pendingTodos[i];
+        const dueMs = parseTodoDueMs(todo.dueAt);
+        if (dueMs === null) continue;
+        const remaining = formatTodoRemaining(dueMs, nowMs);
+        if (!remaining.urgent) continue;
+        if (!best || dueMs < best.dueMs) {
+          best = { todo, pendingIndex: i, dueMs, remaining };
+        }
+      }
+      return best;
+    }, [pendingTodos, nowMs]);
+    (0, import_react.useEffect)(() => {
+      if (urgentInfo && selectedTodoIndex !== urgentInfo.pendingIndex) {
+        onSelectTodoIndex(urgentInfo.pendingIndex);
+      }
+    }, [urgentInfo, selectedTodoIndex, onSelectTodoIndex]);
     (0, import_react.useEffect)(() => {
       const canvas = canvasRef.current;
       if (!canvas) return;
@@ -20604,6 +20748,7 @@
       const initialSkin = resolveKuroCatSkin(catSkin);
       prevSkinIdRef.current = initialSkin.id;
       engine.setCatAppearance(initialSkin.id, initialSkin);
+      engine.setKeyboardDisplayText(monthlyFzl ? `FZL:${monthlyFzl}` : null);
       engine.resize();
       engine.start();
       const offInput = window.stageApi.onInputActivity((evt) => {
@@ -20640,6 +20785,12 @@
         }
       };
     }, []);
+    (0, import_react.useEffect)(() => {
+      const raf = window.requestAnimationFrame(() => {
+        engineRef.current?.resize();
+      });
+      return () => window.cancelAnimationFrame(raf);
+    }, [catSize]);
     (0, import_react.useEffect)(() => {
       const engine = engineRef.current;
       if (!engine) return;
@@ -20739,6 +20890,11 @@
       if (!engine) return;
       engine.setKeyboardConfig("65", "viewer", resolvedTheme === "light");
     }, [resolvedTheme]);
+    (0, import_react.useEffect)(() => {
+      const engine = engineRef.current;
+      if (!engine) return;
+      engine.setKeyboardDisplayText(monthlyFzl ? `FZL:${monthlyFzl}` : null);
+    }, [monthlyFzl]);
     const triggerHoloFlash = () => {
       setHoloPulse(true);
       if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current);
@@ -20748,16 +20904,16 @@
       }, 3200);
     };
     (0, import_react.useEffect)(() => {
-      if (todoIntervalMinutes <= 0 || pendingCount === 0) return;
+      if (urgentInfo || todoIntervalMinutes <= 0 || pendingCount === 0) return;
       const ms = todoIntervalMinutes * 6e4;
       const timer = window.setInterval(() => {
         onSelectTodoIndex((selectedTodoIndex + 1) % pendingCount);
         triggerHoloFlash();
       }, ms);
       return () => window.clearInterval(timer);
-    }, [todoIntervalMinutes, pendingCount, selectedTodoIndex, onSelectTodoIndex]);
+    }, [urgentInfo, todoIntervalMinutes, pendingCount, selectedTodoIndex, onSelectTodoIndex]);
     (0, import_react.useEffect)(() => {
-      if (previewSignal <= 0) return;
+      if (previewSignal <= 0 || urgentInfo) return;
       triggerHoloFlash();
       if (pendingCount > 1) {
         const rot = window.setInterval(() => {
@@ -20769,11 +20925,14 @@
           window.clearTimeout(stop);
         };
       }
-    }, [previewSignal, pendingCount, selectedTodoIndex, onSelectTodoIndex]);
-    const safeIdx = pendingCount > 0 ? selectedTodoIndex % pendingCount : 0;
-    const currentTodo = pendingTodos[safeIdx] ?? null;
+    }, [previewSignal, urgentInfo, pendingCount, selectedTodoIndex, onSelectTodoIndex]);
+    const safeIdx = urgentInfo ? urgentInfo.pendingIndex : pendingCount > 0 ? selectedTodoIndex % pendingCount : 0;
+    const currentTodo = urgentInfo ? urgentInfo.todo : pendingTodos[safeIdx] ?? null;
+    const currentDueMs = currentTodo ? parseTodoDueMs(currentTodo.dueAt) : null;
+    const currentDueMeta = currentDueMs !== null ? formatTodoRemaining(currentDueMs, nowMs) : null;
+    const isUrgent = Boolean(urgentInfo);
     const activeSkin = resolveKuroCatSkin(catSkin);
-    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-cat-dock", "data-player": playerVisible ? "true" : "false", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-cat-dock", "data-player": playerVisible ? "true" : "false", "data-size": catSize, children: [
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "stg-holo-rail", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
         "div",
         {
@@ -20782,9 +20941,10 @@
           tabIndex: 0,
           "data-interactive": "true",
           "data-active": stageOpen ? "true" : void 0,
-          "data-hovered": cardHovered ? "true" : void 0,
+          "data-hovered": cardHovered || isUrgent ? "true" : void 0,
+          "data-urgent": isUrgent ? "true" : void 0,
           "data-pulse": holoPulse ? "true" : void 0,
-          title: currentTodo ? `\u5F85\u529E (${safeIdx + 1}/${pendingCount}): ${currentTodo.text}
+          title: currentTodo ? `\u5F85\u529E (${safeIdx + 1}/${pendingCount}): ${currentTodo.text}${currentDueMeta ? ` (${currentDueMeta.shortLabel})` : ""}
 \u70B9\u51FB\u5C55\u5F00\u5168\u606F\u5F85\u529E\u9762\u677F` : "\u70B9\u51FB\u6DFB\u52A0\u6216\u7BA1\u7406\u5F85\u529E\u4E8B\u9879",
           onMouseEnter: () => setCardHovered(true),
           onMouseLeave: () => setCardHovered(false),
@@ -20796,9 +20956,9 @@
             }
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-holo-corner-badge", children: pendingCount > 0 ? pendingCount : "0" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-holo-corner-badge", children: isUrgent ? "!" : pendingCount > 0 ? pendingCount : "0" }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-holo-mini-top", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-holo-mini-tag", children: pendingCount > 0 ? `\u5F85\u529E ${safeIdx + 1}/${pendingCount}` : "\u5F85\u529E\u6E05\u5355" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-holo-mini-tag", children: isUrgent ? `\u5373\u5C06\u5230\u671F \xB7 ${urgentInfo.remaining.shortLabel}` : pendingCount > 0 ? `\u5F85\u529E ${safeIdx + 1}/${pendingCount}${currentDueMeta ? ` \xB7 ${currentDueMeta.shortLabel}` : ""}` : "\u5F85\u529E\u6E05\u5355" }),
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-holo-mini-dot" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "stg-holo-mini-preview", children: currentTodo ? currentTodo.text : "\u5168\u90E8\u5B8C\u6210 \xB7 \u70B9\u51FB\u7BA1\u7406\u5F85\u529E" })
@@ -20846,7 +21006,13 @@
     onClose
   }) {
     const [newTodoText, setNewTodoText] = (0, import_react.useState)("");
+    const [newTodoDueAt, setNewTodoDueAt] = (0, import_react.useState)("");
+    const [nowMs, setNowMs] = (0, import_react.useState)(() => Date.now());
     const pendingCount = (0, import_react.useMemo)(() => todos.filter((t2) => !t2.done).length, [todos]);
+    (0, import_react.useEffect)(() => {
+      const timer = window.setInterval(() => setNowMs(Date.now()), 15e3);
+      return () => window.clearInterval(timer);
+    }, []);
     (0, import_react.useEffect)(() => {
       const onKeyDown = (e) => {
         if (e.key === "Escape") onClose();
@@ -20857,11 +21023,18 @@
     const handleAdd = () => {
       const trimmed = newTodoText.trim();
       if (!trimmed) return;
+      const cleanDue = newTodoDueAt.trim();
       onUpdateTodos([
         ...todos,
-        { id: `todo-${Date.now().toString(36)}`, text: trimmed.slice(0, 120), done: false }
+        {
+          id: `todo-${Date.now().toString(36)}`,
+          text: trimmed.slice(0, 120),
+          done: false,
+          ...cleanDue ? { dueAt: cleanDue } : {}
+        }
       ]);
       setNewTodoText("");
+      setNewTodoDueAt("");
     };
     let pendingCursor = -1;
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-holo-stage-card", "data-interactive": "true", children: [
@@ -20886,18 +21059,29 @@
         )
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-holo-stage-body", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-settings-input-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-settings-input-row", style: { flexWrap: "wrap" }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
             "input",
             {
               type: "text",
               className: "stg-input",
+              style: { flex: "1 1 160px" },
               value: newTodoText,
-              placeholder: "\u8F93\u5165\u65B0\u7684\u5F85\u529E\u4E8B\u9879\uFF0C\u56DE\u8F66\u6295\u5C04\u5230\u5168\u606F\u5361\u7247...",
+              placeholder: "\u8F93\u5165\u5F85\u529E\u4E8B\u9879\uFF0C\u56DE\u8F66\u6DFB\u52A0...",
               onChange: (e) => setNewTodoText(e.target.value),
               onKeyDown: (e) => {
                 if (e.key === "Enter") handleAdd();
               }
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "input",
+            {
+              type: "datetime-local",
+              className: "stg-input stg-todo-due-input",
+              title: "\u53EF\u9009\u7ED3\u675F\u65F6\u95F4\uFF08\u5269\u4F59 <30 \u5206\u949F\u65F6\u81EA\u52A8\u6807\u7EA2\u5C55\u5F00\u63D0\u9192\uFF09",
+              value: newTodoDueAt,
+              onChange: (e) => setNewTodoDueAt(e.target.value)
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "stg-btn", "data-primary": "true", onClick: handleAdd, children: [
@@ -20906,17 +21090,20 @@
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-holo-todo-list", children: [
-          todos.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "stg-todo-empty", children: "\u6682\u65E0\u5F85\u529E\u4E8B\u9879\uFF0C\u6DFB\u52A0\u4E00\u6761\u5C31\u4F1A\u663E\u793A\u5728\u5C0F\u732B\u9762\u524D\u7684\u5168\u606F\u5C0F\u5361\u4E0A" }),
+          todos.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "stg-todo-empty", children: "\u6682\u65E0\u5F85\u529E\u4E8B\u9879\uFF0C\u6DFB\u52A0\u4E00\u6761\u5C31\u4F1A\u663E\u793A\u5728\u5C0F\u732B\u4E0A\u65B9\u7684\u5168\u606F\u5C0F\u5361\u4E0A" }),
           todos.map((item) => {
             if (!item.done) pendingCursor += 1;
             const idxForPending = !item.done ? pendingCursor : -1;
             const isPinned = idxForPending >= 0 && pendingCount > 0 && idxForPending === selectedTodoIndex % pendingCount;
+            const dueMs = !item.done ? parseTodoDueMs(item.dueAt) : null;
+            const dueMeta = dueMs !== null ? formatTodoRemaining(dueMs, nowMs) : null;
             return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
               "div",
               {
                 className: "stg-holo-todo-row",
                 "data-done": item.done ? "true" : void 0,
                 "data-pinned": isPinned ? "true" : void 0,
+                "data-urgent": dueMeta?.urgent ? "true" : void 0,
                 onClick: () => {
                   if (idxForPending >= 0) onSelectTodoIndex(idxForPending);
                 },
@@ -20936,7 +21123,25 @@
                     }
                   ),
                   /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-todo-text", title: item.text, children: item.text }),
-                  isPinned && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-holo-Pin", children: "\u5F53\u524D\u5C55\u793A" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                    "input",
+                    {
+                      type: "datetime-local",
+                      className: "stg-todo-row-due",
+                      "data-urgent": dueMeta?.urgent ? "true" : void 0,
+                      title: dueMeta ? `\u7ED3\u675F\u65F6\u95F4 (${dueMeta.badgeLabel})\uFF0C\u6E05\u7A7A\u53EF\u53D6\u6D88\u5B9A\u65F6` : "\u70B9\u51FB\u8BBE\u7F6E\u7ED3\u675F\u65F6\u95F4",
+                      value: item.dueAt ?? "",
+                      onClick: (e) => e.stopPropagation(),
+                      onChange: (e) => {
+                        const nextVal = e.target.value.trim();
+                        onUpdateTodos(
+                          todos.map((t2) => t2.id === item.id ? { ...t2, dueAt: nextVal || void 0 } : t2)
+                        );
+                      }
+                    }
+                  ),
+                  dueMeta && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-todo-due-badge", "data-urgent": dueMeta.urgent ? "true" : void 0, children: dueMeta.badgeLabel }),
+                  isPinned && !dueMeta?.urgent && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-holo-Pin", children: "\u5F53\u524D\u5C55\u793A" }),
                   /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
                     "button",
                     {
@@ -20957,7 +21162,7 @@
           })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stg-holo-stage-foot", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-holo-hint", children: "\u70B9\u51FB\u672A\u5B8C\u6210\u9879\u53EF\u5207\u6362\u5C0F\u732B\u9762\u524D\u5C0F\u5361\u5C55\u793A" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "stg-holo-hint", children: "\u7ED3\u675F\u65F6\u95F4 <30m \u81EA\u52A8\u6807\u7EA2\u7F6E\u9876\u5E76\u6682\u505C\u8F6E\u64AD" }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
             "select",
             {
@@ -21491,6 +21696,7 @@
       stageWidth: 344,
       showCat: true,
       catSkin: "black",
+      catSize: "medium",
       showPlayer: true,
       musicSource: "smtc",
       musicFolder: "",
@@ -21511,6 +21717,7 @@
     const [selectedTodoIndex, setSelectedTodoIndex] = (0, import_react3.useState)(0);
     const [bubblePreviewSignal, setBubblePreviewSignal] = (0, import_react3.useState)(0);
     const [settingsTodoInput, setSettingsTodoInput] = (0, import_react3.useState)("");
+    const [settingsTodoDueAt, setSettingsTodoDueAt] = (0, import_react3.useState)("");
     const [activeRowNumber, setActiveRowNumber] = (0, import_react3.useState)(null);
     const [hoveredRow, setHoveredRow] = (0, import_react3.useState)(null);
     const [stageWidth, setStageWidth] = (0, import_react3.useState)(344);
@@ -22255,7 +22462,8 @@
       statusDotTone = stale ? "warn" : "ok";
       statusLabel = snapshot.activeSheet;
     }
-    const railBottomOffset = prefs.showCat && prefs.showPlayer ? 268 : prefs.showCat ? 192 : prefs.showPlayer ? 92 : 18;
+    const catBottomOffset = prefs.catSize === "small" ? prefs.showPlayer ? 232 : 156 : prefs.catSize === "large" ? prefs.showPlayer ? 314 : 238 : prefs.showPlayer ? 268 : 192;
+    const railBottomOffset = prefs.showCat ? catBottomOffset : prefs.showPlayer ? 92 : 18;
     const rootVars = {
       "--stg-stage-width": `${stageWidth}px`,
       "--stg-rail-bottom": `${railBottomOffset}px`
@@ -22569,16 +22777,35 @@
               }
             ),
             prefs.showCat && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "stg-settings-section", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "stg-settings-label", children: "KuroCat \u684C\u5BA0\u76AE\u80A4\uFF08\u4E5F\u53EF\u53F3\u952E\u732B\u732B\u5FEB\u6377\u5207\u6362\uFF09" }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                "select",
-                {
-                  className: "stg-select",
-                  value: prefs.catSkin,
-                  onChange: (e) => void window.stageApi.updatePrefs({ catSkin: e.target.value }),
-                  children: SELECTABLE_KURO_CATS.map((skin) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: skin.id, children: (skin.emoji ? `${skin.emoji} ` : "") + skin.name }, skin.id))
-                }
-              )
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "stg-settings-label", children: "KuroCat \u684C\u5BA0\u76AE\u80A4\u4E0E\u5927\u5C0F\uFF08\u53F3\u952E\u732B\u732B\u53EF\u6362\u80A4\uFF09" }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "stg-settings-input-row", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                  "select",
+                  {
+                    className: "stg-select",
+                    style: { flex: 1 },
+                    value: prefs.catSkin,
+                    onChange: (e) => void window.stageApi.updatePrefs({ catSkin: e.target.value }),
+                    children: SELECTABLE_KURO_CATS.map((skin) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: skin.id, children: (skin.emoji ? `${skin.emoji} ` : "") + skin.name }, skin.id))
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                  "select",
+                  {
+                    className: "stg-select",
+                    style: { width: 108, flex: "none" },
+                    value: prefs.catSize,
+                    onChange: (e) => void window.stageApi.updatePrefs({
+                      catSize: e.target.value
+                    }),
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "small", children: "\u5C0F\u53F7" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "medium", children: "\u4E2D\u53F7\uFF08\u9ED8\u8BA4\uFF09" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("option", { value: "large", children: "\u5927\u53F7" })
+                    ]
+                  }
+                )
+              ] })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
               "div",
@@ -22825,24 +23052,42 @@
             ) })
           ] }),
           settingsTab === "todos" && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "stg-settings-input-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "stg-settings-input-row", style: { flexWrap: "wrap" }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
                 "input",
                 {
                   type: "text",
                   className: "stg-input",
+                  style: { flex: "1 1 150px" },
                   value: settingsTodoInput,
                   placeholder: "\u6DFB\u52A0\u5F85\u529E\u63D0\u9192\u4E8B\u9879\uFF08\u56DE\u8F66\u65B0\u589E\uFF09...",
                   onChange: (e) => setSettingsTodoInput(e.target.value),
                   onKeyDown: (e) => {
                     if (e.key === "Enter" && settingsTodoInput.trim()) {
+                      const cleanDue = settingsTodoDueAt.trim();
                       handleUpdateTodos([
                         ...prefs.todos,
-                        { id: `todo-${Date.now().toString(36)}`, text: settingsTodoInput.trim().slice(0, 120), done: false }
+                        {
+                          id: `todo-${Date.now().toString(36)}`,
+                          text: settingsTodoInput.trim().slice(0, 120),
+                          done: false,
+                          ...cleanDue ? { dueAt: cleanDue } : {}
+                        }
                       ]);
                       setSettingsTodoInput("");
+                      setSettingsTodoDueAt("");
                     }
                   }
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                "input",
+                {
+                  type: "datetime-local",
+                  className: "stg-input stg-todo-due-input",
+                  title: "\u53EF\u9009\u7ED3\u675F\u65F6\u95F4\uFF08\u5269\u4F59 <30 \u5206\u949F\u65F6\u81EA\u52A8\u6807\u7EA2\u5C55\u5F00\u63D0\u9192\uFF09",
+                  value: settingsTodoDueAt,
+                  onChange: (e) => setSettingsTodoDueAt(e.target.value)
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
@@ -22853,11 +23098,18 @@
                   "data-primary": "true",
                   onClick: () => {
                     if (!settingsTodoInput.trim()) return;
+                    const cleanDue = settingsTodoDueAt.trim();
                     handleUpdateTodos([
                       ...prefs.todos,
-                      { id: `todo-${Date.now().toString(36)}`, text: settingsTodoInput.trim().slice(0, 120), done: false }
+                      {
+                        id: `todo-${Date.now().toString(36)}`,
+                        text: settingsTodoInput.trim().slice(0, 120),
+                        done: false,
+                        ...cleanDue ? { dueAt: cleanDue } : {}
+                      }
                     ]);
                     setSettingsTodoInput("");
+                    setSettingsTodoDueAt("");
                   },
                   children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(PlusIcon, {})
                 }
@@ -22865,28 +23117,58 @@
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "stg-todo-list", children: [
               prefs.todos.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "stg-todo-empty", children: "\u6682\u65E0\u5F85\u529E\u63D0\u9192\u4E8B\u9879" }),
-              prefs.todos.map((item) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "stg-todo-row", "data-done": item.done ? "true" : void 0, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                  "button",
+              prefs.todos.map((item) => {
+                const dueMs = !item.done ? parseTodoDueMs(item.dueAt) : null;
+                const dueMeta = dueMs !== null ? formatTodoRemaining(dueMs, nowTick) : null;
+                return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+                  "div",
                   {
-                    type: "button",
-                    className: "stg-todo-check",
+                    className: "stg-todo-row",
                     "data-done": item.done ? "true" : void 0,
-                    onClick: () => handleUpdateTodos(prefs.todos.map((t2) => t2.id === item.id ? { ...t2, done: !t2.done } : t2)),
-                    children: item.done && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CheckIcon, {})
-                  }
-                ),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "stg-todo-text", title: item.text, children: item.text }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                  "button",
-                  {
-                    type: "button",
-                    className: "stg-bubble-icon-btn",
-                    onClick: () => handleUpdateTodos(prefs.todos.filter((t2) => t2.id !== item.id)),
-                    children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TrashIcon, {})
-                  }
-                )
-              ] }, item.id))
+                    "data-urgent": dueMeta?.urgent ? "true" : void 0,
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                        "button",
+                        {
+                          type: "button",
+                          className: "stg-todo-check",
+                          "data-done": item.done ? "true" : void 0,
+                          onClick: () => handleUpdateTodos(prefs.todos.map((t2) => t2.id === item.id ? { ...t2, done: !t2.done } : t2)),
+                          children: item.done && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(CheckIcon, {})
+                        }
+                      ),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "stg-todo-text", title: item.text, children: item.text }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                        "input",
+                        {
+                          type: "datetime-local",
+                          className: "stg-todo-row-due",
+                          "data-urgent": dueMeta?.urgent ? "true" : void 0,
+                          title: dueMeta ? `\u7ED3\u675F\u65F6\u95F4 (${dueMeta.badgeLabel})` : "\u8BBE\u7F6E\u7ED3\u675F\u65F6\u95F4",
+                          value: item.dueAt ?? "",
+                          onChange: (e) => {
+                            const nextVal = e.target.value.trim();
+                            handleUpdateTodos(
+                              prefs.todos.map((t2) => t2.id === item.id ? { ...t2, dueAt: nextVal || void 0 } : t2)
+                            );
+                          }
+                        }
+                      ),
+                      dueMeta && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "stg-todo-due-badge", "data-urgent": dueMeta.urgent ? "true" : void 0, children: dueMeta.badgeLabel }),
+                      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                        "button",
+                        {
+                          type: "button",
+                          className: "stg-bubble-icon-btn",
+                          onClick: () => handleUpdateTodos(prefs.todos.filter((t2) => t2.id !== item.id)),
+                          children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(TrashIcon, {})
+                        }
+                      )
+                    ]
+                  },
+                  item.id
+                );
+              })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "stg-settings-input-row", style: { justifyContent: "space-between", alignItems: "center" }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
@@ -23224,6 +23506,8 @@ ${previewText}`;
           selectedTodoIndex,
           previewSignal: bubblePreviewSignal,
           catSkin: prefs.catSkin,
+          catSize: prefs.catSize,
+          monthlyFzl: snapshot?.monthlyFzl ?? null,
           resolvedTheme: prefs.resolvedTheme,
           onChangeCatSkin: (nextId) => void window.stageApi.updatePrefs({ catSkin: nextId }),
           onSelectTodoIndex: setSelectedTodoIndex,
@@ -24442,6 +24726,74 @@ html, body, #root {
     0 0 28px rgba(34, 211, 238, 0.65);
 }
 
+.stg-holo-mini-card[data-urgent='true'] {
+  width: 212px;
+  border-color: rgba(244, 63, 94, 0.92);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(244, 63, 94, 0.08) 0px,
+      rgba(244, 63, 94, 0.08) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(150deg, rgba(255, 241, 242, 0.88), rgba(254, 205, 211, 0.78));
+  box-shadow:
+    -14px 16px 34px rgba(225, 29, 72, 0.34),
+    0 0 26px rgba(244, 63, 94, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transform: translateX(-16px) rotateY(-4deg) scale(1.04);
+  opacity: 1;
+  z-index: 28;
+}
+
+.stg-root[data-theme='dark'] .stg-holo-mini-card[data-urgent='true'] {
+  border-color: rgba(251, 113, 133, 0.92);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(244, 63, 94, 0.14) 0px,
+      rgba(244, 63, 94, 0.14) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(150deg, rgba(69, 10, 20, 0.88), rgba(127, 29, 29, 0.78));
+  box-shadow:
+    -14px 16px 34px rgba(225, 29, 72, 0.44),
+    0 0 28px rgba(244, 63, 94, 0.62),
+    inset 0 1px 0 rgba(255, 228, 230, 0.28);
+}
+
+.stg-holo-mini-card[data-urgent='true']::after {
+  background: linear-gradient(to bottom, rgba(244, 63, 94, 0.45), transparent);
+}
+
+.stg-holo-mini-card[data-urgent='true'] .stg-holo-corner-badge {
+  background: rgb(225, 29, 72);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.75);
+}
+
+.stg-holo-mini-card[data-urgent='true'] .stg-holo-mini-tag {
+  color: rgb(190, 18, 60);
+}
+
+.stg-root[data-theme='dark'] .stg-holo-mini-card[data-urgent='true'] .stg-holo-mini-tag {
+  color: rgb(253, 164, 175);
+}
+
+.stg-holo-mini-card[data-urgent='true'] .stg-holo-mini-dot {
+  background: rgb(244, 63, 94);
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.98);
+}
+
+.stg-holo-mini-card[data-urgent='true'] .stg-holo-mini-preview {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
 .stg-holo-corner-badge {
   position: absolute;
   left: -6px;
@@ -24518,7 +24870,7 @@ html, body, #root {
 .stg-kurocat-canvas {
   display: block;
   width: 152px;
-  height: 158px;
+  height: 167px;
   background: transparent;
 }
 
@@ -24531,6 +24883,86 @@ html, body, #root {
   height: 151px;
   pointer-events: none;
   z-index: 2;
+}
+
+.stg-cat-dock[data-size='small'] .stg-kurocat-canvas {
+  width: 118px;
+  height: 130px;
+}
+
+.stg-cat-dock[data-size='small'] .stg-kurocat-handover {
+  right: -9px;
+  bottom: 17px;
+  width: 304px;
+  height: 117px;
+}
+
+.stg-cat-dock[data-size='large'] .stg-kurocat-canvas {
+  width: 194px;
+  height: 213px;
+}
+
+.stg-cat-dock[data-size='large'] .stg-kurocat-handover {
+  right: -16px;
+  bottom: 28px;
+  width: 500px;
+  height: 193px;
+}
+
+.stg-todo-due-input {
+  width: 146px;
+  flex: none;
+  font-size: 11px;
+  padding: 4px 6px;
+}
+
+.stg-todo-row-due {
+  width: 126px;
+  flex: none;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 6px;
+  border: 1px solid var(--stg-border);
+  background: var(--stg-field-bg);
+  color: var(--stg-label-2);
+  font-size: 10px;
+  font-family: inherit;
+  outline: none;
+}
+
+.stg-todo-row-due[data-urgent='true'] {
+  border-color: rgba(244, 63, 94, 0.72);
+  color: rgb(225, 29, 72);
+}
+
+.stg-root[data-theme='dark'] .stg-todo-row-due[data-urgent='true'] {
+  color: rgb(253, 164, 175);
+}
+
+.stg-todo-due-badge {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--stg-label-2);
+  white-space: nowrap;
+}
+
+.stg-todo-due-badge[data-urgent='true'] {
+  background: rgba(244, 63, 94, 0.18);
+  color: rgb(225, 29, 72);
+}
+
+.stg-root[data-theme='dark'] .stg-todo-due-badge[data-urgent='true'] {
+  background: rgba(244, 63, 94, 0.24);
+  color: rgb(253, 164, 175);
+}
+
+.stg-holo-todo-row[data-urgent='true'] {
+  border-color: rgba(244, 63, 94, 0.72);
+  background: rgba(244, 63, 94, 0.08);
 }
 
 /* Foreground Holographic Todo Stage Card (same position as .stg-stage-card) */

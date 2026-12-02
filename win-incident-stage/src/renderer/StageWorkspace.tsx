@@ -28,7 +28,7 @@ import {
   isServiceSubCategoryHeader,
   isSlaHeader,
 } from '../shared/sla.ts'
-import { BongoCatWidget, HoloTodoStageCard } from './BongoCatWidget.tsx'
+import { BongoCatWidget, HoloTodoStageCard, formatTodoRemaining, parseTodoDueMs } from './BongoCatWidget.tsx'
 import { SELECTABLE_KURO_CATS } from './kurocat/builtinCats.ts'
 import {
   CheckIcon,
@@ -212,6 +212,7 @@ export function StageWorkspace() {
     stageWidth: 344,
     showCat: true,
     catSkin: 'black',
+    catSize: 'medium',
     showPlayer: true,
     musicSource: 'smtc',
     musicFolder: '',
@@ -232,6 +233,7 @@ export function StageWorkspace() {
   const [selectedTodoIndex, setSelectedTodoIndex] = useState(0)
   const [bubblePreviewSignal, setBubblePreviewSignal] = useState(0)
   const [settingsTodoInput, setSettingsTodoInput] = useState('')
+  const [settingsTodoDueAt, setSettingsTodoDueAt] = useState('')
 
   const [activeRowNumber, setActiveRowNumber] = useState<number | null>(null)
   const [hoveredRow, setHoveredRow] = useState<number | null>(null)
@@ -1053,13 +1055,17 @@ export function StageWorkspace() {
     statusLabel = snapshot.activeSheet
   }
 
-  const railBottomOffset = prefs.showCat && prefs.showPlayer
-    ? 268
-    : prefs.showCat
-      ? 192
-      : prefs.showPlayer
-        ? 92
-        : 18
+  const catBottomOffset = prefs.catSize === 'small'
+    ? (prefs.showPlayer ? 232 : 156)
+    : prefs.catSize === 'large'
+      ? (prefs.showPlayer ? 314 : 238)
+      : (prefs.showPlayer ? 268 : 192)
+
+  const railBottomOffset = prefs.showCat
+    ? catBottomOffset
+    : prefs.showPlayer
+      ? 92
+      : 18
 
   const rootVars = {
     '--stg-stage-width': `${stageWidth}px`,
@@ -1355,18 +1361,35 @@ export function StageWorkspace() {
 
                 {prefs.showCat && (
                   <div className="stg-settings-section">
-                    <div className="stg-settings-label">KuroCat 桌宠皮肤（也可右键猫猫快捷切换）</div>
-                    <select
-                      className="stg-select"
-                      value={prefs.catSkin}
-                      onChange={e => void window.stageApi.updatePrefs({ catSkin: e.target.value })}
-                    >
-                      {SELECTABLE_KURO_CATS.map(skin => (
-                        <option key={skin.id} value={skin.id}>
-                          {(skin.emoji ? `${skin.emoji} ` : '') + skin.name}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="stg-settings-label">KuroCat 桌宠皮肤与大小（右键猫猫可换肤）</div>
+                    <div className="stg-settings-input-row">
+                      <select
+                        className="stg-select"
+                        style={{ flex: 1 }}
+                        value={prefs.catSkin}
+                        onChange={e => void window.stageApi.updatePrefs({ catSkin: e.target.value })}
+                      >
+                        {SELECTABLE_KURO_CATS.map(skin => (
+                          <option key={skin.id} value={skin.id}>
+                            {(skin.emoji ? `${skin.emoji} ` : '') + skin.name}
+                          </option>
+                        ))}
+                      </select>
+                      <select
+                        className="stg-select"
+                        style={{ width: 108, flex: 'none' }}
+                        value={prefs.catSize}
+                        onChange={e =>
+                          void window.stageApi.updatePrefs({
+                            catSize: e.target.value as 'small' | 'medium' | 'large',
+                          })
+                        }
+                      >
+                        <option value="small">小号</option>
+                        <option value="medium">中号（默认）</option>
+                        <option value="large">大号</option>
+                      </select>
+                    </div>
                   </div>
                 )}
 
@@ -1622,22 +1645,37 @@ export function StageWorkspace() {
 
             {settingsTab === 'todos' && (
               <>
-                <div className="stg-settings-input-row">
+                <div className="stg-settings-input-row" style={{ flexWrap: 'wrap' }}>
                   <input
                     type="text"
                     className="stg-input"
+                    style={{ flex: '1 1 150px' }}
                     value={settingsTodoInput}
                     placeholder="添加待办提醒事项（回车新增）..."
                     onChange={e => setSettingsTodoInput(e.target.value)}
                     onKeyDown={e => {
                       if (e.key === 'Enter' && settingsTodoInput.trim()) {
+                        const cleanDue = settingsTodoDueAt.trim()
                         handleUpdateTodos([
                           ...prefs.todos,
-                          { id: `todo-${Date.now().toString(36)}`, text: settingsTodoInput.trim().slice(0, 120), done: false },
+                          {
+                            id: `todo-${Date.now().toString(36)}`,
+                            text: settingsTodoInput.trim().slice(0, 120),
+                            done: false,
+                            ...(cleanDue ? { dueAt: cleanDue } : {}),
+                          },
                         ])
                         setSettingsTodoInput('')
+                        setSettingsTodoDueAt('')
                       }
                     }}
+                  />
+                  <input
+                    type="datetime-local"
+                    className="stg-input stg-todo-due-input"
+                    title="可选结束时间（剩余 <30 分钟时自动标红展开提醒）"
+                    value={settingsTodoDueAt}
+                    onChange={e => setSettingsTodoDueAt(e.target.value)}
                   />
                   <button
                     type="button"
@@ -1645,11 +1683,18 @@ export function StageWorkspace() {
                     data-primary="true"
                     onClick={() => {
                       if (!settingsTodoInput.trim()) return
+                      const cleanDue = settingsTodoDueAt.trim()
                       handleUpdateTodos([
                         ...prefs.todos,
-                        { id: `todo-${Date.now().toString(36)}`, text: settingsTodoInput.trim().slice(0, 120), done: false },
+                        {
+                          id: `todo-${Date.now().toString(36)}`,
+                          text: settingsTodoInput.trim().slice(0, 120),
+                          done: false,
+                          ...(cleanDue ? { dueAt: cleanDue } : {}),
+                        },
                       ])
                       setSettingsTodoInput('')
+                      setSettingsTodoDueAt('')
                     }}
                   >
                     <PlusIcon />
@@ -1660,30 +1705,57 @@ export function StageWorkspace() {
                   {prefs.todos.length === 0 && (
                     <div className="stg-todo-empty">暂无待办提醒事项</div>
                   )}
-                  {prefs.todos.map(item => (
-                    <div key={item.id} className="stg-todo-row" data-done={item.done ? 'true' : undefined}>
-                      <button
-                        type="button"
-                        className="stg-todo-check"
+                  {prefs.todos.map(item => {
+                    const dueMs = !item.done ? parseTodoDueMs(item.dueAt) : null
+                    const dueMeta = dueMs !== null ? formatTodoRemaining(dueMs, nowTick) : null
+                    return (
+                      <div
+                        key={item.id}
+                        className="stg-todo-row"
                         data-done={item.done ? 'true' : undefined}
-                        onClick={() =>
-                          handleUpdateTodos(prefs.todos.map(t => (t.id === item.id ? { ...t, done: !t.done } : t)))
-                        }
+                        data-urgent={dueMeta?.urgent ? 'true' : undefined}
                       >
-                        {item.done && <CheckIcon />}
-                      </button>
-                      <span className="stg-todo-text" title={item.text}>
-                        {item.text}
-                      </span>
-                      <button
-                        type="button"
-                        className="stg-bubble-icon-btn"
-                        onClick={() => handleUpdateTodos(prefs.todos.filter(t => t.id !== item.id))}
-                      >
-                        <TrashIcon />
-                      </button>
-                    </div>
-                  ))}
+                        <button
+                          type="button"
+                          className="stg-todo-check"
+                          data-done={item.done ? 'true' : undefined}
+                          onClick={() =>
+                            handleUpdateTodos(prefs.todos.map(t => (t.id === item.id ? { ...t, done: !t.done } : t)))
+                          }
+                        >
+                          {item.done && <CheckIcon />}
+                        </button>
+                        <span className="stg-todo-text" title={item.text}>
+                          {item.text}
+                        </span>
+                        <input
+                          type="datetime-local"
+                          className="stg-todo-row-due"
+                          data-urgent={dueMeta?.urgent ? 'true' : undefined}
+                          title={dueMeta ? `结束时间 (${dueMeta.badgeLabel})` : '设置结束时间'}
+                          value={item.dueAt ?? ''}
+                          onChange={e => {
+                            const nextVal = e.target.value.trim()
+                            handleUpdateTodos(
+                              prefs.todos.map(t => (t.id === item.id ? { ...t, dueAt: nextVal || undefined } : t)),
+                            )
+                          }}
+                        />
+                        {dueMeta && (
+                          <span className="stg-todo-due-badge" data-urgent={dueMeta.urgent ? 'true' : undefined}>
+                            {dueMeta.badgeLabel}
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          className="stg-bubble-icon-btn"
+                          onClick={() => handleUpdateTodos(prefs.todos.filter(t => t.id !== item.id))}
+                        >
+                          <TrashIcon />
+                        </button>
+                      </div>
+                    )
+                  })}
                 </div>
 
                 <div className="stg-settings-input-row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
@@ -2074,6 +2146,8 @@ export function StageWorkspace() {
           selectedTodoIndex={selectedTodoIndex}
           previewSignal={bubblePreviewSignal}
           catSkin={prefs.catSkin}
+          catSize={prefs.catSize}
+          monthlyFzl={snapshot?.monthlyFzl ?? null}
           resolvedTheme={prefs.resolvedTheme}
           onChangeCatSkin={(nextId) => void window.stageApi.updatePrefs({ catSkin: nextId })}
           onSelectTodoIndex={setSelectedTodoIndex}

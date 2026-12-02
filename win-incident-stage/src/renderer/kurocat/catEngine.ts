@@ -36,7 +36,7 @@ import { CatNameTag2D } from './catNameTag2d';
 import { computeBodySpotTransform, computeDesktop2DViewportTransform } from './cat2dMath';
 
 export const LOGICAL_W = 420;
-export const LOGICAL_H = 440;
+export const LOGICAL_H = 462;
 export type CatBreed = 'black' | 'ragdoll' | 'dafeiyu';
 export {
   DEFAULT_TAIL_KEY_IDS,
@@ -264,6 +264,7 @@ export class KuroCatEngine {
   public customSkin: ResolvedSkin | null = null;
   private whiteKeyboard = false;
   private hideCatForHandover = false;
+  private keyboardDisplayText: string | null = null;
   private readonly pad = new Trackpad();
   private readonly padWidth = 80;
   private get padDepth(): number {
@@ -1705,6 +1706,11 @@ export class KuroCatEngine {
 
   public setHideCatForHandover(hide: boolean): void {
     this.hideCatForHandover = hide;
+  }
+
+  public setKeyboardDisplayText(text: string | null): void {
+    const clean = typeof text === 'string' ? text.trim().slice(0, 24) : '';
+    this.keyboardDisplayText = clean || null;
   }
 
   public setCatAppearance(breedId: string, skin?: CatSkinConfig | null): void {
@@ -7758,6 +7764,107 @@ export class KuroCatEngine {
       ctx.fillText(label + dots, 0, 0, Math.max(80, topHalfW * 1.88));
       ctx.restore();
     }
+
+    if (this.keyboardDisplayText) {
+      this.drawKeyboardOledDisplay(ctx, halfH, botHalfW);
+    }
+
+    ctx.restore();
+  }
+
+  private drawKeyboardOledDisplay(
+    ctx: CanvasRenderingContext2D,
+    kbHalfH: number,
+    kbBotHalfW: number,
+  ): void {
+    const text = this.keyboardDisplayText;
+    if (!text) return;
+
+    ctx.save();
+    ctx.font = '800 32px "Cascadia Mono", "Consolas", "Segoe UI", monospace';
+    const textW = ctx.measureText(text).width;
+    const minW = 148;
+    const maxW = Math.max(minW, kbBotHalfW * 1.65);
+    const boxW = Math.min(maxW, Math.max(minW, textW + 48));
+    const boxH = 58;
+    const x = -boxW / 2;
+    const y = kbHalfH + 1;
+    const r = 11;
+
+    const isLightKb = this.whiteKeyboard;
+    const housingTop = isLightKb ? '#e8ecf4' : '#252c3b';
+    const housingBot = isLightKb ? '#c7cfde' : '#131823';
+    const housingStroke = isLightKb ? 'rgba(71, 85, 105, 0.55)' : 'rgba(148, 163, 184, 0.34)';
+
+    // Subtle 3D bottom lip of the attached OLED module
+    ctx.fillStyle = isLightKb ? '#9aa5ba' : '#090d16';
+    ctx.beginPath();
+    ctx.roundRect(x, y + 4, boxW, boxH, r);
+    ctx.fill();
+
+    // Outer anodized chassis frame
+    const frameGrad = ctx.createLinearGradient(0, y, 0, y + boxH);
+    frameGrad.addColorStop(0, housingTop);
+    frameGrad.addColorStop(1, housingBot);
+    ctx.fillStyle = frameGrad;
+    ctx.strokeStyle = housingStroke;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(x, y, boxW, boxH, r);
+    ctx.fill();
+    ctx.stroke();
+
+    // Recessed deep obsidian OLED glass screen
+    const pad = 4.5;
+    const sx = x + pad;
+    const sy = y + pad;
+    const sw = boxW - pad * 2;
+    const sh = boxH - pad * 2;
+    ctx.fillStyle = '#070d18';
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.52)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(sx, sy, sw, sh, r - 3.5);
+    ctx.fill();
+    ctx.stroke();
+
+    // Subtle OLED scanlines & top glass sheen
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(sx, sy, sw, sh, r - 3.5);
+    ctx.clip();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.06)';
+    for (let ly = sy + 3; ly < sy + sh; ly += 5) {
+      ctx.fillRect(sx, ly, sw, 1.2);
+    }
+    const sheen = ctx.createLinearGradient(sx, sy, sx, sy + sh * 0.52);
+    sheen.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+    sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(sx, sy, sw, sh * 0.52);
+    ctx.restore();
+
+    // Glowing cyan OLED status dot
+    const dotX = sx + 16;
+    const dotY = sy + sh / 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(56, 189, 248, 0.95)';
+    ctx.shadowBlur = 9;
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath();
+    ctx.arc(dotX, dotY, 4.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Crisp OLED readout text (e.g. FZL:5H)
+    ctx.save();
+    ctx.shadowColor = 'rgba(56, 189, 248, 0.72)';
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = '#e0f2fe';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, sx + sw / 2 + 8, dotY + 1, sw - 34);
+    ctx.restore();
 
     ctx.restore();
   }
